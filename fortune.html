@@ -346,26 +346,6 @@
     min-height: 80px;
   }
 
-  /* ── Easter egg ── */
-  @keyframes rainbow {
-    0%   { color: #ff6b6b; }
-    25%  { color: var(--gold); }
-    50%  { color: #6bcbff; }
-    75%  { color: #b06bff; }
-    100% { color: #ff6b6b; }
-  }
-
-  .easter-egg {
-    animation: rainbow 3s infinite;
-    text-align: center;
-    padding: 20px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    margin-bottom: 16px;
-    font-size: 0.95rem;
-    background: var(--deep);
-  }
-
   /* ── Login notice inside section ── */
   #loginNotice ul {
     margin: 8px 0 0 18px;
@@ -590,15 +570,6 @@ async function calculateHexagram() {
           n2 = b ? parseInt(b) : null,
           n3 = c ? parseInt(c) : null;
 
-    if (n1 === 999 && n2 === 999 && n3 === 999) {
-      console.log("測試後門已啟動，不增加使用次數");
-      const resultDiv = document.getElementById('result');
-      const easterEggDiv = document.createElement('div');
-      easterEggDiv.className = 'easter-egg';
-      easterEggDiv.innerHTML = `🎉 恭喜你發現了隱藏彩蛋！<br>你獲得了無限次數的占卜機會！<br>🔮 這個彩蛋是給開發者的測試後門，請不要告訴其他人哦～ ✨`;
-      resultDiv.parentNode.insertBefore(easterEggDiv, resultDiv);
-    }
-
     const lower = n1 % 8, upper = n2 % 8, changeIndex = (n3 % 6 || 6) - 1;
     const trigramBinary = ['111','000','001','010','011','100','101','110'];
     const trigramNames  = ['地','天','澤','火','雷','風','水','山'];
@@ -655,18 +626,18 @@ async function calculateHexagram() {
 🧙‍♂️ 總結與建議
 `;
 
-    document.getElementById('result').innerHTML = result.replace(/\n/g,'<br>');
+    const resultEl = document.getElementById('result');
+    resultEl.style.whiteSpace = 'pre-wrap';
+    resultEl.textContent = result;
     lastPrompt = result;
     openInChatGPT();
 
     if (currentUser && db) {
       const batch = db.batch();
-      if (!(n1 === 999 && n2 === 999 && n3 === 999)) {
-        const today = new Date().toISOString().slice(0,10).replace(/-/g,'');
-        const docId = `${currentUser.uid}_${today}`;
-        const usageRef = db.collection('userUsage').doc(docId);
-        batch.set(usageRef, { count: firebase.firestore.FieldValue.increment(1) }, { merge: true });
-      }
+      const today = new Date().toISOString().slice(0,10).replace(/-/g,'');
+      const docId = `${currentUser.uid}_${today}`;
+      const usageRef = db.collection('userUsage').doc(docId);
+      batch.set(usageRef, { count: firebase.firestore.FieldValue.increment(1) }, { merge: true });
       const recordRef = db.collection('divinationRecords').doc();
       batch.set(recordRef, {
         uid: currentUser.uid,

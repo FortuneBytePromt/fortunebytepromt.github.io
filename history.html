@@ -144,17 +144,52 @@
           div.className = "record";
           const time = data.timestamp?.toDate().toLocaleString() || "(無時間)";
 
-          div.innerHTML = `
-            <p><strong>🧠 問題：</strong>${data.question || '（無內容）'}</p>
-            <p><strong>📘 本卦：</strong>${data.baseGua}（${data.yao}）→${data.changedGua}</p>
-            <p><strong>卦辭：</strong>${guaCi}</p>
-            <p><strong>爻辭：</strong>${yaoCi}</p>
-            <p class="timestamp">🕒${time}</p>
-            <button class="feedback-button correct ${data.feedback === '準' ? 'active-feedback' : ''}" onclick="submitFeedback('${data._id}','準',this)">🔮靈驗</button>
-            <button class="feedback-button incorrect ${data.feedback === '不準' ? 'active-feedback' : ''}" onclick="submitFeedback('${data._id}','不準',this)">🌫️未應</button>
-            <button class="retry-button" onclick="reopenChatGPT('${data.question}','${data.baseGua}','${data.yao}','${data.changedGua}','${egc}','${eyc}')">📖重看解析</button>
-            <button class="delete-button" onclick="deleteRecord('${data._id}',this)">🗑️刪除</button>
-          `;
+          // 以 DOM API 建構，避免把資料庫內容當 HTML 渲染（防止 Stored XSS）
+          const labeledP = (label, value, className) => {
+            const p = document.createElement("p");
+            if (className) p.className = className;
+            const strong = document.createElement("strong");
+            strong.textContent = label;
+            p.appendChild(strong);
+            p.appendChild(document.createTextNode(value == null ? "" : String(value)));
+            return p;
+          };
+
+          div.appendChild(labeledP("🧠 問題：", data.question || "（無內容）"));
+          div.appendChild(labeledP("📘 本卦：", `${data.baseGua}（${data.yao}）→${data.changedGua}`));
+          div.appendChild(labeledP("卦辭：", guaCi));
+          div.appendChild(labeledP("爻辭：", yaoCi));
+          div.appendChild(labeledP("🕒", time, "timestamp"));
+
+          const makeBtn = (cls, text, onClick) => {
+            const b = document.createElement("button");
+            b.className = cls;
+            b.textContent = text;
+            b.addEventListener("click", onClick);
+            return b;
+          };
+
+          const correctBtn = makeBtn(
+            "feedback-button correct" + (data.feedback === "準" ? " active-feedback" : ""),
+            "🔮靈驗",
+            function () { submitFeedback(data._id, "準", this); }
+          );
+          const incorrectBtn = makeBtn(
+            "feedback-button incorrect" + (data.feedback === "不準" ? " active-feedback" : ""),
+            "🌫️未應",
+            function () { submitFeedback(data._id, "不準", this); }
+          );
+          const retryBtn = makeBtn("retry-button", "📖重看解析", function () {
+            reopenChatGPT(data.question, data.baseGua, data.yao, data.changedGua, egc, eyc);
+          });
+          const deleteBtn = makeBtn("delete-button", "🗑️刪除", function () {
+            deleteRecord(data._id, this);
+          });
+
+          div.appendChild(correctBtn);
+          div.appendChild(incorrectBtn);
+          div.appendChild(retryBtn);
+          div.appendChild(deleteBtn);
           fragment.appendChild(div);
         });
 

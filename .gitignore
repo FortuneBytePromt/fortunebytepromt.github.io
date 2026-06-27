@@ -1,0 +1,13 @@
+# Firebase Admin SDK 服務帳戶金鑰（機密，切勿提交）
+tools/serviceAccountKey.json
+**/serviceAccountKey.json
+
+# Node
+node_modules/
+npm-debug.log*
+
+# 系統 / 編輯器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
