@@ -2,55 +2,104 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // 用戶數據規則
+
+    // 管理員判斷：優先採用 Custom Claim（由 Admin SDK 後端設定）。
+    // 過渡期保留硬編 UID 作為後援，待 Phase B 設好 claim 後可移除此 UID。
+    // 註：此處在伺服器端強制，與用戶端硬編不同，無法被 DevTools 繞過。
+    function isAdmin() {
+      return request.auth != null && (
+        request.auth.token.isAdmin == true ||
+        request.auth.uid == 'fLhFeaiYwsVhDJ0O3ozFWbo2Qv22'
+      );
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // 用戶資料：僅本人讀寫
     match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-      
-      // 驗證用戶數據格式
-      allow create: if request.auth != null 
-        && request.resource.data.email is string 
-        && request.resource.data.email.matches(/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$/i)
+      allow read, write: if isOwner(userId);
+
+      allow create: if isOwner(userId)
+        && request.resource.data.email is string
+        && request.resource.data.email.matches('^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$')
         && request.resource.data.createdAt is number
         && request.resource.data.lastLogin is number
         && request.resource.data.isAdmin is bool;
     }
 
-    // 占卜記錄規則
-    match /fortune_records/{userId}/{recordId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-      
-      // 驗證占卜記錄格式
-      allow create: if request.auth != null 
-        && request.resource.data.question is string 
-        && request.resource.data.question.size() > 0
-        && request.resource.data.questionType is string
-        && request.resource.data.questionType in ['工作', '感情', '健康', '財運', '學業', '家庭', '其他']
-        && request.resource.data.numbers is list
-        && request.resource.data.numbers.size() == 3
-        && request.resource.data.result is string
-        && request.resource.data.timestamp is number;
+    // 占卜紀錄（全域集合，程式實際使用的是這個）
+    // 一般用戶：僅能存取自己的（resource.data.uid == 本人）；管理員：可讀全部（後台分析）
+    match /divinationRecords/{recordId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.question is string;
+      allow update, delete: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
     }
 
-    // 用戶使用限制規則
+    // 每日使用次數（fortune.html 使用，docId 形如 "<uid>_<YYYYMMDD>"）
+    // 僅本人；每筆每天獨立、只允許從 1 開始且每次 +1，防止用戶端竄改歸零
+    match /userUsage/{docId} {
+      allow read: if isSignedIn() && docId.split('_')[0] == request.auth.uid;
+      allow create: if isSignedIn()
+        && docId.split('_')[0] == request.auth.uid
+        && request.resource.data.count == 1;
+      allow update: if isSignedIn()
+        && docId.split('_')[0] == request.auth.uid
+        && request.resource.data.count == resource.data.count + 1;
+    }
+
+    // 使用限制（userlimit.js 使用）：僅本人；且只能遞增、不可任意歸零
     match /user_limits/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-      
-      // 驗證使用限制格式
-      allow create, update: if request.auth != null 
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
         && request.resource.data.dailyCount is number
         && request.resource.data.dailyCount >= 0
         && request.resource.data.lastReset is number;
+      // 同一天內 dailyCount 只允許 +1；跨日（lastReset 變大）才允許重置為較小值
+      allow update: if isOwner(userId)
+        && request.resource.data.dailyCount is number
+        && request.resource.data.lastReset is number
+        && (
+          (request.resource.data.lastReset == resource.data.lastReset
+            && request.resource.data.dailyCount == resource.data.dailyCount + 1)
+          || (request.resource.data.lastReset > resource.data.lastReset
+            && request.resource.data.dailyCount >= 0)
+        );
     }
 
-    // 日誌規則
+    // 舊的扁平查詢相容（userlimit.js 仍會查 fortune_records；目前無寫入，查詢將為空）
+    match /fortune_records/{recordId} {
+      allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // 系統設定：登入者可讀（讀每日上限），僅管理員可寫
+    match /settings/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // 文章（admin-articles.html 管理）：公開可讀，僅管理員可寫
+    match /articles/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 日誌：僅管理員可讀；登入者可建立
     match /logs/{logId} {
-      allow read: if request.auth != null && request.auth.token.isAdmin == true;
-      allow create: if request.auth != null;
+      allow read: if isAdmin();
+      allow create: if isSignedIn();
     }
 
-    // 管理員規則
+    // 管理區塊：僅管理員
     match /admin/{document=**} {
-      allow read, write: if request.auth != null && request.auth.token.isAdmin == true;
+      allow read, write: if isAdmin();
     }
   }
-} 
+}

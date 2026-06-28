@@ -979,13 +979,26 @@
       checkAdminAuth();
     });
 
-    // 檢查管理員權限
+    // 檢查管理員權限（以 Firebase Custom Claim 為準，claim 僅能由後端 Admin SDK 設定）
     function checkAdminAuth() {
-      const ADMIN_UID = "fLhFeaiYwsVhDJ0O3ozFWbo2Qv22";
-      
-      firebase.auth().onAuthStateChanged(user => {
-        if (!user || user.uid !== ADMIN_UID) {
+      firebase.auth().onAuthStateChanged(async user => {
+        if (!user) {
           alert("無權限訪問管理頁面");
+          location.href = "index.html";
+          return;
+        }
+        try {
+          // 過渡期：優先採用 isAdmin claim；claim 尚未設定前，保留已知 UID 後援避免被鎖在外。
+          // 真正的資料防護由 Firestore 規則於伺服器端強制；設好 claim 後可移除 ADMIN_UID_FALLBACK。
+          const ADMIN_UID_FALLBACK = "fLhFeaiYwsVhDJ0O3ozFWbo2Qv22";
+          const token = await user.getIdTokenResult(true);
+          const isAdmin = token.claims.isAdmin === true || user.uid === ADMIN_UID_FALLBACK;
+          if (!isAdmin) {
+            alert("無權限訪問管理頁面");
+            location.href = "index.html";
+          }
+        } catch (e) {
+          console.error("驗證管理員權限失敗：", e);
           location.href = "index.html";
         }
       });

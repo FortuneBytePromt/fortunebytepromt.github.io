@@ -171,10 +171,26 @@
   </div>
 
   <script>
-    // 檢查管理員權限
-    firebase.auth().onAuthStateChanged(user => {
-      if (!user || user.uid !== "fLhFeaiYwsVhDJ0O3ozFWbo2Qv22") {
+    // 檢查管理員權限（以 Firebase Custom Claim 為準）
+    firebase.auth().onAuthStateChanged(async user => {
+      if (!user) {
         alert("無權限訪問");
+        window.location.href = "index.html";
+        return;
+      }
+      try {
+        // 過渡期：優先採用 isAdmin claim；claim 尚未設定前保留已知 UID 後援，避免被鎖在外。
+        // 真正的資料防護由 Firestore 規則於伺服器端強制；設好 claim 後可移除 ADMIN_UID_FALLBACK。
+        const ADMIN_UID_FALLBACK = "fLhFeaiYwsVhDJ0O3ozFWbo2Qv22";
+        const token = await user.getIdTokenResult(true);
+        const isAdmin = token.claims.isAdmin === true || user.uid === ADMIN_UID_FALLBACK;
+        if (!isAdmin) {
+          alert("無權限訪問");
+          window.location.href = "index.html";
+          return;
+        }
+      } catch (e) {
+        console.error("驗證管理員權限失敗：", e);
         window.location.href = "index.html";
         return;
       }
@@ -195,15 +211,37 @@
             const data = doc.data();
             const article = document.createElement("div");
             article.className = "article-item";
-            article.innerHTML = `
-              <h3>${data.title}</h3>
-              <p class="date">${data.timestamp.toDate().toLocaleString()}</p>
-              <p>${data.content.substring(0, 200)}...</p>
-              <div class="actions">
-                <button class="edit-btn" onclick="editArticle('${doc.id}')">編輯</button>
-                <button class="delete-btn" onclick="deleteArticle('${doc.id}')">刪除</button>
-              </div>
-            `;
+
+            // 以 DOM API 建構，避免把文章標題/內容當 HTML 渲染（防止 Stored XSS）
+            const h3 = document.createElement("h3");
+            h3.textContent = data.title || "";
+
+            const dateP = document.createElement("p");
+            dateP.className = "date";
+            dateP.textContent = data.timestamp ? data.timestamp.toDate().toLocaleString() : "";
+
+            const contentP = document.createElement("p");
+            contentP.textContent = (data.content || "").substring(0, 200) + "...";
+
+            const actions = document.createElement("div");
+            actions.className = "actions";
+
+            const editBtn = document.createElement("button");
+            editBtn.className = "edit-btn";
+            editBtn.textContent = "編輯";
+            editBtn.addEventListener("click", () => editArticle(doc.id));
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.className = "delete-btn";
+            deleteBtn.textContent = "刪除";
+            deleteBtn.addEventListener("click", () => deleteArticle(doc.id));
+
+            actions.appendChild(editBtn);
+            actions.appendChild(deleteBtn);
+            article.appendChild(h3);
+            article.appendChild(dateP);
+            article.appendChild(contentP);
+            article.appendChild(actions);
             articlesList.appendChild(article);
           });
         });

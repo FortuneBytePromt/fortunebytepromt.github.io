@@ -96,10 +96,17 @@ const auth = {
     }
   },
 
-  // 檢查管理員權限
-  isAdmin(uid) {
-    const ADMIN_UID = "fLhFeaiYwsVhDJ0O3ozFWbo2Qv22";
-    return uid === ADMIN_UID;
+  // 檢查管理員權限（以 Firebase Custom Claim 為準，僅能由後端 Admin SDK 設定）
+  async isAdmin() {
+    const user = firebase.auth().currentUser;
+    if (!user) return false;
+    try {
+      const token = await user.getIdTokenResult(true);
+      return token.claims.isAdmin === true;
+    } catch (error) {
+      console.error("驗證管理員權限失敗：", error);
+      return false;
+    }
   }
 };
 

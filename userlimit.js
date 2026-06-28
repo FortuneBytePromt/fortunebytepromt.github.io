@@ -4,11 +4,6 @@ let settingsCache = null;
 let lastSettingsCheck = 0;
 const SETTINGS_CACHE_TIME = 5 * 60 * 1000; // 5分鐘緩存
 
-// 檢查是否為測試後門
-function isTestBackdoor(numbers) {
-  return numbers.every(num => num === 999);
-}
-
 async function getSettings() {
   const now = Date.now();
   // 如果緩存存在且未過期，直接返回緩存
@@ -138,12 +133,6 @@ async function updateUsageCount(numbers) {
   const user = firebase.auth().currentUser;
   if (!user) {
     console.warn("用戶未登入");
-    return;
-  }
-
-  // 檢查是否為測試後門
-  if (isTestBackdoor(numbers)) {
-    console.log("測試後門已啟動，不增加使用次數");
     return;
   }
 
