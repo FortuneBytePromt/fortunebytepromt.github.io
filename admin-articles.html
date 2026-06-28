@@ -179,8 +179,12 @@
         return;
       }
       try {
+        // 過渡期：優先採用 isAdmin claim；claim 尚未設定前保留已知 UID 後援，避免被鎖在外。
+        // 真正的資料防護由 Firestore 規則於伺服器端強制；設好 claim 後可移除 ADMIN_UID_FALLBACK。
+        const ADMIN_UID_FALLBACK = "fLhFeaiYwsVhDJ0O3ozFWbo2Qv22";
         const token = await user.getIdTokenResult(true);
-        if (token.claims.isAdmin !== true) {
+        const isAdmin = token.claims.isAdmin === true || user.uid === ADMIN_UID_FALLBACK;
+        if (!isAdmin) {
           alert("無權限訪問");
           window.location.href = "index.html";
           return;

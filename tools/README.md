@@ -18,6 +18,21 @@ node set-admin-claim.js fLhFeaiYwsVhDJ0O3ozFWbo2Qv22
 
 > `serviceAccountKey.json` 含機密金鑰，請勿 commit。專案根目錄的 `.gitignore` 已排除它。
 
+### 本機沒有 Node 怎麼辦？
+
+可改用瀏覽器版的 **Google Cloud Shell**（內建 Node 與權限，免下載金鑰）：
+1. 開 https://console.cloud.google.com/ → 右上角啟動 Cloud Shell。
+2. 執行：
+   ```bash
+   npm install firebase-admin
+   node -e "const a=require('firebase-admin');a.initializeApp();a.auth().setCustomUserClaims('fLhFeaiYwsVhDJ0O3ozFWbo2Qv22',{isAdmin:true}).then(()=>{console.log('done');process.exit()})"
+   ```
+   （Cloud Shell 會自動帶入專案的應用程式預設憑證，無需金鑰檔。）
+
+**在設好 claim 之前**：`admin.html` / `admin-articles.html` 與 Firestore 規則都保留了已知管理員 UID
+後援，後台與資料存取不會中斷。claim 設定生效後，請把前端兩處的 `ADMIN_UID_FALLBACK`
+與規則 `isAdmin()` 裡那行硬編 UID 一併移除，使權限完全以 claim 為準。
+
 ## 2. 部署 Firestore 規則
 
 `firebase-rules.json` 已重寫並補上程式實際使用的集合（`divinationRecords`、`userUsage`、
