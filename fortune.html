@@ -474,7 +474,7 @@
 
     <div class="check-row">
       <input type="checkbox" id="noAutoSend">
-      <label for="noAutoSend">自行解讀（不自動開啟 ChatGPT）</label>
+      <label for="noAutoSend">自行解讀（只顯示卦象、不呼叫 AI）</label>
     </div>
   </div>
 
@@ -528,12 +528,49 @@ async function ensureUsageLimit() {
   return ok;
 }
 
-let lastPrompt = '';
+// 站內 AI 解卦的後端代理位址（部署 Cloudflare Worker 後填入，見 backend/README-deploy.md）
+const WORKER_URL = 'https://REPLACE-WITH-YOUR-WORKER.workers.dev/';
 
-function openInChatGPT() {
-  if (!lastPrompt) { alert('請先計算卦象'); return; }
-  const url = `https://chat.openai.com/?prompt=${encodeURIComponent(lastPrompt)}`;
-  if (!document.getElementById('noAutoSend').checked) window.open(url, '_blank');
+// 帶 Firebase ID token 呼叫後端，串流把解讀內容寫進 resultEl（textContent，安全渲染）。
+// 回傳完整解讀字串；失敗回傳空字串。
+async function streamInterpretation(payload, resultEl) {
+  let idToken;
+  try { idToken = await currentUser.getIdToken(); }
+  catch (e) { resultEl.textContent += '（無法取得登入憑證，請重新登入）'; return ''; }
+
+  let res;
+  try {
+    res = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken, payload })
+    });
+  } catch (e) {
+    resultEl.textContent += '（連線解卦服務失敗，請稍後再試）';
+    return '';
+  }
+
+  if (res.status === 401) { resultEl.textContent += '（登入已過期，請重新登入）'; return ''; }
+  if (res.status === 429) { resultEl.textContent += '（您今日的解卦次數已用完，請明天再試）'; return ''; }
+  if (!res.ok || !res.body) { resultEl.textContent += `（解卦服務暫時無法使用，狀態 ${res.status}）`; return ''; }
+
+  const placeholder = '（解卦中…）';
+  resultEl.textContent += placeholder;
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let full = '', first = true;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    const chunk = decoder.decode(value, { stream: true });
+    if (!chunk) continue;
+    if (first) { resultEl.textContent = resultEl.textContent.slice(0, -placeholder.length); first = false; }
+    full += chunk;
+    resultEl.textContent += chunk;
+  }
+  if (first) resultEl.textContent = resultEl.textContent.slice(0, -placeholder.length); // 沒有任何內容時清掉提示
+  return full;
 }
 
 function generateRandom() {
@@ -607,46 +644,51 @@ async function calculateHexagram() {
     const fuNum = hexagramsMapping[fuKey]?.number;
     const fuJson = Object.keys(guaData).find(k=>k.startsWith(String(fuNum).padStart(2,'0')));
 
-    const result = `你現在是熟悉易經梅花易數的專家，請根據我的問題進行解析
-嚴格遵循不誠不占、不義不占、不疑不占
-如果有上述三不占情況，請不要幫我占卜
-
-我想問 ${q||'...'} 這件事，
-
-📘 占得
-卦辭：${baseGua?.卦辭}
+    // 卦象摘要（先顯示給使用者；「自行解讀」時即為最終內容）
+    const hexagramSummary = `📘 占得
+卦辭：${baseGua?.卦辭 || ''}
 爻辭：${baseJsonKey} ${baseYaoName} ${yaoText}
-之卦：${changedJson} 互卦：${huJson} 覆卦：${fuJson}
+之卦：${changedJson}　互卦：${huJson}　覆卦：${fuJson}`;
 
-👉請以下列的格式回答，請精簡扼要，依據實際資料，不要加油添醋
-
-📘 本卦解析
-🔄 爻辭白話解釋 + 義理分析
-🔮 結合爻辭回答問題
-🧙‍♂️ 總結與建議
-`;
+    const payload = {
+      questionType, question: q,
+      baseLabel: baseJsonKey,
+      guaCi: baseGua?.卦辭 || '',
+      yaoName: baseYaoName,
+      yaoText,
+      changedJson, huJson, fuJson
+    };
 
     const resultEl = document.getElementById('result');
     resultEl.style.whiteSpace = 'pre-wrap';
-    resultEl.textContent = result;
-    lastPrompt = result;
-    openInChatGPT();
+    resultEl.textContent = hexagramSummary;
 
+    // 先建立占卜紀錄（解讀完成後再補 interpretation）
+    let recordRef = null;
     if (currentUser && db) {
-      const batch = db.batch();
-      const today = new Date().toISOString().slice(0,10).replace(/-/g,'');
-      const docId = `${currentUser.uid}_${today}`;
-      const usageRef = db.collection('userUsage').doc(docId);
-      batch.set(usageRef, { count: firebase.firestore.FieldValue.increment(1) }, { merge: true });
-      const recordRef = db.collection('divinationRecords').doc();
-      batch.set(recordRef, {
+      recordRef = db.collection('divinationRecords').doc();
+      await recordRef.set({
         uid: currentUser.uid,
         email: currentUser.email,
         questionType, question: q,
         baseGua: baseJsonKey, changedGua: changedJson, yao: baseYaoName,
         timestamp: firebase.firestore.FieldValue.serverTimestamp()
       });
-      await batch.commit();
+    }
+
+    const selfRead = document.getElementById('noAutoSend').checked;
+    if (selfRead) {
+      // 只顯示卦象，不呼叫 AI（不計次、不耗成本）
+    } else if (!currentUser) {
+      resultEl.textContent += '\n\n🔒 登入後即可由 AI 為你解卦。';
+    } else {
+      // 站內 AI 串流解卦（後端代理，計次由後端強制）
+      resultEl.textContent += '\n\n🔮 AI 解卦\n';
+      const interpretation = await streamInterpretation(payload, resultEl);
+      if (interpretation && recordRef) {
+        try { await recordRef.update({ interpretation }); }
+        catch (e) { console.error('寫回解讀失敗：', e); }
+      }
     }
   } catch (error) {
     console.error("占卜過程發生錯誤:", error);

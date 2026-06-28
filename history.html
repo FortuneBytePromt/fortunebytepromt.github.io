@@ -180,7 +180,20 @@
             function () { submitFeedback(data._id, "不準", this); }
           );
           const retryBtn = makeBtn("retry-button", "📖重看解析", function () {
-            reopenChatGPT(data.question, data.baseGua, data.yao, data.changedGua, egc, eyc);
+            if (data.interpretation) {
+              // 已存站內 AI 解讀 → 直接切換顯示（textContent，安全渲染）
+              let panel = div.querySelector(".saved-interpretation");
+              if (panel) { panel.remove(); return; }
+              panel = document.createElement("p");
+              panel.className = "saved-interpretation";
+              panel.style.whiteSpace = "pre-wrap";
+              panel.style.marginTop = "8px";
+              panel.textContent = data.interpretation;
+              div.appendChild(panel);
+            } else {
+              // 舊紀錄無解讀 → 沿用 ChatGPT
+              reopenChatGPT(data.question, data.baseGua, data.yao, data.changedGua, egc, eyc);
+            }
           });
           const deleteBtn = makeBtn("delete-button", "🗑️刪除", function () {
             deleteRecord(data._id, this);
