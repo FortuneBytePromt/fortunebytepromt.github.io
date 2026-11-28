@@ -8,7 +8,7 @@ export const SITE = {
   contactEmail: 'fortunebytepromt@gmail.com',
   defaultOgImage: '/og-default.png',
   /** Google Analytics 4 評估 ID（例 G-XXXXXXXXXX），空字串＝不載入 */
-  gaId: '',
+  gaId: 'G-BTPBC6DW3E',
   /** Google Search Console HTML 標記驗證碼，空字串＝不輸出 */
   gscVerification: '',
   /** AdSense 自動廣告 */
