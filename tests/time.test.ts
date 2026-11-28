@@ -28,6 +28,8 @@ describe('時間起卦', () => {
   });
 
   it('農曆字串格式', () => {
-    expect(lunarString(new Date(2026, 10, 28, 14, 0))).toMatch(/^農曆 \S{2}年 \S+ \S時$/);
+    const s = lunarString(new Date(2026, 10, 28, 14, 0));
+    expect(s).toMatch(/^農曆 \S{2}年 \S+ \S時$/);
+    expect(s.match(/年/g)).toHaveLength(1); // 只有干支年，不重複「二零二六年」
   });
 });
