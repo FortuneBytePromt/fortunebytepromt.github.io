@@ -35,6 +35,7 @@ export function getTimeBasedNumbers(
 /** 例「農曆 丙午年 十月初八 申時」 */
 export function lunarString(now: Date = new Date()): string {
   const [ly, lm, ld, isRun] = lunarFun.gregorianToLunal(now.getFullYear(), now.getMonth() + 1, now.getDate());
-  const date = lunarFun.formatLunarDate(ly, lm, ld, isRun);
+  // formatLunarDate 會帶「二零二六年」，前面已有干支年，去掉以免年份重複
+  const date = lunarFun.formatLunarDate(ly, lm, ld, isRun).replace(/^.*?年/, '');
   return `農曆 ${lunarFun.getHeavenlyStems(ly)}${lunarFun.getEarthlyBranches(ly)}年 ${date} ${chineseHourLabel(now.getHours())}`;
 }
