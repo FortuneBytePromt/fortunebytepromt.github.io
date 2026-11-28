@@ -1,0 +1,16 @@
+---
+// PWA 離線時顯示的頁面（service worker 預先快取）
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="目前離線" description="目前沒有網路連線。" path="/offline.html" noindex ads={false}>
+  <div class="container container-narrow section stack" style="--stack-gap: 20px">
+    <h1 class="page-title">目前離線</h1>
+    <p class="lead">沒有網路連線。你之前看過的頁面仍可離線閱讀，恢復連線後即可占卜與同步紀錄。</p>
+    <div class="btn-row">
+      <a href="/daily.html" class="btn btn-primary">今日一卦</a>
+      <a href="/gua/index.html" class="btn">六十四卦</a>
+      <a href="/" class="btn">首頁</a>
+    </div>
+  </div>
+</BaseLayout>

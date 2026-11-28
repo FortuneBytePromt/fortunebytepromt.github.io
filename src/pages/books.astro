@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// 內容沿用舊站。舊站的「→ 觀看課程」等連結皆為空連結（href="#"），此處先不放連結；取得正確網址後填入 url。
+const resources: { title: string; desc: string; tags: string[]; url?: string }[] = [
+  {
+    title: '傅佩榮老師 — 周易哲學（台大開放式課程）',
+    desc: '台大開放式課程中的周易哲學，由傅佩榮老師主講，深入淺出地講解易經的哲學思想，適合初學者建立系統認識。',
+    tags: ['線上課程', 'YouTube', '免費'],
+  },
+  {
+    title: '傅佩榮老師 — 64爻詳細解說',
+    desc: '傅佩榮老師在 YouTube 頻道上針對 64 爻進行的完整解說，適合想要深入理解每一卦意涵的學習者。',
+    tags: ['YouTube 頻道', '進階學習'],
+  },
+  {
+    title: '易學網 — 64爻文字解說',
+    desc: '提供完整的 64 爻文字解說，內容詳實，是查閱卦辭爻辭的好參考資源。',
+    tags: ['網站資源', '文字解說'],
+  },
+  {
+    title: '王溢嘉《易經 101》',
+    desc: '以現代角度詮釋易經的入門書籍，語言平易近人，讓讀者更容易理解易經智慧在生活中的應用。',
+    tags: ['書籍', '入門推薦'],
+  },
+];
+---
+
+<BaseLayout
+  title="易經推薦書籍與學習資源"
+  description="易經學習資源推薦：傅佩榮周易哲學課程、64爻解說、易學網與《易經 101》，從入門到進階。"
+  path="/books.html"
+>
+  <div class="container container-narrow section stack" style="--stack-gap: 40px">
+    <header class="stack" style="--stack-gap: 12px">
+      <p class="eyebrow">學習資源</p>
+      <h1 class="page-title">易經推薦書籍與學習資源</h1>
+      <p class="lead">精選易經相關的課程、書籍與網站，無論初學或深造，都能找到合適的起點。</p>
+    </header>
+
+    <ul class="resources">
+      {
+        resources.map((r) => (
+          <li class="card stack" style="--stack-gap: 12px">
+            <h2 class="card-title">{r.url ? <a href={r.url} rel="noopener" target="_blank">{r.title}</a> : r.title}</h2>
+            <p class="card-desc">{r.desc}</p>
+            <div class="tags">
+              {r.tags.map((t) => (
+                <span class="tag">{t}</span>
+              ))}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <section class="card card-lg stack" style="--stack-gap: 12px" aria-labelledby="tips">
+      <h2 id="tips" class="section-title">學習建議</h2>
+      <p class="muted">
+        建議從台大開放式課程開始，建立基礎概念後再依個人興趣選擇深入方向。傅佩榮老師的講解特別適合初學者；若想系統性入門，王溢嘉的《易經 101》是很好的起點。進階後可搭配易學網的文字資料，對照本站的<a href="/gua/index.html">六十四卦</a>與占卜結果進行自我驗證。
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .resources {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .card-title {
+    font-family: var(--font-serif);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

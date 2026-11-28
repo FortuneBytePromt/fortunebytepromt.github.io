@@ -1,0 +1,53 @@
+---
+import { FOOTER_NAV, SITE } from '../config';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="stack" style="--stack-gap: 10px">
+      <p class="disclaimer">
+        本站解讀僅供反思與啟發，並非決定論預言；涉及健康、法律或財務的重大決定，請諮詢專業人士。
+      </p>
+      <p class="muted small">
+        © {year} {SITE.name} · 聯絡：<a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
+      </p>
+    </div>
+    <nav aria-label="頁尾" class="footer-nav">
+      {FOOTER_NAV.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    margin-top: 24px;
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+  .disclaimer {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 640px;
+  }
+  .small {
+    font-size: 14px;
+  }
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    font-size: 14px;
+  }
+  .footer-nav a {
+    padding: 4px 0;
+  }
+</style>

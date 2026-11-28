@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AuthApp from '../islands/AuthApp';
+---
+
+<BaseLayout title="登入" description="登入 FortuneByte，保存占卜紀錄、回饋靈驗與否。" path="/login.html" noindex ads={false} active="/login.html">
+  <div class="container section auth-wrap">
+    <div class="card card-lg stack auth-card">
+      <header class="stack" style="--stack-gap: 8px">
+        <h1 class="section-title">登入 FortuneByte</h1>
+        <p class="muted">登入後可保存占卜紀錄、查看歷史，並回饋占卜是否靈驗。</p>
+      </header>
+      <AuthApp client:only="react" initialTab="login">
+        <p slot="fallback" class="muted">登入表單載入中…</p>
+      </AuthApp>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .auth-wrap {
+    display: flex;
+    justify-content: center;
+  }
+  .auth-card {
+    width: 100%;
+    max-width: 460px;
+  }
+  .auth-card :global(.divider) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .auth-card :global(.divider)::before,
+  .auth-card :global(.divider)::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+</style>

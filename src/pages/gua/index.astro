@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HexagramGlyph from '../../components/HexagramGlyph.astro';
+import { HEXAGRAMS } from '../../lib/iching';
+import { PALACES } from '../../lib/palaces';
+
+const description = '易經六十四卦總覽：依卦序與京房八宮排列，點選任一卦查看卦辭與六爻爻辭原文。';
+---
+
+<BaseLayout
+  title="易經六十四卦總覽"
+  description={description}
+  path="/gua/index.html"
+  ogImage="/gua/og/01.png"
+  active="/gua/index.html"
+>
+  <div class="container section stack" style="--stack-gap: 40px">
+    <header class="stack" style="--stack-gap: 12px">
+      <p class="eyebrow">六十四卦</p>
+      <h1 class="page-title">易經六十四卦總覽</h1>
+      <p class="lead">依通行本卦序排列。點選任一卦，查看卦辭與六爻爻辭；也可以依<a href="#palaces">京房八宮</a>瀏覽。</p>
+    </header>
+
+    <ol class="gua-grid">
+      {
+        HEXAGRAMS.map((h) => (
+          <li>
+            <a href={`/gua/${String(h.num).padStart(2, '0')}.html`} class="gua-cell">
+              <HexagramGlyph num={h.num} size="sm" />
+              <span class="cell-num">{h.num}</span>
+              <span class="cell-name">{h.name}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <section id="palaces" class="stack" style="--stack-gap: 20px" aria-labelledby="palaces-title">
+      <h2 id="palaces-title" class="section-title">京房八宮</h2>
+      <p class="muted">每宮由八純卦（本宮）起，依一世至五世、遊魂、歸魂排列。</p>
+      <div class="grid-cards">
+        {
+          PALACES.map((p) => (
+            <a href={`/${p.id}.html`} class="card">
+              <span class="card-title">{p.palace}宮</span>
+              <span class="card-desc">{p.title}</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .gua-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .gua-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 6px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--text);
+    min-height: 44px;
+    height: 100%;
+  }
+  .gua-cell:hover {
+    border-color: var(--gold);
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .cell-num {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1;
+    margin-top: 4px;
+  }
+  .cell-name {
+    font-family: var(--font-serif);
+    color: var(--gold-strong);
+    font-size: 15px;
+    text-align: center;
+    line-height: 1.4;
+  }
+  @media (max-width: 860px) {
+    .gua-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 420px) {
+    .gua-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

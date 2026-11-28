@@ -1,0 +1,89 @@
+---
+import { NAV } from '../config';
+import Logo from './Logo.astro';
+
+interface Props {
+  active?: string;
+}
+const { active } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand" aria-label="FortuneByte 首頁">
+      <Logo />
+      <span class="brand-name">FortuneByte</span>
+    </a>
+    <nav aria-label="主選單" class="main-nav">
+      {
+        NAV.map((item) => (
+          <a href={item.href} aria-current={active === item.href ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+      <a href="/login.html" class="nav-login" aria-current={active === '/login.html' ? 'page' : undefined}>登入</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    text-decoration: none;
+    min-height: 44px;
+  }
+  .brand:hover {
+    color: var(--text);
+  }
+  .brand-name {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+  }
+  .main-nav a {
+    color: var(--text-2);
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+  }
+  .main-nav a:hover,
+  .main-nav a[aria-current='page'] {
+    color: var(--gold-strong);
+  }
+  .main-nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 8px;
+  }
+  .main-nav .nav-login {
+    margin-left: 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 9px 18px;
+    color: var(--text);
+  }
+</style>

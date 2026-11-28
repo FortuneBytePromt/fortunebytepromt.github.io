@@ -1,0 +1,16 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { Content } from '../../content/guide.md';
+---
+
+<ArticleLayout
+  title="易經數字卦占卜使用指南"
+  description="FortuneByte 易經數字卦占卜的使用步驟：選擇問題類型、輸入問題與三個數字、閱讀本卦與爻辭解析，以及使用須知。"
+  path="/articles/guide.html"
+  eyebrow="使用說明"
+>
+  <div class="prose">
+    <Content />
+  </div>
+  <a slot="foot" href="/fortune.html">前往占卜 →</a>
+</ArticleLayout>

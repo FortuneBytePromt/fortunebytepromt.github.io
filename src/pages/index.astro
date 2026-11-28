@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DailyCard from '../islands/DailyCard';
+import { SITE } from '../config';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url + '/',
+  inLanguage: 'zh-Hant',
+  description: SITE.description,
+};
+
+const explore = [
+  {
+    href: '/gua/index.html',
+    title: '六十四卦總覽',
+    desc: '逐卦查閱卦辭與六爻爻辭，每一卦都有專屬頁面。',
+    icon: 'grid',
+  },
+  {
+    href: '/articles.html',
+    title: '易經智慧文章',
+    desc: '數字卦原理、京房八宮與真實占例，深入淺出。',
+    icon: 'book',
+  },
+  {
+    href: '/stats.html',
+    title: '靈驗率統計',
+    desc: '彙整使用者回饋，看各卦與各類問題的靈驗比例。',
+    icon: 'chart',
+  },
+];
+---
+
+<BaseLayout title={SITE.title} path="/" jsonLd={jsonLd}>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-copy stack">
+        <p class="eyebrow">易經數字卦 · 梅花易數</p>
+        <h1 class="hero-title"><span>以三個數字，</span><span>問一卦心中事</span></h1>
+        <p class="lead">輸入問題與三個數字，即時起出本卦、之卦、互卦與覆卦，並以白話解讀卦辭與爻辭。</p>
+        <div class="btn-row">
+          <a href="/fortune.html" class="btn btn-primary">開始占卜</a>
+          <a href="/daily.html" class="btn">看今日一卦</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <DailyCard client:only="react">
+          <div slot="fallback" class="skeleton" aria-hidden="true"></div>
+        </DailyCard>
+      </div>
+    </section>
+
+    <section class="section-tight stack" aria-labelledby="explore-title">
+      <h2 id="explore-title" class="section-title">探索易經</h2>
+      <div class="grid-cards">
+        {
+          explore.map((item) => (
+            <a href={item.href} class="card">
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" class="icon">
+                {item.icon === 'grid' && (
+                  <>
+                    <rect x="3" y="3" width="7" height="7" rx="1" />
+                    <rect x="14" y="3" width="7" height="7" rx="1" />
+                    <rect x="3" y="14" width="7" height="7" rx="1" />
+                    <rect x="14" y="14" width="7" height="7" rx="1" />
+                  </>
+                )}
+                {item.icon === 'book' && (
+                  <>
+                    <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" />
+                    <path d="M4 19V5" />
+                    <line x1="9" y1="8" x2="15" y2="8" />
+                  </>
+                )}
+                {item.icon === 'chart' && (
+                  <>
+                    <line x1="4" y1="20" x2="20" y2="20" />
+                    <rect x="6" y="11" width="3" height="7" />
+                    <rect x="11" y="7" width="3" height="11" />
+                    <rect x="16" y="13" width="3" height="5" />
+                  </>
+                )}
+              </svg>
+              <span class="card-title">{item.title}</span>
+              <span class="card-desc">{item.desc}</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ask-title">
+      <div class="card card-lg ask stack">
+        <h2 id="ask-title" class="section-title">開始占卜</h2>
+        <p class="muted">不誠不占、不義不占、不疑不占。靜下心，想清楚一件真正想問的事；同一件事，一天問一次就好。</p>
+        <div class="btn-row">
+          <a href="/fortune.html" class="btn btn-primary">前往占卜</a>
+          <a href="/articles/guide.html" class="btn">使用指南</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+    padding: 72px 0 88px;
+  }
+  .hero-copy {
+    flex: 1 1 480px;
+    min-width: 0;
+  }
+  .hero-side {
+    flex: 1 1 360px;
+    min-width: 0;
+  }
+  .hero-title {
+    font-weight: 900;
+    font-size: clamp(38px, 6vw, 56px);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+  }
+  .hero-title span {
+    display: block;
+  }
+  .icon {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ask {
+    max-width: 760px;
+  }
+</style>

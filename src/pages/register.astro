@@ -1,0 +1,44 @@
+---
+// 舊網址 register.html：與 login.html 共用元件，預設開啟「註冊」分頁
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AuthApp from '../islands/AuthApp';
+---
+
+<BaseLayout title="註冊" description="註冊 FortuneByte 帳號，保存占卜紀錄、回饋靈驗與否。" path="/register.html" noindex ads={false}>
+  <div class="container section auth-wrap">
+    <div class="card card-lg stack auth-card">
+      <header class="stack" style="--stack-gap: 8px">
+        <h1 class="section-title">註冊 FortuneByte</h1>
+        <p class="muted">建立帳號後可保存占卜紀錄、查看歷史，並回饋占卜是否靈驗。</p>
+      </header>
+      <AuthApp client:only="react" initialTab="register">
+        <p slot="fallback" class="muted">註冊表單載入中…</p>
+      </AuthApp>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .auth-wrap {
+    display: flex;
+    justify-content: center;
+  }
+  .auth-card {
+    width: 100%;
+    max-width: 460px;
+  }
+  .auth-card :global(.divider) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .auth-card :global(.divider)::before,
+  .auth-card :global(.divider)::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+</style>
