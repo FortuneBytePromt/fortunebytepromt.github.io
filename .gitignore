@@ -11,3 +11,12 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Astro
+dist/
+.astro/
+.env
+.env.production
+
+# Python
+__pycache__/
