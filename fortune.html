@@ -6,6 +6,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
 <title>🔮 易經數字卦占卜 | Fortune Byte</title>
+<meta name="description" content="易經數字卦線上占卜：輸入問題與三個數字立即起卦，獲得卦辭、爻辭與白話解讀。">
+<link rel="canonical" href="https://fortunebytepromt.github.io/fortune.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="易經數字卦占卜 | Fortune Byte">
+<meta property="og:description" content="輸入問題與三個數字立即起卦，獲得卦辭、爻辭與白話解讀。">
+<meta property="og:url" content="https://fortunebytepromt.github.io/fortune.html">
+<meta property="og:image" content="https://fortunebytepromt.github.io/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
@@ -485,6 +495,10 @@
       <div class="spinner">🔮</div><br>解卦中，請稍候…
     </div>
     <div id="result" class="output"></div>
+    <div id="shareBox" style="display:none;margin-top:14px;gap:10px;flex-wrap:wrap;">
+      <a id="shareLink" class="btn" href="#" target="_blank" rel="noopener">📖 此卦專頁</a>
+      <button class="btn" id="shareBtn" type="button">📤 分享此卦</button>
+    </div>
   </div>
 
 </div>
@@ -536,6 +550,24 @@ function openInChatGPT() {
   if (!document.getElementById('noAutoSend').checked) window.open(url, '_blank');
 }
 
+// 占卜後設定「分享此卦」：連到該卦的 SEO 專頁，並提供原生分享 / 複製連結。
+function setupShare(num, name) {
+  if (!num) return;
+  const nn = String(num).padStart(2, '0');
+  const url = `https://fortunebytepromt.github.io/gua/${nn}.html`;
+  document.getElementById('shareLink').href = url;
+  document.getElementById('shareBtn').onclick = async () => {
+    const shareData = { title: `易經・${name}`, text: `我占得「${name}」，來看看這個卦：`, url };
+    if (navigator.share) {
+      try { await navigator.share(shareData); } catch (e) {}
+    } else {
+      try { await navigator.clipboard.writeText(url); alert('已複製此卦連結！'); }
+      catch (e) { prompt('複製此卦連結：', url); }
+    }
+  };
+  document.getElementById('shareBox').style.display = 'flex';
+}
+
 function generateRandom() {
   const [n1,n2,n3] = getTimeBasedNumbers();
   document.getElementById('num1').value = n1;
@@ -550,6 +582,7 @@ async function calculateHexagram() {
   const loading = document.getElementById('loading');
   calcBtn.disabled = true;
   loading.style.display = 'block';
+  document.getElementById('shareBox').style.display = 'none';
 
   if (!await ensureUsageLimit()) {
     alert('您今日的使用次數已達上限，請明天再試。');
@@ -629,6 +662,7 @@ async function calculateHexagram() {
     const resultEl = document.getElementById('result');
     resultEl.style.whiteSpace = 'pre-wrap';
     resultEl.textContent = result;
+    setupShare(baseGuaNum, baseJsonKey ? baseJsonKey.split('_')[1] : '此卦');
     lastPrompt = result;
     openInChatGPT();
 
