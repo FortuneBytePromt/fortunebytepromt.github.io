@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import articlesData from '../data/articles.json';
+import { PALACES } from '../lib/palaces';
+
+interface Article {
+  id: string;
+  group: string;
+  title: string;
+  description: string;
+  date: string;
+}
+const ARTICLES = articlesData as Article[];
+const byGroup = (g: string) => ARTICLES.filter((a) => a.group === g);
+
+const sections = [
+  {
+    id: 'learn',
+    title: '易經內容深度學習',
+    items: [
+      { href: '/gua/index.html', title: '六十四卦總覽', desc: '逐卦查閱卦辭與六爻爻辭。' },
+      ...byGroup('learn').map((a) => ({ href: `/${a.id}.html`, title: a.title, desc: a.description })),
+      ...PALACES.map((p) => ({
+        href: `/${p.id}.html`,
+        title: `易經六十四卦詳解：${p.palace}宮八卦`,
+        desc: `京房八宮的${p.palace}宮，附卦辭與六爻爻辭。`,
+      })),
+    ],
+  },
+  {
+    id: 'case',
+    title: '占卜實例驗證',
+    items: byGroup('case').map((a) => ({ href: `/${a.id}.html`, title: a.title, desc: a.description })),
+  },
+  {
+    id: 'notes',
+    title: '隨手記',
+    items: byGroup('notes').map((a) => ({ href: `/${a.id}.html`, title: a.title, desc: a.description })),
+  },
+  {
+    id: 'guide',
+    title: '使用說明',
+    items: [
+      { href: '/articles/guide.html', title: '易經數字卦占卜使用指南', desc: '從選擇問題類型到閱讀解析的完整步驟。' },
+      { href: '/about.html', title: '關於與方法', desc: '起卦原理、AI 解讀說明與資料使用方式。' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="易經文章"
+  description="FortuneByte 易經文章：六十四卦與京房八宮詳解、數字卦原理、真實占例與使用指南。"
+  path="/articles.html"
+  active="/articles.html"
+>
+  <div class="container section stack" style="--stack-gap: 48px">
+    <header class="stack" style="--stack-gap: 12px">
+      <p class="eyebrow">文章</p>
+      <h1 class="page-title">易經文章</h1>
+      <p class="lead">從六十四卦與八宮的基礎，到數字卦的原理與真實占例。</p>
+    </header>
+    {
+      sections.map((s) => (
+        <section class="stack" style="--stack-gap: 20px" aria-labelledby={`s-${s.id}`}>
+          <h2 id={`s-${s.id}`} class="section-title">
+            {s.title}
+          </h2>
+          <div class="grid-cards">
+            {s.items.map((it) => (
+              <a href={it.href} class="card">
+                <span class="card-title">{it.title}</span>
+                <span class="card-desc">{it.desc}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

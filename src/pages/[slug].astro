@@ -1,0 +1,192 @@
+---
+// 根目錄的文章頁，沿用舊網址：
+//  - Y_0001、E_0001、E_0002、F_0001、F_0002：內容由 tools/convert-articles.mjs 從舊頁逐字轉出
+//  - Y_0002–Y_0009：京房八宮，卦辭爻辭由 gua.json 產生
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import HexagramGlyph from '../components/HexagramGlyph.astro';
+import articlesData from '../data/articles.json';
+import { PALACES, PALACE_STAGES, type Palace } from '../lib/palaces';
+import { getHexagram, guaciBody } from '../lib/iching';
+
+interface Article {
+  id: string;
+  group: 'learn' | 'case' | 'notes';
+  title: string;
+  description: string;
+  date: string;
+  category: string;
+  html: string;
+}
+const ARTICLES = articlesData as Article[];
+
+type Props = { kind: 'article'; article: Article } | { kind: 'palace'; palace: Palace };
+
+export function getStaticPaths() {
+  return [
+    ...(articlesData as Article[]).map((article) => ({
+      params: { slug: article.id },
+      props: { kind: 'article' as const, article },
+    })),
+    ...PALACES.map((palace) => ({ params: { slug: palace.id }, props: { kind: 'palace' as const, palace } })),
+  ];
+}
+
+const props = Astro.props as Props;
+// 寬表格包一層可橫向捲動的容器（手機版）
+const wrapTables = (html: string) =>
+  html.replace(/<table/g, '<div class="table-wrap"><table').replace(/<\/table>/g, '</table></div>');
+---
+
+{
+  props.kind === 'article' ? (
+    <ArticleLayout
+      title={props.article.title}
+      description={props.article.description}
+      path={`/${props.article.id}.html`}
+      eyebrow={props.article.category}
+      date={props.article.date}
+    >
+      <div class="prose" set:html={wrapTables(props.article.html)} />
+      {props.article.id === 'Y_0001' && (
+        <section class="stack" style="--stack-gap: 16px" aria-labelledby="palace-links">
+          <h2 id="palace-links" class="section-title">依京房八宮閱讀</h2>
+          <div class="grid-cards">
+            {PALACES.map((p) => (
+              <a href={`/${p.id}.html`} class="card">
+                <span class="card-title">{p.palace}宮</span>
+                <span class="card-desc">{p.hexagrams.map((n) => getHexagram(n).name).join('、')}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+      {(() => {
+        const related = ARTICLES.filter((a) => a.group === props.article.group && a.id !== props.article.id);
+        return related.length > 0 ? (
+          <section class="stack" style="--stack-gap: 12px" aria-labelledby="related">
+            <h2 id="related" class="section-title">延伸閱讀</h2>
+            <ul class="related">
+              {related.map((a) => (
+                <li>
+                  <a href={`/${a.id}.html`}>{a.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null;
+      })()}
+    </ArticleLayout>
+  ) : (
+    (() => {
+      const p = props.palace;
+      const hexes = p.hexagrams.map((n) => getHexagram(n));
+      const sequence = hexes.map((h, i) => `${PALACE_STAGES[i]}${h.name}`).join('、');
+      const title = `易經六十四卦詳解：${p.palace}宮八卦`;
+      const description = `京房八宮的${p.palace}宮：${sequence}。每卦附卦辭與六爻爻辭原文。`;
+      const idx = PALACES.findIndex((x) => x.id === p.id);
+      const prev = PALACES[idx - 1];
+      const next = PALACES[idx + 1];
+      return (
+        <ArticleLayout title={title} description={description} path={`/${p.id}.html`} eyebrow="京房八宮" date={p.date}>
+          <p class="lead">
+            京房八宮將六十四卦分為八宮，每宮以一個八純卦為本宮，依序變爻得到一世至五世卦，再經遊魂、歸魂共八卦。
+            {p.palace}宮以{hexes[0].name}為本宮，依序為：{sequence}。
+          </p>
+          <ol class="palace-list">
+            {hexes.map((h, i) => (
+              <li class="card palace-card">
+                <div class="palace-head">
+                  <HexagramGlyph num={h.num} size="sm" />
+                  <div class="stack" style="--stack-gap: 2px">
+                    <span class="eyebrow">{PALACE_STAGES[i]}卦 · 第 {h.num} 卦</span>
+                    <h2 class="palace-name">
+                      <a href={`/gua/${String(h.num).padStart(2, '0')}.html`}>{h.name}</a>
+                    </h2>
+                  </div>
+                </div>
+                <p class="palace-guaci">{guaciBody(h)}</p>
+                <ul class="palace-yao">
+                  {h.yao.map((y) => (
+                    <li>
+                      <span class="yao-pos">{y.pos}</span>
+                      <span>{y.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+          <Fragment slot="foot">
+            {prev && <a href={`/${prev.id}.html`}>← {prev.palace}宮</a>}
+            {next && <a href={`/${next.id}.html`}>{next.palace}宮 →</a>}
+          </Fragment>
+        </ArticleLayout>
+      );
+    })()
+  )
+}
+
+<style>
+  .related {
+    margin: 0;
+    padding-left: 1.2em;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .palace-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .palace-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .palace-head {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .palace-name {
+    font-size: 26px;
+  }
+  .palace-name a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .palace-name a:hover {
+    color: var(--gold-strong);
+  }
+  .palace-guaci {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: var(--text-2);
+    line-height: 1.8;
+  }
+  .palace-yao {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--body);
+  }
+  .palace-yao li {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    line-height: 1.8;
+  }
+  .yao-pos {
+    color: var(--gold-strong);
+    font-family: var(--font-serif);
+    min-width: 3em;
+    flex-shrink: 0;
+  }
+</style>

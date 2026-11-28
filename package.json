@@ -27,6 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "node-html-parser": "^9.0.7",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },

@@ -1,0 +1,29 @@
+---
+// 卦象（六爻）：由上而下顯示；可標示變爻。樣式見 global.css 的 .glyph。
+import { getHexagram, linesOf } from '../lib/iching';
+
+interface Props {
+  num: number;
+  /** 變爻位置（0 = 初爻），選填 */
+  changeIndex?: number;
+  size?: 'sm' | 'md' | 'lg';
+}
+const { num, changeIndex, size = 'md' } = Astro.props;
+const h = getHexagram(num);
+const bottomUp = linesOf(num);
+const label = `${h.name}卦象：由下而上為${bottomUp.map((l) => (l === 'yang' ? '陽' : '陰')).join('、')}`;
+const SIZES = {
+  sm: '--glyph-w: 56px; --glyph-h: 6px; --glyph-gap: 5px',
+  md: '--glyph-w: 96px; --glyph-h: 10px; --glyph-gap: 9px',
+  lg: '--glyph-w: 132px; --glyph-h: 13px; --glyph-gap: 11px',
+};
+const topDown = bottomUp.map((kind, i) => ({ kind, i })).reverse();
+---
+
+<div class="glyph" role="img" aria-label={label} style={SIZES[size]}>
+  {
+    topDown.map(({ kind, i }) => (
+      <span class:list={['glyph-line', kind === 'yang' ? 'glyph-yang' : 'glyph-yin', { 'glyph-changing': i === changeIndex }]} />
+    ))
+  }
+</div>

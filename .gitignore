@@ -20,3 +20,6 @@ dist/
 
 # Python
 __pycache__/
+
+# 本機工具設定
+.claude/

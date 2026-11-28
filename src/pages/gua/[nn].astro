@@ -1,0 +1,175 @@
+---
+// 64 卦專頁：輸出 gua/01.html … gua/64.html（沿用舊站網址與 OG 圖路徑）
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HexagramGlyph from '../../components/HexagramGlyph.astro';
+import { HEXAGRAMS, getHexagram, guaciBody } from '../../lib/iching';
+import { palaceOf } from '../../lib/palaces';
+import { SITE } from '../../config';
+
+export function getStaticPaths() {
+  return HEXAGRAMS.map((h) => ({ params: { nn: String(h.num).padStart(2, '0') }, props: { num: h.num } }));
+}
+
+const { num } = Astro.props;
+const h = getHexagram(num);
+const nn = String(num).padStart(2, '0');
+const prev = num > 1 ? getHexagram(num - 1) : null;
+const next = num < 64 ? getHexagram(num + 1) : null;
+const pad = (n: number) => String(n).padStart(2, '0');
+const { palace, stage } = palaceOf(num);
+const body = guaciBody(h);
+const path = `/gua/${nn}.html`;
+
+const title = `第${num}卦 ${h.name} — 卦辭與六爻爻辭`;
+const description = `第${num}卦${h.name}：${body}查看${h.name}的卦辭與六爻爻辭原文，屬京房八宮${palace.palace}宮${stage}卦。`.slice(0, 150);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `第${num}卦 ${h.name}`,
+    description,
+    inLanguage: 'zh-Hant',
+    mainEntityOfPage: SITE.url + path,
+    image: `${SITE.url}/gua/og/${nn}.png`,
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: '六十四卦', item: SITE.url + '/gua/index.html' },
+      { '@type': 'ListItem', position: 3, name: h.name, item: SITE.url + path },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  ogImage={`/gua/og/${nn}.png`}
+  ogType="article"
+  jsonLd={jsonLd}
+  active="/gua/index.html"
+>
+  <article class="container container-narrow section stack" style="--stack-gap: 40px">
+    <nav aria-label="麵包屑" class="breadcrumb">
+      <a href="/">首頁</a><span aria-hidden="true">/</span><a href="/gua/index.html">六十四卦</a><span
+        aria-hidden="true">/</span><span aria-current="page">{h.name}</span>
+    </nav>
+
+    <header class="gua-head">
+      <HexagramGlyph num={num} size="lg" />
+      <div class="stack" style="--stack-gap: 8px">
+        <p class="eyebrow">第 {num} 卦 · {palace.palace}宮{stage}</p>
+        <h1 class="page-title">{h.name}</h1>
+      </div>
+    </header>
+
+    <section class="stack" style="--stack-gap: 16px" aria-labelledby="guaci">
+      <h2 id="guaci" class="section-title">卦辭</h2>
+      <p class="card guaci">{body}</p>
+    </section>
+
+    <section class="stack" style="--stack-gap: 16px" aria-labelledby="yao">
+      <h2 id="yao" class="section-title">六爻爻辭</h2>
+      <ol class="yao-list">
+        {
+          h.yao.map((y) => (
+            <li>
+              <span class="yao-pos">{y.pos}</span>
+              <span>{y.text}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="muted note">爻由下而上排列：初爻在最下，上爻在最上。</p>
+    </section>
+
+    <section class="card card-lg stack" style="--stack-gap: 16px" aria-labelledby="about">
+      <h2 id="about" class="section-title">關於「{h.name}」</h2>
+      <p class="body">
+        {h.name}是易經六十四卦中的第 {num} 卦，在京房八宮中屬於<a href={`/${palace.id}.html`}>{palace.palace}宮</a>的{stage}卦。以上為其卦辭與六爻爻辭原文，可作為占得此卦時的解讀依據。
+      </p>
+      <div class="btn-row">
+        <a href="/fortune.html" class="btn btn-primary">用易經數字卦為我占卜</a>
+        <a href={`/${palace.id}.html`} class="btn">看{palace.palace}宮八卦</a>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="上一卦與下一卦">
+      {prev ? <a href={`/gua/${pad(prev.num)}.html`}>← 第{prev.num}卦 {prev.name}</a> : <span />}
+      {next ? <a href={`/gua/${pad(next.num)}.html`}>第{next.num}卦 {next.name} →</a> : <span />}
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .gua-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px;
+  }
+  .guaci {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    line-height: 1.9;
+    color: var(--text);
+  }
+  .yao-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .yao-list li {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    color: var(--body);
+    line-height: 1.8;
+  }
+  .yao-pos {
+    color: var(--gold-strong);
+    font-family: var(--font-serif);
+    font-weight: 700;
+    min-width: 3em;
+    flex-shrink: 0;
+  }
+  .note {
+    font-size: 14px;
+  }
+  .body {
+    color: var(--body);
+  }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .pager a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+</style>

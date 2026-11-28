@@ -1,0 +1,83 @@
+---
+// 關於與方法（藍圖 G：責任設計；同時提供 Google 重視的方法透明度與可信度資訊）
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { SITE } from '../config';
+
+const trigrams = [
+  ['1', '乾', '天'],
+  ['2', '兌', '澤'],
+  ['3', '離', '火'],
+  ['4', '震', '雷'],
+  ['5', '巽', '風'],
+  ['6', '坎', '水'],
+  ['7', '艮', '山'],
+  ['0（即 8）', '坤', '地'],
+];
+---
+
+<ArticleLayout
+  title="關於與方法"
+  description="FortuneByte 的起卦方法（數字除以 8 與 6 取餘數）、本卦／之卦／互卦／覆卦的意義、AI 解讀的限制、敏感主題的提醒，以及資料與隱私說明。"
+  path="/about.html"
+  eyebrow="關於本站"
+>
+  <div class="prose">
+    <h2>FortuneByte 是什麼</h2>
+    <p>
+      FortuneByte 是一個易經數字卦（梅花易數）的線上起卦工具與學習網站。你可以用三個數字起卦，查閱卦辭與爻辭，並閱讀六十四卦、京房八宮與占例等文章。我們把易經當成<strong>反思與啟發的工具</strong>，而不是預言未來的答案。
+    </p>
+
+    <h2>起卦方法</h2>
+    <p>輸入三個 100–999 的數字：</p>
+    <ol>
+      <li><strong>第一個數字除以 8 的餘數</strong>決定下卦；</li>
+      <li><strong>第二個數字除以 8 的餘數</strong>決定上卦；</li>
+      <li><strong>第三個數字除以 6 的餘數</strong>決定變爻（餘數 1 為初爻……餘數 0 為上爻）。</li>
+    </ol>
+    <p>餘數對應先天八卦數：</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>餘數</th><th>卦</th><th>象</th></tr>
+        </thead>
+        <tbody>
+          {trigrams.map(([n, g, x]) => <tr><td>{n}</td><td>{g}</td><td>{x}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p>上下卦相重得到<strong>本卦</strong>，再由本卦推出：</p>
+    <ul>
+      <li><strong>之卦</strong>：把變爻陰陽互換後的卦，代表事情的發展方向；</li>
+      <li><strong>互卦</strong>：取本卦二、三、四爻為下卦，三、四、五爻為上卦，代表過程中的內在狀態；</li>
+      <li><strong>覆卦</strong>：把本卦上下顛倒，代表換個立場看同一件事。</li>
+    </ul>
+    <p>卦辭與爻辭依通行本《周易》；八宮分類依京房八宮。</p>
+
+    <h2>關於 AI 解讀</h2>
+    <p>
+      若使用 AI 解卦，你的問題與卦象會傳送給 AI 服務，由它依卦辭與爻辭產生白話解讀。AI 可能誤解、遺漏或過度推論，解讀<strong>僅供參考</strong>；請把它當成一個思考角度，最終判斷仍在你自己。
+    </p>
+
+    <h2>三不占</h2>
+    <p>
+      傳統上有「不誠不占、不義不占、不疑不占」的原則：心不誠不占、為不義之事不占、心中沒有疑惑不占。同一件事反覆占問（「再三瀆」）也不宜，一天問一次就好。
+    </p>
+
+    <h2>健康、財務與心理困擾</h2>
+    <p>
+      涉及健康、醫療、法律、投資或財務的重大決定，請以醫師、律師或專業顧問的意見為主，不要只依據占卜結果。如果你正感到強烈的焦慮、低落或無助，請與信任的人聊聊，或撥打衛福部<strong>安心專線 1925</strong>（24 小時、免付費）。
+    </p>
+
+    <h2>資料與隱私</h2>
+    <ul>
+      <li>不登入也能起卦；登入後，你的占卜紀錄會存放在 Google Firebase，只有你本人可以讀取，並可隨時在「我的占卜紀錄」刪除。</li>
+      <li>你對結果「靈驗／未應」的回饋，只會以匿名、彙總的方式出現在<a href="/stats.html">靈驗率統計</a>，樣本數過少的類別不會公開。</li>
+      <li>本站使用 Google AdSense 顯示廣告，並可能使用 Google Analytics 了解整體造訪情況。</li>
+    </ul>
+
+    <h2>聯絡我們</h2>
+    <p>
+      對內容有建議或發現錯誤，歡迎來信：<a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>。
+    </p>
+  </div>
+</ArticleLayout>
