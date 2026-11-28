@@ -1,7 +1,7 @@
 // 每日次數：統一只用 userUsage/{uid}_{YYYYMMDD}（UTC）＋ settings/system.dailyLimit。
 // 取代舊站互不相通的 user_limits / fortune_records / userUsage 三套計數。
 // 有部署 AI Worker 時由 Worker 在後端計次並強制；未部署時由前端計次（僅供顯示剩餘次數）。
-import { doc, getDoc, increment, setDoc } from 'firebase/firestore';
+import { doc, getDoc, increment, setDoc } from 'firebase/firestore/lite';
 import { db } from './firebase';
 
 export const DEFAULT_DAILY_LIMIT = 5;

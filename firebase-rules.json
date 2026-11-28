@@ -97,6 +97,12 @@ service cloud.firestore {
       allow create: if isSignedIn();
     }
 
+    // 公開靈驗率統計（藍圖 B）：只含匿名彙總數字，所有人可讀，僅管理員可寫
+    match /stats/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // 管理區塊：僅管理員
     match /admin/{document=**} {
       allow read, write: if isAdmin();

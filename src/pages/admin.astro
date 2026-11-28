@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdminApp from '../islands/AdminApp';
+---
+
+<BaseLayout title="管理後台" description="FortuneByte 管理後台" path="/admin.html" noindex ads={false}>
+  <div class="container section stack" style="--stack-gap: 28px">
+    <header class="stack" style="--stack-gap: 8px">
+      <p class="eyebrow">管理員</p>
+      <h1 class="page-title">管理後台</h1>
+    </header>
+    <AdminApp client:only="react">
+      <p slot="fallback" class="muted">後台載入中…</p>
+    </AdminApp>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .kpi {
+    font-family: var(--font-serif);
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--gold-strong);
+  }
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 160px;
+  }
+  .bar-col {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+  }
+  .bar {
+    width: 100%;
+    min-height: 2px;
+    background: var(--gold);
+    border-radius: 3px 3px 0 0;
+  }
+  .bars-axis {
+    display: flex;
+    justify-content: space-between;
+  }
+  .table-scroll {
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .data-table th,
+  .data-table td {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 8px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .data-table th {
+    color: var(--text-2);
+    font-weight: 500;
+  }
+  .data-table .cell-wrap {
+    white-space: normal;
+    min-width: 200px;
+  }
+  .admin-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+  }
+</style>

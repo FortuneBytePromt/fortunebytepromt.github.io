@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HistoryApp from '../islands/HistoryApp';
+---
+
+<BaseLayout title="我的占卜紀錄" description="查看你的易經占卜紀錄、回饋靈驗與否。" path="/history.html" noindex ads={false}>
+  <div class="container container-narrow section stack" style="--stack-gap: 28px">
+    <header class="stack" style="--stack-gap: 10px">
+      <p class="eyebrow">占卜紀錄</p>
+      <h1 class="page-title">我的占卜紀錄</h1>
+      <p class="muted">事情發生後，回來標記這一卦「靈驗」或「未應」。你的回饋會以匿名、彙總的方式呈現在<a href="/stats.html">靈驗率統計</a>。</p>
+    </header>
+    <HistoryApp client:only="react">
+      <p slot="fallback" class="muted">紀錄載入中…</p>
+    </HistoryApp>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .records {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .record-head {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .record-q {
+    color: var(--text);
+    font-size: 17px;
+    word-break: break-word;
+  }
+  .record-ai {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .record .btn[data-active='true'] {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+  }
+</style>

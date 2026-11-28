@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FortuneApp from '../islands/FortuneApp';
+import { SITE } from '../config';
+
+const description = '易經數字卦線上占卜：輸入問題與三個數字（或依當下時間）起卦，立即取得本卦、之卦、互卦、覆卦與變爻爻辭，並以白話解讀。';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'FortuneByte 易經數字卦占卜',
+  url: SITE.url + '/fortune.html',
+  applicationCategory: 'LifestyleApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'zh-Hant',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'TWD' },
+};
+---
+
+<BaseLayout title="易經數字卦占卜" description={description} path="/fortune.html" jsonLd={jsonLd} active="/fortune.html">
+  <div class="container container-narrow section stack" style="--stack-gap: 32px">
+    <header class="stack" style="--stack-gap: 12px">
+      <p class="eyebrow">易經數字卦 · 梅花易數</p>
+      <h1 class="page-title">易經數字卦占卜</h1>
+      <p class="lead">選擇問題類型、寫下想問的事，輸入三個數字或依當下時間起卦。</p>
+    </header>
+
+    <FortuneApp client:only="react">
+      <div slot="fallback" class="card card-lg" style="min-height: 520px">
+        <p class="muted">占卜工具載入中…（需要啟用 JavaScript）</p>
+      </div>
+    </FortuneApp>
+
+    <section class="stack" style="--stack-gap: 14px" aria-labelledby="how">
+      <h2 id="how" class="section-title">怎麼起卦</h2>
+      <ol class="how">
+        <li>第一個數字除以 8 的餘數決定<strong>下卦</strong>，第二個數字決定<strong>上卦</strong>，餘數對應先天八卦數（1 乾、2 兌、3 離、4 震、5 巽、6 坎、7 艮、0 坤）。</li>
+        <li>第三個數字除以 6 的餘數決定<strong>變爻</strong>（餘數 1 為初爻，0 為上爻）。</li>
+        <li>由本卦推出之卦、互卦與覆卦，再依卦辭與變爻爻辭解讀。</li>
+      </ol>
+      <p class="muted">
+        詳細說明請見<a href="/about.html">關於與方法</a>與<a href="/articles/guide.html">使用指南</a>。有任何建議，歡迎填寫<a
+          href={SITE.feedbackForm}
+          target="_blank"
+          rel="noopener">意見表單</a
+        >。
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .how {
+    margin: 0;
+    padding-left: 1.4em;
+    color: var(--body);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .how strong {
+    color: var(--text);
+  }
+</style>

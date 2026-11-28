@@ -2,7 +2,7 @@
 // 這份設定是 Firebase 網頁端的公開識別資訊（本來就會出現在前端），安全性由 Firestore 規則把關。
 import { initializeApp, getApps } from 'firebase/app';
 import { getAuth, onAuthStateChanged, type User } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
+import { getFirestore } from 'firebase/firestore/lite';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyBL3wpZ474dkRn2xtPA6bH66FOlz9itrmk',
