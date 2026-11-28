@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatsView from '../islands/StatsView';
+import { MIN_SAMPLE } from '../lib/stats';
+---
+
+<BaseLayout
+  title="靈驗率統計 — 使用者回饋彙總"
+  description="FortuneByte 使用者在占卜後回饋「靈驗」或「未應」的匿名彙總，依問題類型與本卦統計。"
+  path="/stats.html"
+  active="/stats.html"
+>
+  <div class="container container-narrow section stack" style="--stack-gap: 32px">
+    <header class="stack" style="--stack-gap: 12px">
+      <p class="eyebrow">靈驗率</p>
+      <h1 class="page-title">靈驗率統計</h1>
+      <p class="lead">使用者在事情發生後，回到紀錄頁標記這一卦「靈驗」或「未應」。這裡是這些回饋的匿名彙總。</p>
+    </header>
+
+    <StatsView client:only="react">
+      <p slot="fallback" class="muted">讀取統計中…</p>
+    </StatsView>
+
+    <section class="card card-lg stack" style="--stack-gap: 12px" aria-labelledby="read">
+      <h2 id="read" class="section-title">怎麼看這些數字</h2>
+      <ul class="caveats">
+        <li>數字來自使用者<strong>自己的主觀評價</strong>，不是科學實驗，也不代表占卜能預測未來。</li>
+        <li>會回來回饋的人本身就可能偏向某種結果（選擇性偏差），比例僅供參考。</li>
+        <li>為避免少數回饋造成誤導，回饋少於 {MIN_SAMPLE} 筆的卦與問題類型不公開。</li>
+        <li>統計只包含彙總數字，不含任何問題內容或個人資料。</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .caveats {
+    margin: 0;
+    padding-left: 1.3em;
+    color: var(--body);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .caveats strong {
+    color: var(--text);
+  }
+  .kpi {
+    font-family: var(--font-serif);
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--gold-strong);
+  }
+  .table-scroll {
+    overflow-x: auto;
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .data-table th,
+  .data-table td {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 8px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .data-table th {
+    color: var(--text-2);
+    font-weight: 500;
+  }
+  .rate {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .rate-track {
+    width: 120px;
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .rate-fill {
+    display: block;
+    height: 100%;
+    background: var(--gold);
+  }
+</style>

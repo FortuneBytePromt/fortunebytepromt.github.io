@@ -25,7 +25,8 @@ Gemini API key 只存在 Worker secret，**絕不進前端**。
 
 ### 4. 取得 Worker URL
 部署後網址形如 `https://fortunebyte-interpret.<你的帳號>.workers.dev`。
-把它填進前端 `fortune.html` 的 `WORKER_URL` 常數（見前端 PR）。
+把它填進 `src/config.ts` 的 `workerUrl`（例：`workerUrl: 'https://fortunebyte-interpret.xxx.workers.dev/'`），重新建置部署即可。
+未填時，占卜頁會自動退回「複製提示詞到 ChatGPT」，網站其他功能不受影響。
 
 ## 本機測試（可選，需 Node）
 若日後裝了 Node，可用 `npx wrangler dev` 在本機跑；`ALLOWED_ORIGIN` 暫時加上你的本機網址即可。

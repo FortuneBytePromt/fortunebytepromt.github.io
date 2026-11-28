@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DailyGua from '../islands/DailyGua';
+---
+
+<BaseLayout
+  title="今日一卦 — 每日易經卦象"
+  description="FortuneByte 每日一卦：每天一個易經卦象與變爻爻辭，所有人同一卦，適合作為一天的反思起點。"
+  path="/daily.html"
+  active="/daily.html"
+>
+  <div class="container container-narrow section stack" style="--stack-gap: 32px">
+    <header class="stack" style="--stack-gap: 12px">
+      <p class="eyebrow">每日一卦</p>
+      <h1 class="page-title">今日一卦</h1>
+      <p class="lead">每天一個卦象，所有人看到的都一樣。讀一讀卦辭與今日的變爻，把它當成今天的一個提醒。</p>
+    </header>
+
+    <DailyGua client:only="react">
+      <div slot="fallback" class="skeleton" aria-hidden="true"></div>
+    </DailyGua>
+
+    <section class="stack" style="--stack-gap: 12px" aria-labelledby="what">
+      <h2 id="what" class="section-title">今日一卦怎麼來的</h2>
+      <p class="muted">
+        今日一卦以台灣日期為種子產生三個數字，再用與<a href="/fortune.html">數字卦占卜</a>相同的方法起卦，所以同一天每個人看到的卦相同，隔天自動換新。它不是針對你個人問題的占卜；想問自己的事，請到占卜頁起卦。
+      </p>
+    </section>
+  </div>
+</BaseLayout>

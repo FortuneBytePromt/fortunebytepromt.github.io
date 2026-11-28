@@ -1,0 +1,20 @@
+{
+  "name": "FortuneByte 易經數字卦占卜",
+  "short_name": "FortuneByte",
+  "description": "易經數字卦占卜、每日一卦與六十四卦。",
+  "lang": "zh-Hant",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0E1120",
+  "theme_color": "#0E1120",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "今日一卦", "url": "/daily.html", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "開始占卜", "url": "/fortune.html", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
