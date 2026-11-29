@@ -38,6 +38,7 @@ const DEFAULT_ORIGIN = "https://fortunebytepromt.github.io";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 const DEFAULT_WORKERS_AI_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const MAX_OUTPUT_TOKENS = 1500;
+const MAX_BODY_BYTES = 16 * 1024;
 const JWK_URL =
   "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 
@@ -55,25 +56,39 @@ export default {
       return json({ error: "Method not allowed" }, 405, origin);
     }
 
+    // 請求大小上限：正常請求（token + 卦象資料）約 2–4 KB
+    const declared = Number(request.headers.get("content-length") || 0);
+    if (declared > MAX_BODY_BYTES) {
+      return json({ error: "PayloadTooLarge" }, 413, origin);
+    }
     let body;
     try {
-      body = await request.json();
+      const raw = await request.text();
+      if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) {
+        return json({ error: "PayloadTooLarge" }, 413, origin);
+      }
+      body = JSON.parse(raw);
     } catch {
       return json({ error: "Invalid JSON" }, 400, origin);
     }
     const { idToken, payload } = body || {};
-    if (!idToken || !payload) {
+    if (typeof idToken !== "string" || !idToken || !payload || typeof payload !== "object") {
       return json({ error: "Missing idToken or payload" }, 400, origin);
+    }
+    const invalid = validatePayload(payload);
+    if (invalid) {
+      return json({ error: "InvalidPayload", field: invalid }, 400, origin);
     }
 
     const projectId = env.FIREBASE_PROJECT_ID || DEFAULT_PROJECT_ID;
 
-    // 1. 驗證 token
+    // 1. 驗證 token（失敗原因只記在 Worker Logs，不回傳給用戶端）
     let claims;
     try {
       claims = await verifyFirebaseToken(idToken, projectId);
     } catch (e) {
-      return json({ error: "Unauthorized", detail: String(e.message || e) }, 401, origin);
+      console.warn("token rejected:", String(e.message || e));
+      return json({ error: "Unauthorized" }, 401, origin);
     }
     const uid = claims.sub;
 
@@ -86,7 +101,8 @@ export default {
       // 通過 → 先記住要遞增的目標（成功取得 LLM 回應後再寫）
       request._usage = { docId, nextCount: count + 1, idToken, projectId };
     } catch (e) {
-      return json({ error: "UsageCheckFailed", detail: String(e.message || e) }, 500, origin);
+      console.error("usage check failed:", String(e.message || e));
+      return json({ error: "UsageCheckFailed" }, 500, origin);
     }
 
     // 3. 組 prompt → 呼叫 LLM（串流）
@@ -96,7 +112,8 @@ export default {
     try {
       upstream = await callLLM(env, provider, systemPrompt, userContent);
     } catch (e) {
-      return json({ error: "LLMError", detail: String(e.message || e) }, 502, origin);
+      console.error("LLM call failed:", String(e.message || e));
+      return json({ error: "LLMError" }, 502, origin);
     }
 
     // 4. 取得 200 後先遞增計次，再把文字串流回瀏覽器
@@ -118,6 +135,30 @@ export default {
     });
   },
 };
+
+// ---------- 輸入檢查 ----------
+// 每個欄位必須是字串（或不提供）且不超過長度上限；問題在前端限制 300 字。
+// 避免單一使用者用超長內容快速耗盡全站共用的 Workers AI 免費額度。
+const FIELD_LIMITS = {
+  questionType: 20,
+  question: 500,
+  baseLabel: 40,
+  guaCi: 200,
+  yaoName: 10,
+  yaoText: 200,
+  yaoXiang: 200,
+  changedJson: 40,
+  huJson: 40,
+  fuJson: 40,
+};
+function validatePayload(p) {
+  for (const [field, max] of Object.entries(FIELD_LIMITS)) {
+    const v = p[field];
+    if (v === undefined || v === null) continue;
+    if (typeof v !== "string" || v.length > max) return field;
+  }
+  return null;
+}
 
 // ---------- CORS ----------
 function corsHeaders(origin) {
