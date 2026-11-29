@@ -21,7 +21,9 @@
  *
  * 環境變數 / binding（在 Cloudflare 後台設定）：
  *   - AI （Workers AI binding）     有設定時預設使用 workers-ai
- *   - WORKERS_AI_MODEL （var，可選） 預設 "@cf/zai-org/glm-4.7-flash"
+ *   - WORKERS_AI_MODEL （var，可選） 預設 "@cf/google/gemma-4-26b-a4b-it"
+ *     （2026-11-29 實測：首字約 0.5 秒、整篇約 14 秒、約 34 Neurons／次；
+ *       備案 "@cf/zai-org/glm-4.7-flash" 首字 0.4–30 秒、整篇 10–174 秒、約 60 Neurons／次）
  *   - GEMINI_API_KEY  （secret）    只有用 gemini 時需要
  *   - GEMINI_MODEL （var，可選）     預設 "gemini-3.5-flash-lite"
  *   - LLM_PROVIDER （var，可選）     "workers-ai" | "gemini"；未設定時有 AI binding 就用 workers-ai
@@ -34,7 +36,7 @@
 const DEFAULT_PROJECT_ID = "fortunebyte-ed969";
 const DEFAULT_ORIGIN = "https://fortunebytepromt.github.io";
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
-const DEFAULT_WORKERS_AI_MODEL = "@cf/zai-org/glm-4.7-flash";
+const DEFAULT_WORKERS_AI_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const MAX_OUTPUT_TOKENS = 1500;
 const JWK_URL =
   "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
@@ -255,6 +257,7 @@ function buildPrompt(p) {
 請精簡扼要、依據實際資料，不要加油添醋。
 卦辭、爻辭一律以使用者提供的原文為準，不可自行改寫或杜撰經文。
 一律使用台灣繁體中文（正體字）回答，不可出現簡體字。直接輸出解讀內容，不要輸出思考過程。
+使用純文字排版，不要使用 Markdown 符號（例如 **、#、* 項目符號）；條列請用「1.」「2.」。
 請以下列格式回答：
 📘 本卦解析
 🔄 爻辭白話解釋 + 義理分析

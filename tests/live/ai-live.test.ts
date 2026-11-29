@@ -20,6 +20,9 @@ const { CF_ACCOUNT_ID, CF_API_TOKEN, GEMINI_API_KEY } = process.env;
 const provider = process.env.AI_LIVE_PROVIDER === 'gemini' ? 'gemini' : 'workers-ai';
 const enabled = provider === 'gemini' ? Boolean(GEMINI_API_KEY) : Boolean(CF_ACCOUNT_ID && CF_API_TOKEN);
 const count = Math.min(384, Math.max(1, Number(process.env.AI_LIVE_COUNT) || 8));
+// 使用者等太久就算失敗：第一個字超過 10 秒，或整篇超過 60 秒
+const MAX_TTFT_MS = 10_000;
+const MAX_TOTAL_MS = 60_000;
 
 // 只有簡體才用的常見字（不含「无」：《易經》經文本來就寫「无咎」）
 const SIMPLIFIED_ONLY = [
@@ -40,7 +43,9 @@ type Row = {
   base: string;
   yao: string;
   ms: number;
+  ttftMs: number | null;
   chars: number;
+  warnings: string[];
   ok: boolean;
   problems: string[];
   text: string;
@@ -98,22 +103,26 @@ describe.skipIf(!enabled)(`真實模型抽樣（${provider}，${count} 組）`, 
     restore?.();
     const model =
       provider === 'gemini'
-        ? process.env.AI_LIVE_MODEL || 'gemini-3.5-flash-lite（預設）'
-        : process.env.AI_LIVE_MODEL || '@cf/zai-org/glm-4.7-flash（預設）';
+        ? process.env.AI_LIVE_MODEL || 'Worker 預設 Gemini 模型'
+        : process.env.AI_LIVE_MODEL || 'Worker 預設模型（實際名稱見下方原始串流的 model 欄位）';
     const passed = rows.filter((r) => r.ok).length;
     const avgMs = Math.round(rows.reduce((a, r) => a + r.ms, 0) / Math.max(1, rows.length));
+    const ttfts = rows.map((r) => r.ttftMs).filter((x): x is number => x !== null);
+    const avgTtft = Math.round(ttfts.reduce((a, b) => a + b, 0) / Math.max(1, ttfts.length));
+    const speed = `平均首字 ${(avgTtft / 1000).toFixed(1)} 秒、平均完成 ${(avgMs / 1000).toFixed(1)} 秒`;
     const lines = [
       `# AI 解卦真實模型抽樣報告`,
       '',
       `- 時間：${new Date().toISOString()}`,
       `- 供應商／模型：${provider} / ${model}`,
-      `- 結果：${passed} / ${rows.length} 組通過，平均 ${avgMs} ms`,
+      `- 結果：${passed} / ${rows.length} 組通過；${speed}`,
+      `- 速度門檻：首字 ≤ ${MAX_TTFT_MS / 1000} 秒、完成 ≤ ${MAX_TOTAL_MS / 1000} 秒`,
       '',
-      '| 組合 | 本卦 | 變爻 | 秒數 | 字數 | 結果 |',
-      '|---|---|---|---|---|---|',
+      '| 組合 | 本卦 | 變爻 | 首字秒數 | 完成秒數 | 字數 | 結果 | 提醒 |',
+      '|---|---|---|---|---|---|---|---|',
       ...rows.map(
         (r) =>
-          `| ${r.label} | ${r.base} | ${r.yao} | ${(r.ms / 1000).toFixed(1)} | ${r.chars} | ${r.ok ? '✅' : '❌ ' + r.problems.join('；')} |`,
+          `| ${r.label} | ${r.base} | ${r.yao} | ${r.ttftMs === null ? '—' : (r.ttftMs / 1000).toFixed(1)} | ${(r.ms / 1000).toFixed(1)} | ${r.chars} | ${r.ok ? '✅' : '❌ ' + r.problems.join('；')} | ${r.warnings.join('；')} |`,
       ),
       '',
       ...(rawSample ? ['## 原始串流樣本（第一組前 3000 字元）', '', '```text', rawSample, '```', ''] : []),
@@ -124,7 +133,7 @@ describe.skipIf(!enabled)(`真實模型抽樣（${provider}，${count} 組）`, 
     mkdirSync('.ai-live', { recursive: true });
     const file = `.ai-live/report-${new Date().toISOString().replace(/[:.]/g, '-')}.md`;
     writeFileSync(file, lines.join('\n'));
-    console.log(`\n${passed} / ${rows.length} 組通過，平均 ${avgMs} ms。完整報告：${file}\n`);
+    console.log(`\n${passed} / ${rows.length} 組通過；${speed}。完整報告：${file}\n`);
   });
 
   it.each(cases.map((c) => [c.n.join(','), c] as const))(
@@ -134,8 +143,11 @@ describe.skipIf(!enabled)(`真實模型抽樣（${provider}，${count} 組）`, 
       const questionType = QUESTION_TYPES[c.i % QUESTION_TYPES.length];
       const question = QUESTIONS[c.i % QUESTIONS.length];
       const t0 = Date.now();
+      let ttftMs: number | null = null;
       lastError = '';
-      const res = await streamInterpretation(WORKER_URL, token, workerPayload(r, questionType, question), () => {});
+      const res = await streamInterpretation(WORKER_URL, token, workerPayload(r, questionType, question), () => {
+        if (ttftMs === null) ttftMs = Date.now() - t0;
+      });
       const ms = Date.now() - t0;
       const text = res.ok ? res.text : '';
       const problems: string[] = [];
@@ -145,9 +157,13 @@ describe.skipIf(!enabled)(`真實模型抽樣（${provider}，${count} 組）`, 
       const simp = [...new Set([...text].filter((ch) => SIMPLIFIED_ONLY.includes(ch)))];
       if (simp.length) problems.push(`出現簡體字：${simp.join('')}`);
       for (const mark of ['📘', '🔄', '🔮', '🧙']) if (res.ok && !text.includes(mark)) problems.push(`缺少「${mark}」段落`);
-      rows.push({ label, base: r.base.name, yao: r.yao.pos, ms, chars: text.length, ok: problems.length === 0, problems, text });
+      if (res.ok && ttftMs !== null && ttftMs > MAX_TTFT_MS) problems.push(`首字太慢（${(ttftMs / 1000).toFixed(1)} 秒）`);
+      if (res.ok && ms > MAX_TOTAL_MS) problems.push(`完成太慢（${(ms / 1000).toFixed(1)} 秒）`);
+      // 前端會用 cleanAiText 清掉 Markdown，所以只列為提醒
+      const warnings = /\*\*|^#{1,6}\s|^\s*[*-]\s/m.test(text) ? ['含 Markdown 符號（前端會清除）'] : [];
+      rows.push({ label, base: r.base.name, yao: r.yao.pos, ms, ttftMs, chars: text.length, ok: problems.length === 0, problems, warnings, text });
       expect(problems).toEqual([]);
     },
-    120_000,
+    300_000,
   );
 });

@@ -94,7 +94,7 @@ describe('Workers AI 串流', () => {
     'data: [DONE]\n',
   ];
 
-  it('預設使用 glm-4.7-flash、關閉思考、過濾 <think> 與 reasoning_content、計次 +1', async () => {
+  it('預設使用 gemma-4-26b-a4b-it、關閉思考、過濾 <think> 與 reasoning_content、計次 +1', async () => {
     const ai = fakeAI(openaiChunks);
     env = { AI: ai, ALLOWED_ORIGIN: ORIGIN };
     const { res, body } = await post({ idToken: token, payload });
@@ -102,7 +102,7 @@ describe('Workers AI 串流', () => {
     expect(body).toBe('📘 本卦解析：乾為天。');
     expect(res.headers.get('access-control-allow-origin')).toBe(ORIGIN);
     expect(res.headers.get('cache-control')).toBe('no-store');
-    expect(ai.runs[0].model).toBe('@cf/zai-org/glm-4.7-flash');
+    expect(ai.runs[0].model).toBe('@cf/google/gemma-4-26b-a4b-it');
     expect(ai.runs[0].input).toMatchObject({
       stream: true,
       max_completion_tokens: 1500,
@@ -115,12 +115,12 @@ describe('Workers AI 串流', () => {
     const ai = fakeAI(['data: {"response":"卦象"}\n', 'data: {"response":"顯示吉"}\n', 'data: [DONE]'], {
       rejectThinkingParam: true,
     });
-    env = { AI: ai, WORKERS_AI_MODEL: '@cf/google/gemma-4-26b-a4b-it' };
+    env = { AI: ai, WORKERS_AI_MODEL: '@cf/zai-org/glm-4.7-flash' };
     const { res, body } = await post({ idToken: token, payload });
     expect(res.status).toBe(200);
     expect(body).toBe('卦象顯示吉');
     expect(ai.runs).toHaveLength(2);
-    expect(ai.runs[1].model).toBe('@cf/google/gemma-4-26b-a4b-it');
+    expect(ai.runs[1].model).toBe('@cf/zai-org/glm-4.7-flash');
     expect(ai.runs[1].input.max_tokens).toBe(1500);
     expect(ai.runs[1].input.chat_template_kwargs).toBeUndefined();
   });

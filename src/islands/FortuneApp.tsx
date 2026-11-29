@@ -9,7 +9,7 @@ import { useAuth } from '../lib/useAuth';
 import { castByNumbers, guaciBody, validateNumbers, type Reading, type Hexagram } from '../lib/iching';
 import { getTimeBasedNumbers, lunarString } from '../lib/time';
 import { buildPrompt, chatGptUrl, workerPayload } from '../lib/prompt';
-import { streamInterpretation } from '../lib/ai';
+import { cleanAiText, streamInterpretation } from '../lib/ai';
 import { saveInterpretation, saveRecord } from '../lib/records';
 import { getDailyLimit, getTodayCount, incrementUsage } from '../lib/usage';
 import { taipeiDate } from '../lib/daily';
@@ -346,7 +346,7 @@ export default function FortuneApp() {
             <div className="card card-lg stack" style={{ '--stack-gap': '12px' } as React.CSSProperties}>
               <h3 className="card-title">AI 解卦</h3>
               <div className="ai-text" aria-live="polite" aria-busy={ai.status === 'streaming'}>
-                {ai.text || '解卦中…'}
+                {cleanAiText(ai.text) || '解卦中…'}
               </div>
               <p className="muted small">解讀由 AI 依卦辭與爻辭產生，可能有誤，僅供反思參考。</p>
             </div>

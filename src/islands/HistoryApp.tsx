@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { DocumentSnapshot } from 'firebase/firestore/lite';
 import { useAuth } from '../lib/useAuth';
+import { cleanAiText } from '../lib/ai';
 import {
   deleteRecord,
   guaNumFromKey,
@@ -159,7 +160,9 @@ export default function HistoryApp() {
                   卦辭：{guaciBody(base)}　爻辭：{yaoText}
                 </p>
               )}
-              {openId === r.id && r.interpretation && <div className="ai-text record-ai">{r.interpretation}</div>}
+              {openId === r.id && r.interpretation && (
+                <div className="ai-text record-ai">{cleanAiText(r.interpretation)}</div>
+              )}
               <div className="btn-row">
                 <button
                   type="button"

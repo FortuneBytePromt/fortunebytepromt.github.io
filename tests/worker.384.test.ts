@@ -35,9 +35,10 @@ function fakeAnswer(r: Reading): string {
 }
 
 const VALID_POS = /^(初九|初六|九二|六二|九三|六三|九四|六四|九五|六五|上九|上六)$/;
-// Workers AI 免費額度估算用（官方 pricing 頁：glm-4.7-flash 每百萬 token 5,500 / 36,400 Neurons）
-const NEURONS_PER_M_IN = 5500;
-const NEURONS_PER_M_OUT = 36400;
+// Workers AI 免費額度估算用（官方 pricing 頁：gemma-4-26b-a4b-it 每百萬 token 9,091 / 27,273 Neurons；
+// 實測一篇解卦約輸出 1,000–1,100 tokens）
+const NEURONS_PER_M_IN = 9091;
+const NEURONS_PER_M_OUT = 27273;
 const MAX_OUTPUT_TOKENS = 1500;
 
 const state: FirestoreState = { dailyLimit: 1_000_000, count: 0, patches: [] };
@@ -129,10 +130,10 @@ describe('384 組卦象經 Worker 全流程都能正常產生解卦', () => {
     const avg = Math.round(promptChars.reduce((a, b) => a + b, 0) / promptChars.length);
     // 中文約 1 字 ≈ 1 token 以內，用字數當 token 上限估算（偏保守）
     const worstNeurons = (max * NEURONS_PER_M_IN + MAX_OUTPUT_TOKENS * NEURONS_PER_M_OUT) / 1e6;
-    const typicalNeurons = (avg * NEURONS_PER_M_IN + 800 * NEURONS_PER_M_OUT) / 1e6;
+    const typicalNeurons = (avg * NEURONS_PER_M_IN + 1100 * NEURONS_PER_M_OUT) / 1e6;
     console.log(
       `[提示詞] 最短 ${min} 字、平均 ${avg} 字、最長 ${max} 字\n` +
-        `[額度估算] 一般回答（約 800 tokens）≈ ${typicalNeurons.toFixed(1)} Neurons → 每日約 ${Math.floor(10000 / typicalNeurons)} 次；` +
+        `[額度估算] 一般回答（約 1,100 tokens）≈ ${typicalNeurons.toFixed(1)} Neurons → 每日約 ${Math.floor(10000 / typicalNeurons)} 次；` +
         `最壞（輸出滿 ${MAX_OUTPUT_TOKENS} tokens）≈ ${worstNeurons.toFixed(1)} Neurons → 每日至少 ${Math.floor(10000 / worstNeurons)} 次`,
     );
     expect(max).toBeLessThan(2000); // 遠小於模型上下文，也不會吃掉太多額度
