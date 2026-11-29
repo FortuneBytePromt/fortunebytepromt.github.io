@@ -8,11 +8,15 @@ interface Props {
   path: string;
   eyebrow?: string;
   date?: string;
+  /** 最後更新日，輸出為 dateModified */
+  updated?: string;
   ogImage?: string;
+  /** 頁面上「常見問題」的內容；有給才輸出 FAQPage 結構化資料（內容須與頁面顯示一致） */
+  faq?: { q: string; a: string }[];
 }
-const { title, description, path, eyebrow, date, ogImage } = Astro.props;
+const { title, description, path, eyebrow, date, updated, ogImage, faq } = Astro.props;
 
-const jsonLd = [
+const jsonLd: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -20,7 +24,8 @@ const jsonLd = [
     description,
     inLanguage: 'zh-Hant',
     mainEntityOfPage: SITE.url + path,
-    ...(date ? { datePublished: date } : {}),
+    ...(date ? { datePublished: date, dateModified: updated || date } : {}),
+    author: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
     publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
   },
   {
@@ -33,6 +38,17 @@ const jsonLd = [
     ],
   },
 ];
+if (faq && faq.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  });
+}
 ---
 
 <BaseLayout
@@ -53,7 +69,19 @@ const jsonLd = [
     <header class="stack" style="--stack-gap: 12px">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       <h1 class="page-title">{title}</h1>
-      {date && <p class="muted"><time datetime={date}>{date}</time></p>}
+      {
+        date && (
+          <p class="muted">
+            <time datetime={date}>{date}</time>
+            {updated && updated !== date && (
+              <>
+                {' '}
+                · 更新於 <time datetime={updated}>{updated}</time>
+              </>
+            )}
+          </p>
+        )
+      }
     </header>
     <slot />
     <nav class="article-foot" aria-label="文章導覽">

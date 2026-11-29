@@ -1,0 +1,71 @@
+---
+// Markdown 文章頁：src/content/articles/<slug>.md → /articles/<slug>.html
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { POSTS, postPath, type Post } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return POSTS.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { frontmatter: fm, Content } = post;
+---
+
+<ArticleLayout
+  title={fm.title}
+  description={fm.description}
+  path={postPath(post.slug)}
+  eyebrow={fm.category}
+  date={fm.date}
+  updated={fm.updated}
+  faq={fm.faq}
+>
+  <div class="prose">
+    <Content />
+  </div>
+
+  {
+    fm.faq && fm.faq.length > 0 && (
+      <section class="stack faq" style="--stack-gap: 16px" aria-labelledby="faq">
+        <h2 id="faq" class="section-title">常見問題</h2>
+        {fm.faq.map((item) => (
+          <details class="card faq-item">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </section>
+    )
+  }
+
+  <section class="card card-lg stack cta" style="--stack-gap: 12px">
+    <p class="cta-title">想直接試一卦？</p>
+    <p class="muted">輸入問題與三個數字，網站會算出本卦、變爻、之卦、互卦、覆卦，並附上爻辭與小象。</p>
+    <div class="btn-row">
+      <a href="/fortune.html" class="btn btn-primary">開始占卜</a>
+      <a href="/gua/index.html" class="btn">查六十四卦</a>
+    </div>
+  </section>
+
+  <a slot="foot" href="/fortune.html">前往占卜 →</a>
+</ArticleLayout>
+
+<style>
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .faq-item p {
+    margin-top: 10px;
+    color: var(--body);
+    line-height: 1.9;
+  }
+  .cta-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+</style>
