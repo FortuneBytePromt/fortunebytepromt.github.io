@@ -14,7 +14,7 @@ export const SITE = {
   /** AdSense 自動廣告 */
   adsenseClient: 'ca-pub-5479456509868941',
   /** 站內 AI 解卦的 Cloudflare Worker 網址（見 backend/README-deploy.md）；空字串＝改用「複製提示詞到 ChatGPT」 */
-  workerUrl: '',
+  workerUrl: 'https://fortunebyte-interpret.fortunebytepromt.workers.dev',
   /** 意見回饋表單（沿用舊站） */
   feedbackForm: 'https://forms.gle/LfKNxZ1Qpym4exgq6',
 } as const;

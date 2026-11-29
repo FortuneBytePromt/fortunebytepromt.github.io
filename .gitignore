@@ -23,3 +23,6 @@ __pycache__/
 
 # 本機工具設定
 .claude/
+
+# 真實模型抽樣測試報告（tests/live）
+.ai-live/

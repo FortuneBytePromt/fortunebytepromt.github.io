@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",
-    "check": "astro check"
+    "check": "astro check",
+    "test:live": "vitest run tests/live"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",

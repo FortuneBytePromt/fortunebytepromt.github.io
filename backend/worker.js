@@ -10,22 +10,34 @@
  *   1. 驗證 Firebase ID token（RS256，Google JWK）→ 取得 uid
  *   2. 以使用者 token 經 Firestore REST 檢查每日次數（settings/system 的 dailyLimit
  *      與 userUsage/<uid>_<YYYYMMDD> 的 count）→ 超量回 429
- *   3. 後端組 system prompt + 使用者卦象 → 呼叫 LLM（Gemini 串流）
+ *   3. 後端組 system prompt + 使用者卦象 → 呼叫 LLM（串流）
  *   4. 串流回傳；成功後遞增 userUsage（後端計次，封住前端繞過）
  *
- * 環境變數（在 Cloudflare 後台設定）：
- *   - GEMINI_API_KEY  （secret）   Google AI Studio 免費取得
- *   - FIREBASE_PROJECT_ID （var）   預設 fortunebyte-ed969
- *   - ALLOWED_ORIGIN （var，可選）  預設 https://fortunebytepromt.github.io
- *   - LLM_PROVIDER （var，可選）    預設 "gemini"；日後可改 "claude"
- *   - GEMINI_MODEL （var，可選）    預設 "gemini-1.5-flash"
+ * LLM 供應商（擇一）：
+ *   - "workers-ai"（建議）：Cloudflare Workers AI，同一個 Worker 內直接跑模型，
+ *     不需任何外部 API key。只要在 Worker 加上名為 AI 的 Workers AI binding。
+ *     免費方案每日 10,000 Neurons（UTC 00:00 重置），用量超過會回錯誤。
+ *   - "gemini"：Google Gemini API（需 GEMINI_API_KEY；免費 tier 的內容會被用於改進 Google 產品）。
+ *
+ * 環境變數 / binding（在 Cloudflare 後台設定）：
+ *   - AI （Workers AI binding）     有設定時預設使用 workers-ai
+ *   - WORKERS_AI_MODEL （var，可選） 預設 "@cf/google/gemma-4-26b-a4b-it"
+ *     （2026-11-29 實測：首字約 0.5 秒、整篇約 14 秒、約 34 Neurons／次；
+ *       備案 "@cf/zai-org/glm-4.7-flash" 首字 0.4–30 秒、整篇 10–174 秒、約 60 Neurons／次）
+ *   - GEMINI_API_KEY  （secret）    只有用 gemini 時需要
+ *   - GEMINI_MODEL （var，可選）     預設 "gemini-3.5-flash-lite"
+ *   - LLM_PROVIDER （var，可選）     "workers-ai" | "gemini"；未設定時有 AI binding 就用 workers-ai
+ *   - FIREBASE_PROJECT_ID （var）    預設 fortunebyte-ed969
+ *   - ALLOWED_ORIGIN （var，可選）   預設 https://fortunebytepromt.github.io
  *
  * 部署不需本機 Node：見 backend/README-deploy.md。
  */
 
 const DEFAULT_PROJECT_ID = "fortunebyte-ed969";
 const DEFAULT_ORIGIN = "https://fortunebytepromt.github.io";
-const DEFAULT_MODEL = "gemini-1.5-flash";
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+const DEFAULT_WORKERS_AI_MODEL = "@cf/google/gemma-4-26b-a4b-it";
+const MAX_OUTPUT_TOKENS = 1500;
 const JWK_URL =
   "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 
@@ -79,9 +91,10 @@ export default {
 
     // 3. 組 prompt → 呼叫 LLM（串流）
     const { systemPrompt, userContent } = buildPrompt(payload);
+    const provider = resolveProvider(env);
     let upstream;
     try {
-      upstream = await callLLM(env, systemPrompt, userContent);
+      upstream = await callLLM(env, provider, systemPrompt, userContent);
     } catch (e) {
       return json({ error: "LLMError", detail: String(e.message || e) }, 502, origin);
     }
@@ -94,7 +107,7 @@ export default {
       console.error("incrementUsage failed:", e);
     }
 
-    const textStream = parseProviderStream(upstream, env.LLM_PROVIDER || "gemini");
+    const textStream = parseProviderStream(upstream, provider);
     return new Response(textStream, {
       status: 200,
       headers: {
@@ -242,6 +255,9 @@ function buildPrompt(p) {
   const systemPrompt = `你現在是熟悉易經梅花易數的專家，請根據使用者的問題進行解析。
 嚴格遵循不誠不占、不義不占、不疑不占；若有上述三不占情況，請婉拒占卜。
 請精簡扼要、依據實際資料，不要加油添醋。
+卦辭、爻辭一律以使用者提供的原文為準，不可自行改寫或杜撰經文。
+一律使用台灣繁體中文（正體字）回答，不可出現簡體字。直接輸出解讀內容，不要輸出思考過程。
+使用純文字排版，不要使用 Markdown 符號（例如 **、#、* 項目符號）；條列請用「1.」「2.」。
 請以下列格式回答：
 📘 本卦解析
 🔄 爻辭白話解釋 + 義理分析
@@ -260,17 +276,56 @@ function buildPrompt(p) {
   return { systemPrompt, userContent };
 }
 
+
 // ---------- LLM Adapter ----------
-async function callLLM(env, systemPrompt, userContent) {
-  const provider = env.LLM_PROVIDER || "gemini";
+function resolveProvider(env) {
+  if (env.LLM_PROVIDER) return env.LLM_PROVIDER;
+  return env.AI ? "workers-ai" : "gemini";
+}
+
+async function callLLM(env, provider, systemPrompt, userContent) {
+  if (provider === "workers-ai") return callWorkersAI(env, systemPrompt, userContent);
   if (provider === "gemini") return callGemini(env, systemPrompt, userContent);
   // 日後新增："claude" → callClaude(env, ...)
   throw new Error("Unsupported LLM_PROVIDER: " + provider);
 }
 
+async function callWorkersAI(env, systemPrompt, userContent) {
+  if (!env.AI) throw new Error("Workers AI binding 'AI' not set");
+  const model = env.WORKERS_AI_MODEL || DEFAULT_WORKERS_AI_MODEL;
+  const base = {
+    messages: [
+      { role: "system", content: systemPrompt },
+      { role: "user", content: userContent },
+    ],
+    stream: true,
+    temperature: 0.7,
+  };
+  // 各模型的輸入 schema 不同：先試 OpenAI 風格參數並關閉思考模式（省 Neurons、加快回應），
+  // 被模型拒絕時退回所有文字模型都支援的 max_tokens。
+  const attempts = [
+    {
+      ...base,
+      max_completion_tokens: MAX_OUTPUT_TOKENS,
+      chat_template_kwargs: { enable_thinking: false },
+    },
+    { ...base, max_tokens: MAX_OUTPUT_TOKENS },
+  ];
+  let lastErr;
+  for (const input of attempts) {
+    try {
+      const stream = await env.AI.run(model, input);
+      return new Response(stream);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw new Error(`Workers AI (${model}): ${String(lastErr?.message || lastErr)}`);
+}
+
 async function callGemini(env, systemPrompt, userContent) {
   if (!env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY not set");
-  const model = env.GEMINI_MODEL || DEFAULT_MODEL;
+  const model = env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
   const url =
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=` +
     env.GEMINI_API_KEY;
@@ -280,7 +335,7 @@ async function callGemini(env, systemPrompt, userContent) {
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: systemPrompt }] },
       contents: [{ role: "user", parts: [{ text: userContent }] }],
-      generationConfig: { temperature: 0.8 },
+      generationConfig: { temperature: 0.8, maxOutputTokens: MAX_OUTPUT_TOKENS },
     }),
   });
   if (!res.ok) {
@@ -290,34 +345,49 @@ async function callGemini(env, systemPrompt, userContent) {
   return res;
 }
 
-// 把供應商的 SSE 串流轉成「純文字增量」串流回瀏覽器
+// 把供應商的 SSE 串流轉成「純文字增量」串流回瀏覽器。
+// pull() 會一直讀到真的有文字可送（或串流結束）才返回：若某次只讀到半行就返回而不 enqueue，
+// ReadableStream 不會再呼叫 pull，瀏覽器端會永遠卡住。
 function parseProviderStream(upstream, provider) {
   const reader = upstream.body.getReader();
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
+  const stripThink = createThinkStripper();
   let buffer = "";
+
+  function textFromLines(lines) {
+    let out = "";
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed.startsWith("data:")) continue;
+      const dataStr = trimmed.slice(5).trim();
+      if (!dataStr || dataStr === "[DONE]") continue;
+      try {
+        out += extractText(JSON.parse(dataStr), provider);
+      } catch {
+        // 忽略無法解析的片段
+      }
+    }
+    return out;
+  }
 
   return new ReadableStream({
     async pull(controller) {
-      const { done, value } = await reader.read();
-      if (done) {
-        controller.close();
-        return;
-      }
-      buffer += decoder.decode(value, { stream: true });
-      const lines = buffer.split("\n");
-      buffer = lines.pop() || ""; // 保留未完成的一行
-      for (const line of lines) {
-        const trimmed = line.trim();
-        if (!trimmed.startsWith("data:")) continue;
-        const dataStr = trimmed.slice(5).trim();
-        if (dataStr === "[DONE]") continue;
-        try {
-          const obj = JSON.parse(dataStr);
-          const text = extractText(obj, provider);
-          if (text) controller.enqueue(encoder.encode(text));
-        } catch {
-          // 忽略無法解析的片段
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) {
+          const rest = stripThink(textFromLines([buffer]), true);
+          if (rest) controller.enqueue(encoder.encode(rest));
+          controller.close();
+          return;
+        }
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() || ""; // 保留未完成的一行
+        const text = stripThink(textFromLines(lines), false);
+        if (text) {
+          controller.enqueue(encoder.encode(text));
+          return;
         }
       }
     },
@@ -330,8 +400,65 @@ function parseProviderStream(upstream, provider) {
 function extractText(obj, provider) {
   if (provider === "gemini") {
     const parts = obj?.candidates?.[0]?.content?.parts;
-    if (Array.isArray(parts)) return parts.map((p) => p.text || "").join("");
+    if (Array.isArray(parts)) return parts.map((p) => (p.thought ? "" : p.text || "")).join("");
     return "";
   }
+  if (provider === "workers-ai") {
+    // 舊式模型：{ response: "..." }；OpenAI 相容模型：{ choices: [{ delta: { content } }] }。
+    // reasoning_content / reasoning 是思考過程，不送給使用者。
+    if (typeof obj?.response === "string") return obj.response;
+    const content = obj?.choices?.[0]?.delta?.content;
+    return typeof content === "string" ? content : "";
+  }
   return "";
+}
+
+// 串流中移除 <think>…</think> 思考段落（標籤可能被切在兩個 chunk 之間），並去掉開頭空行。
+function createThinkStripper() {
+  const OPEN = "<think>";
+  const CLOSE = "</think>";
+  let inThink = false;
+  let pending = "";
+  let started = false;
+
+  // s 的結尾若是 tag 的開頭片段，回傳該片段長度（需暫留到下個 chunk 再判斷）
+  function partialTail(s, tag) {
+    for (let k = Math.min(tag.length - 1, s.length); k > 0; k--) {
+      if (s.endsWith(tag.slice(0, k))) return k;
+    }
+    return 0;
+  }
+
+  return function strip(chunk, final) {
+    let s = pending + chunk;
+    pending = "";
+    let out = "";
+    for (;;) {
+      if (inThink) {
+        const end = s.indexOf(CLOSE);
+        if (end === -1) {
+          if (!final) pending = s.slice(s.length - partialTail(s, CLOSE));
+          break;
+        }
+        s = s.slice(end + CLOSE.length);
+        inThink = false;
+      } else {
+        const start = s.indexOf(OPEN);
+        if (start === -1) {
+          const keep = final ? 0 : partialTail(s, OPEN);
+          out += s.slice(0, s.length - keep);
+          pending = s.slice(s.length - keep);
+          break;
+        }
+        out += s.slice(0, start);
+        s = s.slice(start + OPEN.length);
+        inThink = true;
+      }
+    }
+    if (!started) {
+      out = out.replace(/^\s+/, "");
+      if (out) started = true;
+    }
+    return out;
+  };
 }

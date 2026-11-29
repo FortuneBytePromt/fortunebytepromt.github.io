@@ -1,4 +1,15 @@
 // 呼叫 Cloudflare Worker 串流取得 AI 解卦（PR #3 的前端邏輯移植）。
+
+/**
+ * 頁面以純文字（white-space: pre-wrap）顯示解卦。模型偶爾仍會輸出 Markdown，
+ * 這裡清掉粗體記號、標題井號，並把行首的 * / - 項目符號換成「•」。串流中途呼叫也安全。
+ */
+export function cleanAiText(text: string): string {
+  return text
+    .replace(/\*\*|__/g, '')
+    .replace(/^[ \t]*#{1,6}[ \t]+/gm, '')
+    .replace(/^([ \t]*)[*-][ \t]+/gm, '$1• ');
+}
 export type StreamResult =
   | { ok: true; text: string }
   | { ok: false; reason: 'unauthorized' | 'limit' | 'network' | 'server'; status?: number };
