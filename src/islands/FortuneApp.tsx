@@ -311,6 +311,7 @@ export default function FortuneApp() {
                 <span className="yao-pos">{reading.yao.pos}</span>
                 {reading.yao.text}
               </p>
+              <p className="muted small">象曰：{reading.yao.xiang}</p>
             </div>
           </div>
 

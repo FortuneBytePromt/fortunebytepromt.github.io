@@ -107,7 +107,8 @@ describe('384 組卦象經 Worker 全流程都能正常產生解卦', () => {
     expect(user.content).toContain(`「${questionType}」`);
     expect(user.content).toContain(question);
     expect(user.content).toContain(`卦辭：${r.base.guaci}`);
-    expect(user.content).toContain(`爻辭：${r.base.key} ${r.yao.pos} ${r.yao.text}`);
+    expect(user.content).toContain(`爻辭：${r.base.key} ${r.yao.pos} ${r.yao.text}\n小象：${r.yao.xiang}`);
+    expect(sys.content).toContain('小象');
     expect(user.content).toContain(`之卦：${r.changed.key}`);
     expect(user.content).toContain(`互卦：${r.hu.key}`);
     expect(user.content).toContain(`覆卦：${r.fu.key}`);

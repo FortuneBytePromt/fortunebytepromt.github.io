@@ -1,5 +1,5 @@
 // backend/worker.js 單元與整合測試（全部本機替身，不需網路或金鑰）。
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from '../backend/worker.js';
 import { streamInterpretation } from '../src/lib/ai';
 import {
@@ -125,13 +125,15 @@ describe('Workers AI 串流', () => {
     expect(ai.runs[1].input.chat_template_kwargs).toBeUndefined();
   });
 
-  it('模型錯誤（例如當日額度用完）→ 502，且不扣使用者次數', async () => {
+  it('模型錯誤（例如當日額度用完）→ 502，不扣使用者次數；細節只寫進 Worker Logs', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
     env = { AI: { run: async () => Promise.reject(new Error('3036: daily free allocation exceeded')) } };
     const { res, body } = await post({ idToken: token, payload });
     expect(res.status).toBe(502);
-    expect(body.error).toBe('LLMError');
-    expect(body.detail).toContain('3036');
+    expect(body).toEqual({ error: 'LLMError' });
+    expect(String(logged.mock.calls.flat().join(' '))).toContain('3036');
     expect(state.patches).toHaveLength(0);
+    logged.mockRestore();
   });
 
   it('只有思考內容的串流會正常結束（不會卡住）', async () => {
@@ -185,11 +187,14 @@ describe('Gemini 備案', () => {
     expect((env.AI as ReturnType<typeof fakeAI>).runs).toHaveLength(0);
   });
 
-  it('沒有 AI binding 也沒有 key → 502 並指出缺少的設定', async () => {
+  it('沒有 AI binding 也沒有 key → 502；缺少的設定記在 Logs，不回傳給用戶端', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
     env = {};
     const { res, body } = await post({ idToken: token, payload });
     expect(res.status).toBe(502);
-    expect(body.detail).toContain('GEMINI_API_KEY not set');
+    expect(body).toEqual({ error: 'LLMError' });
+    expect(String(logged.mock.calls.flat().join(' '))).toContain('GEMINI_API_KEY not set');
+    logged.mockRestore();
   });
 });
 
@@ -209,6 +214,39 @@ describe('HTTP 與驗證', () => {
     expect((await post('{不是 JSON')).res.status).toBe(400);
     expect((await post({ idToken: token })).res.status).toBe(400);
     expect((await post({ payload })).res.status).toBe(400);
+    expect((await post({ idToken: 123, payload })).res.status).toBe(400);
+  });
+
+  it('請求超過 16 KB → 413，不驗 token、不呼叫模型', async () => {
+    const ai = fakeAI(['data: {"response":"ok"}\n']);
+    env = { AI: ai };
+    const { res, body } = await post({ idToken: token, payload: { ...payload, question: '問'.repeat(6000) } });
+    expect(res.status).toBe(413);
+    expect(body).toEqual({ error: 'PayloadTooLarge' });
+    expect(ai.runs).toHaveLength(0);
+  });
+
+  it.each([
+    ['問題超過 500 字', { question: 'x'.repeat(501) }, 'question'],
+    ['爻辭不是字串', { yaoText: ['陣列'] }, 'yaoText'],
+    ['小象過長', { yaoXiang: '象'.repeat(201) }, 'yaoXiang'],
+  ])('%s → 400 InvalidPayload，不呼叫模型、不扣次數', async (_name, extra, field) => {
+    const ai = fakeAI(['data: {"response":"ok"}\n']);
+    env = { AI: ai };
+    const { res, body } = await post({ idToken: token, payload: { ...payload, ...extra } });
+    expect(res.status).toBe(400);
+    expect(body).toEqual({ error: 'InvalidPayload', field });
+    expect(ai.runs).toHaveLength(0);
+    expect(state.patches).toHaveLength(0);
+  });
+
+  it('token 驗證失敗不回傳原因（原因只記在 Logs）', async () => {
+    const warned = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { res, body } = await post({ idToken: 'x.y.z', payload });
+    expect(res.status).toBe(401);
+    expect(body).toEqual({ error: 'Unauthorized' });
+    expect(warned).toHaveBeenCalled();
+    warned.mockRestore();
   });
 
   it.each([

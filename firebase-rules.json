@@ -21,26 +21,47 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == uid;
     }
 
-    // 用戶資料：僅本人讀寫
+    // 用戶資料：僅本人讀寫（streakStore 寫入 streak／email／lastLogin）。
+    // 只允許已知欄位；isAdmin 不可自行設為 true（管理員身分只看 Custom Claim／後援 UID，這裡防止日後誤用）。
+    function validEmailField() {
+      return !('email' in request.resource.data)
+        || (request.resource.data.email is string && request.resource.data.email.size() <= 254);
+    }
     match /users/{userId} {
-      allow read, write: if isOwner(userId);
-
+      allow read, delete: if isOwner(userId);
+      // 新建：只能有已知欄位，isAdmin 只能是 false 或不給
       allow create: if isOwner(userId)
-        && request.resource.data.email is string
-        && request.resource.data.email.matches('^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$')
-        && request.resource.data.createdAt is number
-        && request.resource.data.lastLogin is number
-        && request.resource.data.isAdmin is bool;
+        && request.resource.data.keys().hasOnly(['email', 'lastLogin', 'streak', 'createdAt', 'isAdmin'])
+        && (!('isAdmin' in request.resource.data) || request.resource.data.isAdmin == false)
+        && validEmailField();
+      // 更新：只能改 streak／email／lastLogin（舊站留下的其他欄位保持原樣、不受影響）
+      allow update: if isOwner(userId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['email', 'lastLogin', 'streak'])
+        && validEmailField();
     }
 
     // 占卜紀錄（全域集合，程式實際使用的是這個）
     // 一般用戶：僅能存取自己的（resource.data.uid == 本人）；管理員：可讀全部（後台分析）
+    // 長度上限：問題前端限 300 字；AI 解讀約 1,000 字。
+    // 更新只能改「AI 解讀」與「靈驗回饋」（程式實際只更新這兩欄），因此無法把紀錄改到別人名下。
+    function validInterpretation() {
+      return !('interpretation' in request.resource.data)
+        || (request.resource.data.interpretation is string && request.resource.data.interpretation.size() <= 10000);
+    }
     match /divinationRecords/{recordId} {
       allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
       allow create: if isSignedIn()
         && request.resource.data.uid == request.auth.uid
-        && request.resource.data.question is string;
-      allow update, delete: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+        && request.resource.data.question is string
+        && request.resource.data.question.size() <= 500
+        && validInterpretation();
+      // 只檢查這次有改到的欄位，舊站留下的其他值（例如舊的回饋字樣）不影響更新
+      allow update: if (isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid))
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['interpretation', 'feedback'])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['interpretation']) || validInterpretation())
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['feedback'])
+          || request.resource.data.feedback in ['準', '不準']);
+      allow delete: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
     }
 
     // 每日使用次數（fortune.html 使用，docId 形如 "<uid>_<YYYYMMDD>"）
@@ -91,10 +112,9 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // 日誌：僅管理員可讀；登入者可建立
+    // 日誌：舊站遺留，目前程式沒有寫入。關閉一般使用者寫入，避免被任意灌資料；僅管理員可讀。
     match /logs/{logId} {
       allow read: if isAdmin();
-      allow create: if isSignedIn();
     }
 
     // 公開靈驗率統計（藍圖 B）：只含匿名彙總數字，所有人可讀，僅管理員可寫

@@ -75,18 +75,23 @@ const jsonLd = [
     </section>
 
     <section class="stack" style="--stack-gap: 16px" aria-labelledby="yao">
-      <h2 id="yao" class="section-title">六爻爻辭</h2>
+      <h2 id="yao" class="section-title">六爻爻辭與小象</h2>
       <ol class="yao-list">
         {
-          h.yao.map((y) => (
+          [...h.yao, ...(h.yong ? [h.yong] : [])].map((y) => (
             <li>
               <span class="yao-pos">{y.pos}</span>
-              <span>{y.text}</span>
+              <span class="yao-body">
+                <span>{y.text}</span>
+                <span class="yao-xiang">象曰：{y.xiang}</span>
+              </span>
             </li>
           ))
         }
       </ol>
-      <p class="muted note">爻由下而上排列：初爻在最下，上爻在最上。</p>
+      <p class="muted note">
+        爻由下而上排列：初爻在最下，上爻在最上。「象曰」為〈小象傳〉，是《易傳》對各爻的解說，可幫助判斷爻辭的吉凶方向。
+      </p>
     </section>
 
     <section class="card card-lg stack" style="--stack-gap: 16px" aria-labelledby="about">
@@ -145,6 +150,16 @@ const jsonLd = [
     padding: 14px 18px;
     color: var(--body);
     line-height: 1.8;
+  }
+  .yao-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .yao-xiang {
+    color: var(--muted);
+    font-size: 15px;
   }
   .yao-pos {
     color: var(--gold-strong);

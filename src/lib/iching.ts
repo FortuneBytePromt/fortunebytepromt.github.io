@@ -6,6 +6,8 @@ import mappingData from '../data/hexagramsMapping.json';
 export interface Yao {
   pos: string; // 初九、六二…上六
   text: string;
+  /** 〈小象傳〉對此爻的解釋，例 "潛龍勿用，陽在下也。"（來源與校勘見 tools/xiang/README.md） */
+  xiang: string;
 }
 
 export interface Hexagram {
@@ -14,6 +16,8 @@ export interface Hexagram {
   name: string; // 例 "地天泰"
   guaci: string; // 卦辭（含卦名前綴，例 "地天泰：泰，小往大來，吉亨。"）
   yao: Yao[]; // 由下而上 6 爻
+  /** 只有乾（用九）、坤（用六）有；數字卦一次只變一爻，起卦不會用到 */
+  yong?: Yao;
 }
 
 /** 先天八卦序（餘數 0 = 坤）。三爻二進位由下而上，**1 = 陰、0 = 陽**（沿用舊站慣例）。 */
