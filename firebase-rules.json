@@ -6,9 +6,10 @@ service cloud.firestore {
     // 管理員判斷：優先採用 Custom Claim（由 Admin SDK 後端設定）。
     // 過渡期保留硬編 UID 作為後援，待 Phase B 設好 claim 後可移除此 UID。
     // 註：此處在伺服器端強制，與用戶端硬編不同，無法被 DevTools 繞過。
+    // 一般使用者的 token 沒有 isAdmin 欄位，用 get() 給預設值，避免規則求值出錯。
     function isAdmin() {
       return request.auth != null && (
-        request.auth.token.isAdmin == true ||
+        request.auth.token.get('isAdmin', false) == true ||
         request.auth.uid == 'fLhFeaiYwsVhDJ0O3ozFWbo2Qv22'
       );
     }
