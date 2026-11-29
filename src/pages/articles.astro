@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import articlesData from '../data/articles.json';
 import { PALACES } from '../lib/palaces';
+import { POSTS, postPath } from '../lib/posts';
 
 interface Article {
   id: string;
@@ -11,7 +12,15 @@ interface Article {
   date: string;
 }
 const ARTICLES = articlesData as Article[];
-const byGroup = (g: string) => ARTICLES.filter((a) => a.group === g);
+// 新的 Markdown 文章（新到舊）排在舊站文章前面
+const byGroup = (g: string) => [
+  ...POSTS.filter((p) => p.frontmatter.group === g).map((p) => ({
+    href: postPath(p.slug),
+    title: p.frontmatter.title,
+    desc: p.frontmatter.description,
+  })),
+  ...ARTICLES.filter((a) => a.group === g).map((a) => ({ href: `/${a.id}.html`, title: a.title, desc: a.description })),
+];
 
 const sections = [
   {
@@ -19,7 +28,7 @@ const sections = [
     title: '易經內容深度學習',
     items: [
       { href: '/gua/index.html', title: '六十四卦總覽', desc: '逐卦查閱卦辭與六爻爻辭。' },
-      ...byGroup('learn').map((a) => ({ href: `/${a.id}.html`, title: a.title, desc: a.description })),
+      ...byGroup('learn'),
       ...PALACES.map((p) => ({
         href: `/${p.id}.html`,
         title: `易經六十四卦詳解：${p.palace}宮八卦`,
@@ -30,12 +39,12 @@ const sections = [
   {
     id: 'case',
     title: '占卜實例驗證',
-    items: byGroup('case').map((a) => ({ href: `/${a.id}.html`, title: a.title, desc: a.description })),
+    items: byGroup('case'),
   },
   {
     id: 'notes',
     title: '隨手記',
-    items: byGroup('notes').map((a) => ({ href: `/${a.id}.html`, title: a.title, desc: a.description })),
+    items: byGroup('notes'),
   },
   {
     id: 'guide',
