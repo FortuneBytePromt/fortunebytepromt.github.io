@@ -42,7 +42,7 @@ describe('提示詞與 payload', () => {
 
   it('Worker payload 欄位與後端相符', () => {
     expect(Object.keys(workerPayload(r, '工作', 'Q')).sort()).toEqual(
-      ['baseLabel', 'changedJson', 'fuJson', 'guaCi', 'huJson', 'question', 'questionType', 'yaoName', 'yaoText'].sort(),
+      ['baseLabel', 'changedJson', 'fuJson', 'guaCi', 'huJson', 'question', 'questionType', 'yaoName', 'yaoText', 'yaoXiang'].sort(),
     );
   });
 

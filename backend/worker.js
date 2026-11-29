@@ -256,6 +256,7 @@ function buildPrompt(p) {
 嚴格遵循不誠不占、不義不占、不疑不占；若有上述三不占情況，請婉拒占卜。
 請精簡扼要、依據實際資料，不要加油添醋。
 卦辭、爻辭一律以使用者提供的原文為準，不可自行改寫或杜撰經文。
+若有提供〈小象傳〉（小象），它是《易傳》對該爻的權威解釋：判斷爻辭的吉凶方向與條件時以小象為準，不可與之相反。
 一律使用台灣繁體中文（正體字）回答，不可出現簡體字。直接輸出解讀內容，不要輸出思考過程。
 使用純文字排版，不要使用 Markdown 符號（例如 **、#、* 項目符號）；條列請用「1.」「2.」。
 請以下列格式回答：
@@ -270,7 +271,7 @@ function buildPrompt(p) {
 
 📘 占得
 卦辭：${p.guaCi || ""}
-爻辭：${p.baseLabel || ""} ${p.yaoName || ""} ${p.yaoText || ""}
+爻辭：${p.baseLabel || ""} ${p.yaoName || ""} ${p.yaoText || ""}${p.yaoXiang ? `\n小象：${p.yaoXiang}` : ""}
 之卦：${p.changedJson || ""}　互卦：${p.huJson || ""}　覆卦：${p.fuJson || ""}`;
 
   return { systemPrompt, userContent };

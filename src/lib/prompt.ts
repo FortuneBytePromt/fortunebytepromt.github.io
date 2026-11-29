@@ -13,9 +13,10 @@ export function buildPrompt(r: Reading, question: string): string {
 📘 占得
 卦辭：${r.base.guaci}
 爻辭：${r.base.key} ${r.yao.pos} ${r.yao.text}
+小象：${r.yao.xiang}
 之卦：${r.changed.key} 互卦：${r.hu.key} 覆卦：${r.fu.key}
 
-👉請以下列的格式回答，請精簡扼要，依據實際資料，不要加油添醋
+👉請參考小象對爻辭的解釋判斷吉凶方向，並以下列的格式回答，請精簡扼要，依據實際資料，不要加油添醋
 
 📘 本卦解析
 🔄 爻辭白話解釋 + 義理分析
@@ -63,6 +64,7 @@ export function workerPayload(r: Reading, questionType: string, question: string
     guaCi: r.base.guaci,
     yaoName: r.yao.pos,
     yaoText: r.yao.text,
+    yaoXiang: r.yao.xiang,
     changedJson: r.changed.key,
     huJson: r.hu.key,
     fuJson: r.fu.key,

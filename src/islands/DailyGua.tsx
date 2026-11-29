@@ -72,6 +72,7 @@ export default function DailyGua() {
             <span className="yao-pos">{r.yao.pos}</span>
             {r.yao.text}
           </p>
+          <p className="muted small">象曰：{r.yao.xiang}</p>
           <p className="muted small">
             變為 <a href={`/gua/${pad(r.changed.num)}.html`}>{r.changed.name}</a>
           </p>

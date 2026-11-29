@@ -134,11 +134,12 @@ p {
   gap: var(--stack-gap, 24px);
 }
 
+/* 只設上下：與 .container 同用時保留左右 gutter（手機版才不會貼齊螢幕邊緣） */
 .section {
-  padding: 72px 0;
+  padding-block: 72px;
 }
 .section-tight {
-  padding: 48px 0;
+  padding-block: 48px;
 }
 
 .eyebrow {
