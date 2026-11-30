@@ -76,6 +76,14 @@
   box-shadow: inset 0 0 0 1px rgba(212, 176, 98, 0.55);
   background: #1a1f33;
 }
+.zw-cell.is-turn {
+  box-shadow: inset 0 0 0 2px #c7a0f0;
+}
+.zw-cell.is-selected.is-turn {
+  box-shadow:
+    inset 0 0 0 2px var(--gold),
+    inset 0 0 0 4px #c7a0f0;
+}
 .zw-cell:focus-visible {
   outline: 2px solid var(--gold-strong);
 }
@@ -99,14 +107,8 @@
   color: var(--gold-strong);
   font-family: var(--font-serif);
 }
-.zw-star.k-lucky {
+.zw-star.k-aux {
   color: var(--text);
-}
-.zw-star.k-bad {
-  color: #e8a49b;
-}
-.zw-star.k-other {
-  color: var(--muted);
 }
 .zw-hua {
   display: inline-grid;
@@ -125,6 +127,14 @@
   background: transparent;
   color: var(--hua);
   box-shadow: inset 0 0 0 1.5px var(--hua);
+}
+.zw-hua-y {
+  background: transparent;
+  color: var(--hua);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--hua);
+  outline: 1px dashed var(--hua);
+  outline-offset: -4px;
 }
 .zw-self,
 .zw-into {
@@ -159,19 +169,36 @@
   align-items: center;
   gap: 4px;
 }
-.zw-shen {
+.zw-tag {
   font-style: normal;
   font-size: 11px;
+  font-weight: 400;
   border: 1px solid var(--gold);
   color: var(--gold);
   border-radius: 4px;
   padding: 0 3px;
   line-height: 1.4;
+  white-space: nowrap;
 }
-.zw-dname {
+.zw-tag-li {
+  border-color: #7fd4a0;
+  color: #7fd4a0;
+}
+.zw-layers {
   grid-column: 1;
-  color: var(--gold);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
   font-size: 12px;
+}
+.zw-l-d {
+  color: var(--gold);
+}
+.zw-l-y {
+  color: #7fb8f0;
+}
+.zw-l-t {
+  color: #c7a0f0;
 }
 .zw-gz {
   grid-column: 2;
@@ -267,8 +294,9 @@
   font-size: 12px;
   color: var(--muted);
 }
-.zw-chip.is-now {
-  border-color: var(--gold);
+.zw-chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 .zw-chip.is-on {
   background: var(--gold);
@@ -356,5 +384,74 @@
   }
   .zw-center dt {
     margin-top: 4px;
+  }
+}
+
+/* ---------- 流年列、宮位轉換 ---------- */
+.zw-yearbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+}
+.zw-year-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.zw-year-step .btn-sm {
+  min-width: 44px;
+  padding: 8px 0;
+  font-size: 20px;
+}
+.zw-year-input .input {
+  width: 88px;
+  text-align: center;
+  padding: 8px 10px;
+}
+.zw-year-info {
+  color: var(--text);
+  font-size: 15px;
+}
+.zw-year-opts,
+.zw-turn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  color: var(--text-2);
+  font-size: 15px;
+}
+.zw-turn {
+  gap: 8px 10px;
+}
+.zw-select-sm {
+  width: auto;
+  max-width: none;
+  padding: 8px 12px;
+  font-size: 15px;
+}
+.zw-turn-result {
+  color: var(--text);
+  line-height: 1.8;
+}
+.zw-link {
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  font: inherit;
+  color: var(--gold-strong);
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .zw-layers {
+    font-size: 10px;
+    gap: 0 4px;
+  }
+  .zw-tag {
+    font-size: 9px;
+    padding: 0 2px;
   }
 }

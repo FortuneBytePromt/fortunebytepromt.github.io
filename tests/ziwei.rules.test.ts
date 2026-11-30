@@ -5,7 +5,9 @@ import {
   BRANCHES,
   STEMS,
   SIHUA,
-  MAJOR_STARS,
+  STARS,
+  PALACE_NAMES,
+  HUA,
   chartFromLunar,
   chartFromSolar,
   computeChart,
@@ -15,6 +17,10 @@ import {
   shenBranch,
   ziweiBranch,
   lunarLabel,
+  laiyinBranch,
+  turnPalace,
+  palaceNameFrom,
+  horoscope,
   type Chart,
   type Gender,
 } from '../src/lib/ziwei';
@@ -113,6 +119,40 @@ describe('四化表（北派通行版）', () => {
   });
 });
 
+describe('欽天門十八顆星', () => {
+  it('十四主星＋左輔右弼文昌文曲，四化用到的星全在其中', () => {
+    expect([...STARS].sort()).toEqual(
+      ['紫微', '天機', '太陽', '武曲', '天同', '廉貞', '天府', '太陰', '貪狼', '巨門', '天相', '天梁', '七殺', '破軍', '左輔', '右弼', '文昌', '文曲'].sort(),
+    );
+    for (const row of SIHUA) for (const star of row) expect(STARS).toContain(star);
+  });
+});
+
+describe('來因宮（生年天干所在宮，只取寅到亥）', () => {
+  it('甲戌 乙酉 丙申 丁未 戊午 己巳 庚辰 辛卯 壬寅 癸亥', () => {
+    expect(STEMS.map((_, i) => BRANCHES[laiyinBranch(i)]).join('')).toBe('戌酉申未午巳辰卯寅亥');
+  });
+  it('壬年子寅同干取寅、辛年丑卯同干取卯', () => {
+    expect(STEMS[palaceStem(S('壬'), B('子'))]).toBe('壬');
+    expect(STEMS[palaceStem(S('壬'), B('寅'))]).toBe('壬');
+    expect(BRANCHES[laiyinBranch(S('壬'))]).toBe('寅');
+    expect(STEMS[palaceStem(S('辛'), B('丑'))]).toBe('辛');
+    expect(STEMS[palaceStem(S('辛'), B('卯'))]).toBe('辛');
+    expect(BRANCHES[laiyinBranch(S('辛'))]).toBe('卯');
+  });
+});
+
+describe('宮位轉換', () => {
+  it('夫妻的夫妻＝財帛、夫妻的官祿＝福德、子女的田宅＝命宮、遷移的遷移＝命宮', () => {
+    const ming = B('亥');
+    expect(palaceNameFrom(ming, turnPalace(ming, '夫妻', '夫妻'))).toBe('財帛');
+    expect(palaceNameFrom(ming, turnPalace(ming, '夫妻', '官祿'))).toBe('福德');
+    expect(palaceNameFrom(ming, turnPalace(ming, '子女', '田宅'))).toBe('命宮');
+    expect(palaceNameFrom(ming, turnPalace(ming, '遷移', '遷移'))).toBe('命宮');
+    for (const n of PALACE_NAMES) expect(palaceNameFrom(ming, turnPalace(ming, '命宮', n))).toBe(n);
+  });
+});
+
 describe('手算範例：國曆 1990-05-17 12:00 男', () => {
   const c = chartFromSolar({ year: 1990, month: 5, day: 17, hour: 12, minute: 0 }, '男');
   const at = (b: string) => c.palaces[B(b)];
@@ -130,8 +170,11 @@ describe('手算範例：國曆 1990-05-17 12:00 男', () => {
     expect(STEMS[at('亥').stem]).toBe('丁');
     expect(c.bureau).toEqual({ num: 5, name: '土五局' });
     expect(c.forward).toBe(true);
-    expect(c.mingZhu).toBe('巨門');
-    expect(c.shenZhu).toBe('火星');
+  });
+
+  it('來因宮：庚年在辰（交友宮）', () => {
+    expect(BRANCHES[c.laiyin]).toBe('辰');
+    expect(c.palaces.filter((p) => p.isLaiyin).map((p) => p.name)).toEqual(['交友']);
   });
 
   it('十二宮名（由命宮逆排）', () => {
@@ -142,18 +185,18 @@ describe('手算範例：國曆 1990-05-17 12:00 男', () => {
   });
 
   it('逐宮星曜', () => {
-    expect(names('寅')).toEqual(['七殺'].sort());
-    expect(names('卯')).toEqual(['天同', '天喜'].sort());
+    expect(names('寅')).toEqual(['七殺']);
+    expect(names('卯')).toEqual(['天同']);
     expect(names('辰')).toEqual(['武曲', '文昌'].sort());
-    expect(names('巳')).toEqual(['太陽', '地空', '地劫'].sort());
-    expect(names('午')).toEqual(['破軍'].sort());
-    expect(names('未')).toEqual(['天機', '左輔', '右弼', '天鉞', '火星', '陀羅'].sort());
-    expect(names('申')).toEqual(['紫微', '天府', '祿存', '天馬'].sort());
-    expect(names('酉')).toEqual(['太陰', '鈴星', '擎羊', '紅鸞'].sort());
+    expect(names('巳')).toEqual(['太陽']);
+    expect(names('午')).toEqual(['破軍']);
+    expect(names('未')).toEqual(['天機', '左輔', '右弼'].sort());
+    expect(names('申')).toEqual(['紫微', '天府'].sort());
+    expect(names('酉')).toEqual(['太陰']);
     expect(names('戌')).toEqual(['貪狼', '文曲'].sort());
-    expect(names('亥')).toEqual(['巨門'].sort());
+    expect(names('亥')).toEqual(['巨門']);
     expect(names('子')).toEqual(['廉貞', '天相'].sort());
-    expect(names('丑')).toEqual(['天梁', '天魁'].sort());
+    expect(names('丑')).toEqual(['天梁']);
   });
 
   it('生年四化：庚 太陽祿、武曲權、太陰科、天同忌', () => {
@@ -168,15 +211,62 @@ describe('手算範例：國曆 1990-05-17 12:00 男', () => {
     expect(at('戌').decade).toEqual([115, 124]);
   });
 
-  it('小限：午年生由辰宮起一歲，男順行', () => {
-    expect(at('辰').minorAges.slice(0, 3)).toEqual([1, 13, 25]);
-    expect(at('巳').minorAges[0]).toBe(2);
-    expect(at('卯').minorAges[0]).toBe(12);
-  });
 
   it('宮干飛化：命宮丁干 → 太陰祿入酉、天同權入卯、天機科入未、巨門忌入亥（自化忌）', () => {
     expect(at('亥').flies).toEqual({ 祿: B('酉'), 權: B('卯'), 科: B('未'), 忌: B('亥') });
     expect(at('亥').selfHua).toEqual(['忌']);
+  });
+
+  it('向心自化：對宮巳（辛干）巨門化祿入命宮亥；巳宮太陽離心自化權', () => {
+    expect(at('亥').inwardHua).toEqual(['祿']);
+    expect(at('巳').selfHua).toEqual(['權']);
+    expect(at('巳').inwardHua).toEqual([]);
+  });
+
+  it('2026 丙午流年：虛歲 37、流年命宮午（疾厄）、大限寅（田宅 35–44）', () => {
+    const h = horoscope(c, 2026);
+    expect(STEMS[h.stem] + BRANCHES[h.branch]).toBe('丙午');
+    expect(h.age).toBe(37);
+    expect(BRANCHES[h.ming]).toBe('午');
+    expect(BRANCHES[h.decade!]).toBe('寅');
+    // 大限四化：寅宮戊干 → 貪狼祿入戌、太陰權入酉、右弼科入未、天機忌入未
+    expect(h.decadeHua).toEqual({
+      祿: { star: '貪狼', branch: B('戌') },
+      權: { star: '太陰', branch: B('酉') },
+      科: { star: '右弼', branch: B('未') },
+      忌: { star: '天機', branch: B('未') },
+    });
+    // 流年四化（太歲天干丙）：天同祿卯、天機權未、文昌科辰、廉貞忌子
+    expect(h.yearHuaStem).toBe(S('丙'));
+    expect(h.yearHua).toEqual({
+      祿: { star: '天同', branch: B('卯') },
+      權: { star: '天機', branch: B('未') },
+      科: { star: '文昌', branch: B('辰') },
+      忌: { star: '廉貞', branch: B('子') },
+    });
+    // 宮干法：流年命宮午在本命是壬干 → 天梁祿丑、紫微權申、左輔科未、武曲忌辰
+    const g = horoscope(c, 2026, 'palace');
+    expect(g.yearHuaStem).toBe(S('壬'));
+    expect(g.yearHua).toEqual({
+      祿: { star: '天梁', branch: B('丑') },
+      權: { star: '紫微', branch: B('申') },
+      科: { star: '左輔', branch: B('未') },
+      忌: { star: '武曲', branch: B('辰') },
+    });
+  });
+
+  it('疊宮與轉宮：大限夫妻在子＝疊本命父母；流年夫妻在辰＝疊本命交友；本命夫妻的夫妻在未（財帛）', () => {
+    const h = horoscope(c, 2026);
+    expect(BRANCHES[turnPalace(h.decade!, '夫妻')]).toBe('子');
+    expect(at('子').name).toBe('父母');
+    expect(BRANCHES[turnPalace(h.ming, '夫妻')]).toBe('辰');
+    expect(at('辰').name).toBe('交友');
+    expect(BRANCHES[turnPalace(c.ming, '夫妻', '夫妻')]).toBe('未');
+  });
+
+  it('起運前的流年沒有大限（1991 虛歲 2）', () => {
+    expect(horoscope(c, 1991).decade).toBeNull();
+    expect(horoscope(c, 1991).decadeHua).toBeNull();
   });
 });
 
@@ -225,10 +315,7 @@ describe('曆法邊界', () => {
 describe('不變量：甲子到癸酉十年 × 12 月 × 30 日 × 12 時辰 × 男女全部組合', () => {
   const ZIWEI_SYS: [string, number][] = [['紫微', 0], ['天機', -1], ['太陽', -3], ['武曲', -4], ['天同', -5], ['廉貞', -8]];
   const TIANFU_SYS: [string, number][] = [['天府', 0], ['太陰', 1], ['貪狼', 2], ['巨門', 3], ['天相', 4], ['天梁', 5], ['七殺', 6], ['破軍', 10]];
-  const ALL = [
-    ...MAJOR_STARS,
-    '左輔', '右弼', '文昌', '文曲', '天魁', '天鉞', '擎羊', '陀羅', '火星', '鈴星', '地空', '地劫', '祿存', '天馬', '紅鸞', '天喜',
-  ].sort();
+  const ALL = [...STARS].sort();
   const PALACE_ORDER = ['命宮', '兄弟', '夫妻', '子女', '財帛', '疾厄', '遷移', '交友', '官祿', '田宅', '福德', '父母'];
 
   it('全部成立', () => {
@@ -265,13 +352,10 @@ describe('不變量：甲子到癸酉十年 × 12 月 × 30 日 × 12 時辰 × 
               for (const [n, off] of ZIWEI_SYS) same(starAt(c, n), mod12(zw + off), 'starAt(c, n)');
               for (const [n, off] of TIANFU_SYS) same(starAt(c, n), mod12(tf + off), 'starAt(c, n)');
               // 輔星成對關係
-              const lc = starAt(c, '祿存');
-              same(starAt(c, '擎羊'), mod12(lc + 1), "starAt(c, '擎羊')");
-              same(starAt(c, '陀羅'), mod12(lc - 1), "starAt(c, '陀羅')");
-              same(starAt(c, '天喜'), mod12(starAt(c, '紅鸞') + 6), "starAt(c, '天喜')");
+              same(starAt(c, '左輔'), mod12(4 + month - 1), "starAt(c, '左輔')");
+              same(starAt(c, '文曲'), mod12(4 + hour), "starAt(c, '文曲')");
               same(mod12(starAt(c, '文昌') + starAt(c, '文曲')), 2, "mod12(starAt(c, '文昌') + starAt(c, '文曲'))");
               same(mod12(starAt(c, '左輔') + starAt(c, '右弼')), 2, "mod12(starAt(c, '左輔') + starAt(c, '右弼'))");
-              same(mod12(starAt(c, '地空') + starAt(c, '地劫')), 10, "mod12(starAt(c, '地空') + starAt(c, '地劫'))");
               // 五行局＝命宮干支納音
               same(c.bureau.num, nayinBureau(c.palaces[c.ming].stem, c.ming), 'c.bureau.num');
               // 生年四化：四星各一，與四化表相符
@@ -288,13 +372,22 @@ describe('不變量：甲子到癸酉十年 × 12 月 × 30 日 × 12 時辰 × 
                 const start = c.bureau.num + 10 * k;
                 same(c.palaces[mod12(c.ming + dir * k)].decade, [start, start + 9], 'c.palaces[mod12(c.ming + dir * k)].decad');
               }
-              // 小限：每宮一歲、十二年一輪
-              const ages = c.palaces.map((p) => p.minorAges[0]).sort((a, b) => a - b);
-              same(ages, Array.from({ length: 12 }, (_, i) => i + 1), 'ages');
+              // 來因宮：寅到亥之中宮干等於年干的那一宮，唯一
+              same(c.palaces[c.laiyin].stem, yearStem, 'laiyin stem');
+              same(c.laiyin >= 2, true, 'laiyin not 子丑');
+              same(c.palaces.filter((p) => p.isLaiyin).map((p) => p.branch), [c.laiyin], 'isLaiyin');
               // 宮干飛化與自化
               for (const p of c.palaces) {
                 (['祿', '權', '科', '忌'] as const).forEach((h, k) => same(p.flies[h], starAt(c, SIHUA[p.stem][k]), 'p.flies[h]'));
-                same(p.selfHua, (['祿', '權', '科', '忌'] as const).filter((h) => p.flies[h] === p.branch), 'p.selfHua');
+                same(p.selfHua, HUA.filter((h) => p.flies[h] === p.branch), 'p.selfHua');
+                same(p.inwardHua, HUA.filter((h) => c.palaces[mod12(p.branch + 6)].flies[h] === p.branch), 'p.inwardHua');
+                // 宮位轉換：甲宮的乙宮＝命宮 − 甲序 − 乙序
+                const a = mod12(c.ming - p.branch);
+                for (let b = 0; b < 12; b++) {
+                  const t = turnPalace(c.ming, PALACE_NAMES[a], PALACE_NAMES[b]);
+                  same(t, mod12(p.branch - b), 'turnPalace');
+                  same(palaceNameFrom(p.branch, t), PALACE_NAMES[b], 'palaceNameFrom');
+                }
               }
             }
           }
@@ -304,4 +397,37 @@ describe('不變量：甲子到癸酉十年 × 12 月 × 30 日 × 12 時辰 × 
     expect(count).toBe(10 * 12 * 30 * 12 * 2);
     expect(errors).toEqual([]);
   }, 120_000);
+});
+
+describe('流年不變量：1990 年生多種盤 × 1990–2099 每一年', () => {
+  it('流年命宮＝年支、虛歲、大限涵蓋虛歲、大限四化＝大限宮干飛化、宮干法＝流年命宮宮干飛化', () => {
+    const errors: string[] = [];
+    for (let month = 1; month <= 12; month++) {
+      for (const day of [1, 9, 17, 25]) {
+        for (let hour = 0; hour < 12; hour += 3) {
+          for (const gender of ['男', '女'] as Gender[]) {
+            const c = chartFromLunar({ year: 1990, month, day, isLeap: false }, hour, gender);
+            for (let year = 1990; year <= 2099; year++) {
+              const h = horoscope(c, year);
+              const g = horoscope(c, year, 'palace');
+              const age = year - 1990 + 1;
+              const dp = c.palaces.find((p) => age >= p.decade[0] && age <= p.decade[1]);
+              const ok =
+                h.age === age &&
+                h.ming === mod12(year - 4) &&
+                h.stem === (((year - 4) % 10) + 10) % 10 &&
+                h.yearHuaStem === h.stem &&
+                g.yearHuaStem === c.palaces[h.ming].stem &&
+                h.decade === (dp ? dp.branch : null) &&
+                HUA.every((x, k) => h.yearHua[x].star === SIHUA[h.stem][k] && h.yearHua[x].branch === starAt(c, SIHUA[h.stem][k])) &&
+                HUA.every((x) => g.yearHua[x].branch === c.palaces[h.ming].flies[x]) &&
+                (dp ? HUA.every((x) => h.decadeHua![x].branch === dp.flies[x]) : h.decadeHua === null);
+              if (!ok && errors.length < 10) errors.push(`${month}/${day} ${hour} ${gender} ${year}`);
+            }
+          }
+        }
+      }
+    }
+    expect(errors).toEqual([]);
+  });
 });

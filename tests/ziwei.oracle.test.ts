@@ -1,12 +1,13 @@
 // 紫微斗數排盤差分測試：以獨立實作的開源排盤程式 iztro（MIT）為對照答案。
-// iztro 預設設定＝正月初一換年、閏月十五日為界、晚子時換日、四化「庚陽武陰同、壬梁紫左武」，與本站規則相同。
+// iztro 預設設定＝正月初一換年、閏月十五日為界、晚子時換日、四化「庚陽武陰同、壬梁紫左武」（欽天門同表）、
+// 流年四化用太歲天干，與本站規則相同。只比對欽天門用到的十八顆星；來因宮對照 iztro 的 isOriginalPalace。
 // 抽樣數可用環境變數 ZIWEI_ORACLE_N 調大（例：ZIWEI_ORACLE_N=20000 npx vitest run tests/ziwei.oracle.test.ts）。
 import { describe, expect, it } from 'vitest';
 import { astro } from 'iztro';
 import { setLanguage } from 'iztro/lib/i18n';
 import { getMutagensByHeavenlyStem } from 'iztro/lib/utils';
 import { solar2lunar } from 'lunar-lite';
-import { BRANCHES, STEMS, chartFromLunar, chartFromSolar, solarToLunar, type Chart, type Gender, type SolarInput } from '../src/lib/ziwei';
+import { BRANCHES, STEMS, chartFromLunar, chartFromSolar, horoscope, solarToLunar, type Chart, type Gender, type SolarInput } from '../src/lib/ziwei';
 
 const N = Number(process.env.ZIWEI_ORACLE_N ?? 300);
 setLanguage('zh-TW');
@@ -29,34 +30,60 @@ const iztroTimeIndex = (hour: number) => (hour === 23 ? 12 : Math.floor((hour + 
 
 const OUR_STARS = new Set([
   '紫微', '天機', '太陽', '武曲', '天同', '廉貞', '天府', '太陰', '貪狼', '巨門', '天相', '天梁', '七殺', '破軍',
-  '左輔', '右弼', '文昌', '文曲', '天魁', '天鉞', '擎羊', '陀羅', '火星', '鈴星', '地空', '地劫', '祿存', '天馬', '紅鸞', '天喜',
+  '左輔', '右弼', '文昌', '文曲',
 ]);
 const HUA = ['祿', '權', '科', '忌'] as const;
 
 type Summary = Record<string, unknown>;
 
+/** 用 iztro 的大限／流年（horoscope）取某年的大限命宮、流年命宮與兩層四化 */
+function iztroHoroscope(a: ReturnType<typeof astro.bySolar>, year: number) {
+  const h = a.horoscope(`${year}-7-1`);
+  return {
+    age: h.age.nominalAge,
+    decade: h.decadal.earthlyBranch,
+    decadeHua: h.decadal.mutagen,
+    yearly: h.yearly.heavenlyStem + h.yearly.earthlyBranch,
+    yearHua: h.yearly.mutagen,
+  };
+}
+
+function ourHoroscope(c: Chart, year: number) {
+  const h = horoscope(c, year);
+  return {
+    age: h.age,
+    decade: h.decade === null ? null : BRANCHES[h.decade],
+    decadeHua: h.decadeHua ? HUA.map((x) => h.decadeHua![x].star) : null,
+    yearly: STEMS[h.stem] + BRANCHES[h.ming],
+    yearHua: HUA.map((x) => h.yearHua[x].star),
+  };
+}
+
 /** 把 iztro 的盤整理成可比對的摘要 */
-function summarizeIztro(a: ReturnType<typeof astro.bySolar>): Summary {
+function summarizeIztro(a: ReturnType<typeof astro.bySolar>, year: number | null): Summary {
   const raw = a.rawDates.lunarDate;
   // 宮干飛化：用 iztro 的四化表與 iztro 盤上的星曜位置推算（palace().mutagedPlaces() 太慢）
   const where = new Map<string, string>();
   for (const p of a.palaces) for (const s of [...p.majorStars, ...p.minorStars]) where.set(s.name, p.earthlyBranch);
-  const palaces = a.palaces.map((p) => {
+  const fliesOf = (stem: string) => getMutagensByHeavenlyStem(stem as Parameters<typeof getMutagensByHeavenlyStem>[0]).map((n) => where.get(n));
+  const palaces = a.palaces.map((p, i) => {
     const stars = [...p.majorStars, ...p.minorStars, ...p.adjectiveStars]
       .filter((s) => OUR_STARS.has(s.name))
       .map((s) => s.name + ((s as { mutagen?: string }).mutagen || ''))
       .sort();
-    const flies = getMutagensByHeavenlyStem(p.heavenlyStem).map((n) => where.get(n));
+    const flies = fliesOf(p.heavenlyStem);
+    const oppFlies = fliesOf(a.palaces[(i + 6) % 12].heavenlyStem);
     return {
       branch: p.earthlyBranch,
       stem: p.heavenlyStem,
       name: p.name === '僕役' ? '交友' : p.name,
       isShen: p.isBodyPalace,
+      isLaiyin: p.isOriginalPalace,
       stars,
       decade: p.decadal.range,
-      minorAges: p.ages.slice(0, 3),
       flies,
       selfHua: HUA.filter((_, k) => flies[k] === p.earthlyBranch),
+      inwardHua: HUA.filter((_, k) => oppFlies[k] === p.earthlyBranch),
     };
   });
   return {
@@ -65,14 +92,13 @@ function summarizeIztro(a: ReturnType<typeof astro.bySolar>): Summary {
     ming: a.earthlyBranchOfSoulPalace,
     shen: a.earthlyBranchOfBodyPalace,
     bureau: a.fiveElementsClass,
-    mingZhu: a.soul,
-    shenZhu: a.body,
     palaces,
+    horoscope: year === null ? null : iztroHoroscope(a, year),
   };
 }
 
 /** 把本站的盤整理成同樣格式（iztro 的 palaces[0] 是寅宮） */
-function summarizeOurs(c: Chart): Summary {
+function summarizeOurs(c: Chart, year: number | null): Summary {
   const palaces = Array.from({ length: 12 }, (_, i) => {
     const p = c.palaces[(i + 2) % 12];
     return {
@@ -80,11 +106,12 @@ function summarizeOurs(c: Chart): Summary {
       stem: STEMS[p.stem],
       name: p.name,
       isShen: p.isShen,
+      isLaiyin: p.isLaiyin,
       stars: p.stars.map((s) => s.name + (s.hua ?? '')).sort(),
       decade: p.decade,
-      minorAges: p.minorAges.slice(0, 3),
       flies: HUA.map((h) => BRANCHES[p.flies[h]]),
       selfHua: p.selfHua,
+      inwardHua: p.inwardHua,
     };
   });
   return {
@@ -93,16 +120,26 @@ function summarizeOurs(c: Chart): Summary {
     ming: BRANCHES[c.ming],
     shen: BRANCHES[c.shen],
     bureau: c.bureau.name,
-    mingZhu: c.mingZhu,
-    shenZhu: c.shenZhu,
     palaces,
+    horoscope: year === null ? null : ourHoroscope(c, year),
   };
 }
 
+/**
+ * 依生日挑一個要比對的流年（起運後、2099 前），讓不同樣本涵蓋不同大限。
+ * 2093 年後出生者到 2099 年可能還沒起運：iztro 以命宮當童限，本站不標大限（規則見 docs），這種情況不比對流年。
+ */
+function pickYear(c: Chart, salt: number): number | null {
+  const year = Math.min(2099, c.lunar!.year + 6 + (salt % 95));
+  return year - c.lunar!.year + 1 >= c.bureau.num ? year : null;
+}
+
 function compareSolar(s: SolarInput, gender: Gender) {
-  const ours = summarizeOurs(chartFromSolar(s, gender));
-  const theirs = summarizeIztro(astro.bySolar(`${s.year}-${s.month}-${s.day}`, iztroTimeIndex(s.hour), gender, true, 'zh-TW'));
-  expect(ours, `${s.year}-${s.month}-${s.day} ${s.hour}:${String(s.minute).padStart(2, '0')} ${gender}`).toEqual(theirs);
+  const c = chartFromSolar(s, gender);
+  const year = pickYear(c, s.month * 37 + s.day * 11 + s.hour);
+  const ours = summarizeOurs(c, year);
+  const theirs = summarizeIztro(astro.bySolar(`${s.year}-${s.month}-${s.day}`, iztroTimeIndex(s.hour), gender, true, 'zh-TW'), year);
+  expect(ours, `${s.year}-${s.month}-${s.day} ${s.hour}:${String(s.minute).padStart(2, '0')} ${gender}，流年 ${year}`).toEqual(theirs);
 }
 
 /**
@@ -204,8 +241,10 @@ describe('整張盤與 iztro 一致', () => {
     for (const [y, m, d, leap] of cases) {
       const hour = Math.floor(r() * 12);
       const g: Gender = r() < 0.5 ? '男' : '女';
-      const ours = summarizeOurs(chartFromLunar({ year: y, month: m, day: d, isLeap: leap }, hour, g));
-      const theirs = summarizeIztro(astro.byLunar(`${y}-${m}-${d}`, hour, g, leap, true, 'zh-TW'));
+      const c = chartFromLunar({ year: y, month: m, day: d, isLeap: leap }, hour, g);
+      const year = pickYear(c, m * 37 + d * 11 + hour);
+      const ours = summarizeOurs(c, year);
+      const theirs = summarizeIztro(astro.byLunar(`${y}-${m}-${d}`, hour, g, leap, true, 'zh-TW'), year);
       expect(ours, `農曆 ${y}-${leap ? '閏' : ''}${m}-${d} ${BRANCHES[hour]}時 ${g}`).toEqual(theirs);
     }
   }, 120_000);

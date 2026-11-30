@@ -1,4 +1,4 @@
-// 紫微斗數排盤（北派・飛星四化）。純函式、無外部狀態；規則與出處見 docs/ziwei-rules.md，
+// 紫微斗數排盤（欽天門・欽天四化）。純函式、無外部狀態；規則與出處見 docs/ziwei-rules.md，
 // 驗證見 tests/ziwei.rules.test.ts（規則表、手算範例、不變量）與 tests/ziwei.oracle.test.ts（與 iztro 差分比對）。
 import lunarFun from '../vendor/lunarFun.js';
 
@@ -6,6 +6,8 @@ export const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '�
 export const BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'] as const;
 export const PALACE_NAMES = ['命宮', '兄弟', '夫妻', '子女', '財帛', '疾厄', '遷移', '交友', '官祿', '田宅', '福德', '父母'] as const;
 export const MAJOR_STARS = ['紫微', '天機', '太陽', '武曲', '天同', '廉貞', '天府', '太陰', '貪狼', '巨門', '天相', '天梁', '七殺', '破軍'] as const;
+/** 欽天門只用的十八顆星：十四主星＋左輔右弼文昌文曲 */
+export const STARS = [...MAJOR_STARS, '左輔', '右弼', '文昌', '文曲'] as const;
 export const HUA = ['祿', '權', '科', '忌'] as const;
 /** 時辰名稱與鐘錶時間（子時跨日，另以早子／晚子區分） */
 export const HOUR_RANGES = ['23–01', '01–03', '03–05', '05–07', '07–09', '09–11', '11–13', '13–15', '15–17', '17–19', '19–21', '21–23'] as const;
@@ -15,9 +17,10 @@ export const MAX_YEAR = 2099;
 
 export type Gender = '男' | '女';
 export type Hua = (typeof HUA)[number];
-export type StarKind = 'major' | 'lucky' | 'bad' | 'other';
+export type PalaceName = (typeof PALACE_NAMES)[number];
+export type StarKind = 'major' | 'aux';
 
-/** 十干四化〔祿、權、科、忌〕（北派通行版：庚陽武陰同、壬梁紫左武） */
+/** 十干四化〔祿、權、科、忌〕（欽天門與《全集》、陸斌兆同表：戊貪陰弼機、庚陽武陰同、壬梁紫輔武） */
 export const SIHUA: readonly (readonly [string, string, string, string])[] = [
   ['廉貞', '破軍', '武曲', '太陽'], // 甲
   ['天機', '天梁', '紫微', '太陰'], // 乙
@@ -72,17 +75,19 @@ export interface ChartStar {
 export interface Palace {
   branch: number;
   stem: number;
-  name: (typeof PALACE_NAMES)[number];
+  name: PalaceName;
   isShen: boolean;
+  /** 來因宮（生年天干所在宮） */
+  isLaiyin: boolean;
   stars: ChartStar[];
   /** 大限虛歲〔起, 迄〕 */
   decade: [number, number];
-  /** 小限虛歲（前 10 輪） */
-  minorAges: number[];
   /** 宮干飛化：化祿／權／科／忌落入的宮位地支 */
   flies: Record<Hua, number>;
-  /** 離心自化（宮干所化之星在本宮） */
+  /** 離心自化（本宮宮干所化之星在本宮） */
   selfHua: Hua[];
+  /** 向心自化（對宮宮干所化之星在本宮） */
+  inwardHua: Hua[];
 }
 
 export interface Chart {
@@ -98,11 +103,11 @@ export interface Chart {
   hourBranch: number;
   ming: number;
   shen: number;
+  /** 來因宮地支 */
+  laiyin: number;
   bureau: { num: number; name: string };
   /** 大限是否順行（陽男陰女） */
   forward: boolean;
-  mingZhu: string;
-  shenZhu: string;
   /** 以地支序號為索引：palaces[0] 是子宮 */
   palaces: Palace[];
 }
@@ -117,10 +122,17 @@ export const mingBranch = (month: number, hour: number) => mod12(2 + month - 1 -
 /** 身宮：寅宮起正月順數至生月，再起子時順數至生時 */
 export const shenBranch = (month: number, hour: number) => mod12(2 + month - 1 + hour);
 
+/** 五虎遁寅宮天干：甲己丙、乙庚戊、丙辛庚、丁壬壬、戊癸甲 */
+const yinStemOf = (yearStem: number) => (2 * (yearStem % 5) + 2) % 10;
+
 /** 五虎遁：由年干推該地支宮的天干 */
 export function palaceStem(yearStem: number, branch: number): number {
-  const yinStem = (2 * (yearStem % 5) + 2) % 10; // 甲己丙、乙庚戊、丙辛庚、丁壬壬、戊癸甲
-  return mod(yinStem + mod12(branch - 2), 10);
+  return mod(yinStemOf(yearStem) + mod12(branch - 2), 10);
+}
+
+/** 來因宮：寅到亥十宮中宮干等於生年干的那一宮（子丑不取） */
+export function laiyinBranch(yearStem: number): number {
+  return 2 + mod(yearStem - yinStemOf(yearStem), 10);
 }
 
 /** 納音五行局：甲子起每兩組干支一個納音，依「金火木土金火水土金木水土…」循環 */
@@ -146,69 +158,23 @@ export function ziweiBranch(bureau: number, day: number): number {
 const ZIWEI_SYSTEM: [string, number][] = [['紫微', 0], ['天機', -1], ['太陽', -3], ['武曲', -4], ['天同', -5], ['廉貞', -8]];
 const TIANFU_SYSTEM: [string, number][] = [['天府', 0], ['太陰', 1], ['貪狼', 2], ['巨門', 3], ['天相', 4], ['天梁', 5], ['七殺', 6], ['破軍', 10]];
 
-/** 年支三合局：寅午戌 0、申子辰 1、巳酉丑 2、亥卯未 3 */
-function triad(branch: number): 0 | 1 | 2 | 3 {
-  if ([2, 6, 10].includes(branch)) return 0;
-  if ([8, 0, 4].includes(branch)) return 1;
-  if ([5, 9, 1].includes(branch)) return 2;
-  return 3;
-}
-
-const LUCUN = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0]; // 甲寅 乙卯 丙巳 丁午 戊巳 己午 庚申 辛酉 壬亥 癸子
-const KUI_YUE: [number, number][] = [
-  [1, 7], // 甲 丑未
-  [0, 8], // 乙 子申
-  [11, 9], // 丙 亥酉
-  [11, 9], // 丁 亥酉
-  [1, 7], // 戊 丑未
-  [0, 8], // 己 子申
-  [1, 7], // 庚 丑未
-  [6, 2], // 辛 午寅
-  [3, 5], // 壬 卯巳
-  [3, 5], // 癸 卯巳
-];
-const HUO_START = [1, 2, 3, 9]; // 依三合：寅午戌丑、申子辰寅、巳酉丑卯、亥卯未酉
-const LING_START = [3, 10, 10, 10]; // 寅午戌卯，其餘戌
-const TIANMA = [8, 2, 11, 5]; // 寅午戌申、申子辰寅、巳酉丑亥、亥卯未巳
-const MINOR_START = [4, 10, 7, 1]; // 小限：寅午戌辰、申子辰戌、巳酉丑未、亥卯未丑
-
-const MING_ZHU = ['貪狼', '巨門', '祿存', '文曲', '廉貞', '武曲', '破軍', '武曲', '廉貞', '文曲', '祿存', '巨門'];
-const SHEN_ZHU = ['火星', '天相', '天梁', '天同', '文昌', '天機', '火星', '天相', '天梁', '天同', '文昌', '天機'];
-
-/** 計算全部星曜所在地支 */
+/** 安十八顆星，回傳〔星名, 類別, 地支〕 */
 export function placeStars(b: BirthData, bureau: number): [string, StarKind, number][] {
   const list: [string, StarKind, number][] = [];
   const zw = ziweiBranch(bureau, b.day);
   const tf = mod12(4 - zw);
   for (const [n, off] of ZIWEI_SYSTEM) list.push([n, 'major', mod12(zw + off)]);
   for (const [n, off] of TIANFU_SYSTEM) list.push([n, 'major', mod12(tf + off)]);
-
   const m = b.month - 1;
   const h = b.hour;
-  const t = triad(b.yearBranch);
-  const lc = LUCUN[b.yearStem];
   list.push(
-    ['左輔', 'lucky', mod12(4 + m)],
-    ['右弼', 'lucky', mod12(10 - m)],
-    ['文昌', 'lucky', mod12(10 - h)],
-    ['文曲', 'lucky', mod12(4 + h)],
-    ['天魁', 'lucky', KUI_YUE[b.yearStem][0]],
-    ['天鉞', 'lucky', KUI_YUE[b.yearStem][1]],
-    ['擎羊', 'bad', mod12(lc + 1)],
-    ['陀羅', 'bad', mod12(lc - 1)],
-    ['火星', 'bad', mod12(HUO_START[t] + h)],
-    ['鈴星', 'bad', mod12(LING_START[t] + h)],
-    ['地空', 'bad', mod12(11 - h)],
-    ['地劫', 'bad', mod12(11 + h)],
-    ['祿存', 'other', lc],
-    ['天馬', 'other', TIANMA[t]],
-    ['紅鸞', 'other', mod12(3 - b.yearBranch)],
-    ['天喜', 'other', mod12(9 - b.yearBranch)],
+    ['左輔', 'aux', mod12(4 + m)],
+    ['右弼', 'aux', mod12(10 - m)],
+    ['文昌', 'aux', mod12(10 - h)],
+    ['文曲', 'aux', mod12(4 + h)],
   );
   return list;
 }
-
-const KIND_ORDER: Record<StarKind, number> = { major: 0, lucky: 1, bad: 2, other: 3 };
 
 /** 由排盤資料計算整張盤 */
 export function computeChart(b: BirthData): Chart {
@@ -217,6 +183,7 @@ export function computeChart(b: BirthData): Chart {
   }
   const ming = mingBranch(b.month, b.hour);
   const shen = shenBranch(b.month, b.hour);
+  const laiyin = laiyinBranch(b.yearStem);
   const stems = Array.from({ length: 12 }, (_, br) => palaceStem(b.yearStem, br));
   const bureauNum = nayinBureau(stems[ming], ming);
   const forward = (b.yearStem % 2 === 0) === (b.gender === '男');
@@ -225,28 +192,26 @@ export function computeChart(b: BirthData): Chart {
   const placed = placeStars(b, bureauNum);
   for (const [name, , br] of placed) starPos.set(name, br);
   const birthHua = new Map<string, Hua>(SIHUA[b.yearStem].map((n, k) => [n, HUA[k]]));
-
-  const minorStart = MINOR_START[triad(b.yearBranch)];
-  const minorDir = b.gender === '男' ? 1 : -1;
+  const fliesOf = (br: number) => Object.fromEntries(HUA.map((hh, i) => [hh, starPos.get(SIHUA[stems[br]][i])!])) as Record<Hua, number>;
 
   const palaces: Palace[] = Array.from({ length: 12 }, (_, br) => {
     const stars: ChartStar[] = placed
       .filter(([, , pos]) => pos === br)
-      .map(([name, kind]) => (birthHua.has(name) ? { name, kind, hua: birthHua.get(name) } : { name, kind }))
-      .sort((x, y) => KIND_ORDER[x.kind] - KIND_ORDER[y.kind]);
+      .map(([name, kind]) => (birthHua.has(name) ? { name, kind, hua: birthHua.get(name) } : { name, kind }));
     const k = forward ? mod12(br - ming) : mod12(ming - br);
-    const firstAge = mod12((br - minorStart) * minorDir) + 1;
-    const flies = Object.fromEntries(HUA.map((hh, i) => [hh, starPos.get(SIHUA[stems[br]][i])!])) as Record<Hua, number>;
+    const flies = fliesOf(br);
+    const opposite = fliesOf(mod12(br + 6));
     return {
       branch: br,
       stem: stems[br],
       name: PALACE_NAMES[mod12(ming - br)],
       isShen: br === shen,
+      isLaiyin: br === laiyin,
       stars,
       decade: [bureauNum + 10 * k, bureauNum + 10 * k + 9],
-      minorAges: Array.from({ length: 10 }, (_, i) => firstAge + 12 * i),
       flies,
       selfHua: HUA.filter((hh) => flies[hh] === br),
+      inwardHua: HUA.filter((hh) => opposite[hh] === br),
     };
   });
 
@@ -258,11 +223,75 @@ export function computeChart(b: BirthData): Chart {
     hourBranch: b.hour,
     ming,
     shen,
+    laiyin,
     bureau: { num: bureauNum, name: BUREAU_NAMES[bureauNum] },
     forward,
-    mingZhu: MING_ZHU[ming],
-    shenZhu: SHEN_ZHU[b.yearBranch],
     palaces,
+  };
+}
+
+// ── 宮位轉換、大限、流年 ─────────────────────────────────────
+
+/** 以 base 宮為命，branch 宮的宮名（宮位轉換） */
+export const palaceNameFrom = (base: number, branch: number): PalaceName => PALACE_NAMES[mod12(base - branch)];
+
+/**
+ * 宮位轉換（立太極）：從 base 宮（某層的命宮）出發，依序取各宮名，回傳最後所在的地支。
+ * 例：turnPalace(命宮, '夫妻', '夫妻') ＝ 夫妻的夫妻宮（本命財帛宮）。
+ */
+export function turnPalace(base: number, ...names: PalaceName[]): number {
+  return names.reduce((b, n) => mod12(b - PALACE_NAMES.indexOf(n)), base);
+}
+
+export type YearHuaMethod = 'taisui' | 'palace';
+export type HuaPlace = Record<Hua, { star: string; branch: number }>;
+
+export interface Horoscope {
+  /** 西元年（以農曆年計） */
+  year: number;
+  /** 流年干支 */
+  stem: number;
+  branch: number;
+  /** 虛歲 */
+  age: number;
+  /** 流年命宮（太歲宮）地支 */
+  ming: number;
+  /** 大限命宮地支；尚未起運時為 null */
+  decade: number | null;
+  /** 大限四化（大限命宮宮干） */
+  decadeHua: HuaPlace | null;
+  /** 流年四化所用天干 */
+  yearHuaStem: number;
+  yearHua: HuaPlace;
+}
+
+function huaPlace(c: Chart, stem: number): HuaPlace {
+  const where = new Map<string, number>();
+  for (const p of c.palaces) for (const s of p.stars) where.set(s.name, p.branch);
+  return Object.fromEntries(HUA.map((h, k) => [h, { star: SIHUA[stem][k], branch: where.get(SIHUA[stem][k])! }])) as HuaPlace;
+}
+
+/**
+ * 某一年的大限與流年。method：'taisui' 流年四化用太歲天干（預設）；'palace' 用流年命宮在本命的宮干（欽天宮干法）。
+ */
+export function horoscope(c: Chart, year: number, method: YearHuaMethod = 'taisui'): Horoscope {
+  if (!c.lunar) throw new Error('需要出生農曆年才能推流年');
+  if (!Number.isInteger(year) || year < MIN_YEAR || year > MAX_YEAR) throw new Error(`流年需在 ${MIN_YEAR}–${MAX_YEAR}`);
+  const stem = mod(year - 4, 10);
+  const branch = mod12(year - 4);
+  const age = year - c.lunar.year + 1;
+  const dp = c.palaces.find((p) => age >= p.decade[0] && age <= p.decade[1]);
+  const yearHuaStem = method === 'taisui' ? stem : c.palaces[branch].stem;
+  return {
+    year,
+    stem,
+    branch,
+    age,
+    ming: branch,
+    decade: dp ? dp.branch : null,
+    decadeHua: dp ? huaPlace(c, dp.stem) : null,
+    yearHuaStem,
+    yearHua: huaPlace(c, yearHuaStem),
   };
 }
 
