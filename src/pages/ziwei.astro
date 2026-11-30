@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ZiweiApp from '../islands/ZiweiApp';
+import { SITE } from '../config';
+
+const description =
+  '免費紫微斗數線上排盤（北派・飛星四化）：輸入國曆或農曆生日與時辰，排出十二宮、十四主星、六吉六煞、生年四化、宮干飛化與自化、大限小限。排盤規則公開，並經自動化驗證。';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'FortuneByte 紫微斗數排盤',
+  url: SITE.url + '/ziwei.html',
+  applicationCategory: 'LifestyleApplication',
+  operatingSystem: 'Any',
+  inLanguage: 'zh-Hant',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'TWD' },
+};
+---
+
+<BaseLayout title="紫微斗數排盤（北派飛星四化）" description={description} path="/ziwei.html" jsonLd={jsonLd} active="/ziwei.html">
+  <div class="container section stack zw-page" style="--stack-gap: 32px">
+    <header class="stack container-narrow zw-head" style="--stack-gap: 12px">
+      <p class="eyebrow">紫微斗數 · 北派飛星四化</p>
+      <h1 class="page-title">紫微斗數排盤</h1>
+      <p class="lead">輸入出生日期、時間與性別，排出命盤。點宮位看宮干飛化，點大限看大限十二宮與大限四化。</p>
+    </header>
+
+    <ZiweiApp client:only="react">
+      <div slot="fallback" class="card card-lg" style="min-height: 420px">
+        <p class="muted">排盤工具載入中…（需要啟用 JavaScript）</p>
+      </div>
+    </ZiweiApp>
+
+    <p class="notice">命盤僅供自我探索與學習參考，請勿以此取代醫療、法律、財務等專業意見。本頁不會儲存或上傳你輸入的生日。</p>
+
+    <section class="stack container-narrow zw-rules" style="--stack-gap: 16px" aria-labelledby="rules">
+      <h2 id="rules" class="section-title">排盤規則</h2>
+      <p class="muted">
+        本站依台灣常見的北派（飛星四化派）安星法排盤。各派排法大致相同，差異多在四化表、閏月與子時的處理，下面列出本站的取捨。
+      </p>
+
+      <details open>
+        <summary>曆法、命宮與五行局</summary>
+        <ul>
+          <li>年干支以農曆正月初一換年；月用農曆月。閏月以十五日為界：初一到十五算本月，十六以後算下個月。</li>
+          <li>23:00 以後（晚子時）以隔天的日期排盤；不做真太陽時校正。可排 1901-02-19 至 2099-12-31 出生者。</li>
+          <li>命宮：寅宮起正月順數到生月，再起子時逆數到生時。身宮：同一宮起子時順數到生時。</li>
+          <li>十二宮由命宮逆排：命宮、兄弟、夫妻、子女、財帛、疾厄、遷移、交友、官祿、田宅、福德、父母。</li>
+          <li>宮干用五虎遁（甲己年寅宮起丙、乙庚戊、丙辛庚、丁壬壬、戊癸甲）。五行局取命宮干支的納音：水二、木三、金四、土五、火六局。</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>十四主星</summary>
+        <ul>
+          <li>紫微：設局數 B、生日 D，找最小的 x 使 D + x 被 B 整除，商為 q；寅宮起 1 數到 q，x 為偶數再順進 x 宮、奇數逆退 x 宮。</li>
+          <li>紫微星系逆行：紫微、天機、（空）、太陽、武曲、天同、（空二）、廉貞。</li>
+          <li>天府與紫微以寅申為軸對稱；天府星系順行：天府、太陰、貪狼、巨門、天相、天梁、七殺、（空三）、破軍。</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>輔星（六吉、六煞、祿存、天馬、紅鸞天喜）</summary>
+        <ul>
+          <li>左輔辰宮起正月順數、右弼戌宮起正月逆數；文昌戌宮起子時逆數、文曲辰宮起子時順數；地劫亥宮起子時順數、地空亥宮起子時逆數。</li>
+          <li>祿存：甲寅、乙卯、丙戊巳、丁己午、庚申、辛酉、壬亥、癸子；擎羊在祿存前一宮、陀羅在後一宮。</li>
+          <li>天魁天鉞：甲戊庚丑未、乙己子申、丙丁亥酉、壬癸卯巳、辛午寅。</li>
+          <li>火星：寅午戌年丑宮、申子辰年寅宮、巳酉丑年卯宮、亥卯未年酉宮起子時順數。鈴星：寅午戌年卯宮、其餘戌宮起子時順數。</li>
+          <li>天馬：寅午戌在申、申子辰在寅、巳酉丑在亥、亥卯未在巳。紅鸞卯宮起子年逆數，天喜在紅鸞對宮。</li>
+          <li>星曜廟旺與雜曜各派分歧大，本站暫不排入。</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>四化、飛化與大小限</summary>
+        <ul>
+          <li>四化表：甲廉破武陽、乙機梁紫陰、丙同機昌廉、丁陰同機巨、戊貪陰右機、己武貪梁曲、庚陽武陰同、辛巨陽曲昌、壬梁紫左武、癸破巨陰貪。</li>
+          <li>宮干飛化：每一宮以宮干套四化表，看祿權科忌飛入哪一宮；所化之星就在本宮時稱「自化」，盤上以「↑祿」等標示。</li>
+          <li>大限由命宮起，起運歲數等於局數（虛歲），每宮十年；陽男陰女順行，陰男陽女逆行。大限四化取大限命宮的宮干。</li>
+          <li>小限：寅午戌年生辰宮起一歲、申子辰年戌宮、巳酉丑年未宮、亥卯未年丑宮，男順女逆。</li>
+          <li>命主依命宮地支、身主依生年地支。</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>怎麼驗證排盤正確</summary>
+        <ul>
+          <li>規則表測試：安紫微 5 局 × 30 日、六十甲子納音、五虎遁、四化表、命身宮公式，逐一對照書上的表。</li>
+          <li>不變量測試：十年 × 12 月 × 30 日 × 12 時辰 × 男女，共 86,400 種組合全部檢查星曜相對位置、四化、大限與飛化。</li>
+          <li>差分測試：與獨立的開源排盤程式 iztro 逐宮逐星比對上萬張隨機命盤；農曆換算逐日比對 1901–2099 年每一天，並以香港天文台的公曆農曆對照表抽查。</li>
+        </ul>
+      </details>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .zw-page {
+    max-width: 1000px;
+  }
+  .zw-head,
+  .zw-rules {
+    margin-inline: 0;
+    padding: 0;
+  }
+  .zw-rules details {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    background: var(--surface);
+  }
+  .zw-rules summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+    min-height: 28px;
+  }
+  .zw-rules ul {
+    margin: 12px 0 0;
+    padding-left: 1.3em;
+    color: var(--body);
+    line-height: 1.8;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+</style>
