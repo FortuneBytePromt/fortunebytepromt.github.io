@@ -33,7 +33,6 @@ export const NAV: NavItem[] = [
   { href: '/fortune.html', label: '占卜' },
   { href: '/gua/index.html', label: '六十四卦' },
   { href: '/daily.html', label: '每日一卦' },
-  { href: '/ziwei.html', label: '紫微排盤' },
   { href: '/articles.html', label: '文章' },
   { href: '/stats.html', label: '靈驗率' },
 ];
