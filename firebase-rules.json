@@ -49,19 +49,37 @@ service cloud.firestore {
       return !('interpretation' in request.resource.data)
         || (request.resource.data.interpretation is string && request.resource.data.interpretation.size() <= 10000);
     }
+    // 2026-12：新增 updatedAt（增量同步）、remindAfter（隔天回訪）、tags（分類標籤，僅管理員可寫）
+    function validTags() {
+      return !('tags' in request.resource.data)
+        || (request.resource.data.tags is list && request.resource.data.tags.size() <= 3);
+    }
+    function validRemind() {
+      return !('remindAfter' in request.resource.data) || request.resource.data.remindAfter is number;
+    }
+    function changed() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
     match /divinationRecords/{recordId} {
       allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
       allow create: if isSignedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.question is string
         && request.resource.data.question.size() <= 500
+        && !('tags' in request.resource.data)
         && validInterpretation();
       // 只檢查這次有改到的欄位，舊站留下的其他值（例如舊的回饋字樣）不影響更新
-      allow update: if (isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid))
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['interpretation', 'feedback'])
-        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['interpretation']) || validInterpretation())
-        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['feedback'])
-          || request.resource.data.feedback in ['準', '不準']);
+      // 本人：解讀、回饋、回訪提醒（＋updatedAt）；管理員另可寫 tags（重新分類）
+      allow update: if (
+          (isSignedIn() && resource.data.uid == request.auth.uid
+            && changed().hasOnly(['interpretation', 'feedback', 'remindAfter', 'updatedAt']))
+          || (isAdmin() && changed().hasOnly(['interpretation', 'feedback', 'remindAfter', 'updatedAt', 'tags']))
+        )
+        && (!changed().hasAny(['interpretation']) || validInterpretation())
+        && (!changed().hasAny(['feedback']) || request.resource.data.feedback in ['準', '不準'])
+        && (!changed().hasAny(['updatedAt']) || request.resource.data.updatedAt == request.time)
+        && validRemind()
+        && validTags();
       allow delete: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
     }
 

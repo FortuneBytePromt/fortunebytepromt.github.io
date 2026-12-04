@@ -1,41 +1,45 @@
 // 我的占卜紀錄（history.html）
+// 讀取改走 recordCache：先秀本機快取（0 次讀取、立即顯示），再只向 Firestore 要有變動的幾筆。
 import { useEffect, useMemo, useState } from 'react';
-import type { DocumentSnapshot } from 'firebase/firestore/lite';
 import { useAuth } from '../lib/useAuth';
 import { cleanAiText } from '../lib/ai';
-import {
-  deleteRecord,
-  guaNumFromKey,
-  listMyRecords,
-  setFeedback,
-  type DivinationRecord,
-  type Feedback,
-} from '../lib/records';
+import { deleteRecord, guaNumFromKey, setFeedback, type DivinationRecord, type Feedback } from '../lib/records';
+import { clearCache, loadOlder, patchCached, readCache, syncMyRecords, type RecordCache } from '../lib/recordCache';
 import { getHexagram, guaciBody } from '../lib/iching';
 import { buildReviewPrompt, chatGptUrl } from '../lib/prompt';
 import Glyph from '../components/react/Glyph';
+import FollowUpCard from './FollowUpCard';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
 export default function HistoryApp() {
   const { user, loading } = useAuth();
-  const [records, setRecords] = useState<DivinationRecord[]>([]);
-  const [last, setLast] = useState<DocumentSnapshot | undefined>();
-  const [hasMore, setHasMore] = useState(true);
+  const [cache, setCache] = useState<RecordCache | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [keyword, setKeyword] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
+  const records = cache?.records ?? [];
 
-  async function loadMore(reset = false) {
-    if (!user || busy) return;
+  async function sync(reset = false) {
+    if (!user) return;
+    if (reset) clearCache(user.uid);
     setBusy(true);
     setError('');
     try {
-      const page = await listMyRecords(user.uid, reset ? undefined : last);
-      setRecords((prev) => (reset ? page.records : [...prev, ...page.records]));
-      setLast(page.last);
-      setHasMore(page.records.length > 0 && Boolean(page.last));
+      setCache(await syncMyRecords(user.uid));
+    } catch {
+      setError('讀取紀錄失敗，請稍後再試。');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function more() {
+    if (!user || !cache || busy) return;
+    setBusy(true);
+    try {
+      setCache(await loadOlder(user.uid, cache));
     } catch {
       setError('讀取紀錄失敗，請稍後再試。');
     } finally {
@@ -44,31 +48,41 @@ export default function HistoryApp() {
   }
 
   useEffect(() => {
-    if (user) loadMore(true);
+    if (!user) return;
+    setCache(readCache(user.uid)); // 先顯示快取
+    sync();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   const shown = useMemo(() => {
     const k = keyword.trim();
-    return k ? records.filter((r) => (r.question ?? '').includes(k)) : records;
+    return k ? records.filter((r) => (r.question ?? '').includes(k) || r.tags?.some((t) => t.includes(k))) : records;
   }, [records, keyword]);
+
+  function patch(id: string, p: Partial<DivinationRecord> | null) {
+    if (!user) return;
+    patchCached(user.uid, id, p);
+    setCache(readCache(user.uid) ?? cache);
+  }
 
   async function onFeedback(r: DivinationRecord, fb: Feedback) {
     const prev = r.feedback;
-    setRecords((list) => list.map((x) => (x.id === r.id ? { ...x, feedback: fb } : x)));
+    patch(r.id, { feedback: fb });
     try {
       await setFeedback(r.id, fb);
     } catch {
-      setRecords((list) => list.map((x) => (x.id === r.id ? { ...x, feedback: prev } : x)));
+      patch(r.id, { feedback: prev });
       setError('回饋未能儲存，請稍後再試。');
     }
   }
 
   async function onDelete(r: DivinationRecord) {
-    if (!confirm(`確定要刪除這筆紀錄嗎？\n「${r.question || '（無問題內容）'}」\n刪除後無法復原。`)) return;
+    if (!confirm(`確定要刪除這筆紀錄嗎？
+「${r.question || '（無問題內容）'}」
+刪除後無法復原。`)) return;
     try {
       await deleteRecord(r.id);
-      setRecords((list) => list.filter((x) => x.id !== r.id));
+      patch(r.id, null);
     } catch {
       setError('刪除失敗，請稍後再試。');
     }
@@ -93,13 +107,14 @@ export default function HistoryApp() {
 
   return (
     <div className="stack" style={{ '--stack-gap': '20px' } as React.CSSProperties}>
+      <FollowUpCard />
       <div className="field" style={{ maxWidth: 360 }}>
         <label htmlFor="h-search">搜尋問題</label>
         <input
           id="h-search"
           className="input"
           type="search"
-          placeholder="輸入關鍵字"
+          placeholder="輸入關鍵字或標籤"
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
         />
@@ -121,7 +136,7 @@ export default function HistoryApp() {
           const changed = changedNum ? getHexagram(changedNum) : null;
           const yaoIdx = base ? base.yao.findIndex((y) => y.pos === r.yao) : -1;
           const yaoText = base && yaoIdx >= 0 ? base.yao[yaoIdx].text : '';
-          const time = r.timestamp?.toDate().toLocaleString('zh-TW') ?? '';
+          const time = r.time ? new Date(r.time).toLocaleString('zh-TW') : '';
           const reviewUrl =
             base &&
             chatGptUrl(
@@ -143,6 +158,15 @@ export default function HistoryApp() {
                     {r.questionType} · <time>{time}</time>
                   </span>
                   <p className="record-q">{r.question || '（未填問題）'}</p>
+                  {r.tags && r.tags.length > 0 && (
+                    <ul className="tag-list" aria-label="分類標籤">
+                      {r.tags.map((t) => (
+                        <li key={t} className="tag">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   {base && (
                     <p className="small">
                       <a href={`/gua/${pad(base.num)}.html`}>{base.name}</a>（{r.yao}）
@@ -202,11 +226,16 @@ export default function HistoryApp() {
         })}
       </ol>
 
-      {hasMore && records.length > 0 && !keyword && (
-        <button type="button" className="btn" onClick={() => loadMore()} disabled={busy}>
-          {busy ? '載入中…' : '載入更多'}
+      <div className="btn-row">
+        {cache && !cache.complete && records.length > 0 && !keyword && (
+          <button type="button" className="btn" onClick={more} disabled={busy}>
+            {busy ? '載入中…' : '載入更多'}
+          </button>
+        )}
+        <button type="button" className="btn btn-sm btn-quiet" onClick={() => sync(true)} disabled={busy}>
+          重新整理
         </button>
-      )}
+      </div>
     </div>
   );
 }
