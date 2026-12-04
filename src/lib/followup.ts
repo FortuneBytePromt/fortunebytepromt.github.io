@@ -57,6 +57,9 @@ const CARE: Record<string, string> = {
   財運: '財務上的安排，後來怎麼樣了？',
   學業: '準備得還順利嗎？',
   家庭: '家裡的情況，後來還好嗎？',
+  人際: '和身邊的人，後來相處得還好嗎？',
+  運勢: '這陣子過得還順心嗎？',
+  生活: '那件事後來決定好了嗎？',
 };
 export function careLine(questionType: string): string {
   return CARE[questionType] ?? '事情後來怎麼樣了？';

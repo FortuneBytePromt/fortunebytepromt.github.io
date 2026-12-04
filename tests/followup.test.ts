@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { daysAgoLabel, pickFollowUp, snoozeUntil } from '../src/lib/followup';
+import { QUESTION_TYPES } from '../src/config';
+import { careLine, daysAgoLabel, pickFollowUp, snoozeUntil } from '../src/lib/followup';
 import { mergeRecords, type RecordCache } from '../src/lib/recordCache';
 import type { DivinationRecord } from '../src/lib/records';
 
@@ -78,5 +79,12 @@ describe('紀錄快取 mergeRecords', () => {
   it('舊資料沒有 updatedAt（0）不會讓 syncedAt 倒退', () => {
     const c = mergeRecords({ ...empty, syncedAt: 50 }, [rec({ updated: 0 })]);
     expect(c.syncedAt).toBe(50);
+  });
+});
+
+describe('careLine', () => {
+  it('下拉選單每個類型（其他除外）都有專屬的關心語', () => {
+    const generic = careLine('其他');
+    for (const t of QUESTION_TYPES.filter((t) => t !== '其他')) expect(careLine(t), t).not.toBe(generic);
   });
 });

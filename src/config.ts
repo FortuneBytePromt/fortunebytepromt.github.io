@@ -19,7 +19,7 @@ export const SITE = {
   feedbackForm: 'https://forms.gle/LfKNxZ1Qpym4exgq6',
 } as const;
 
-export const QUESTION_TYPES = ['工作', '感情', '健康', '財運', '學業', '家庭', '其他'] as const;
+export const QUESTION_TYPES = ['工作', '感情', '健康', '財運', '學業', '家庭', '人際', '運勢', '生活', '其他'] as const;
 export type QuestionType = (typeof QUESTION_TYPES)[number];
 /** 需要顯示「請諮詢專業人士」引導的問題類型（藍圖 G） */
 export const SENSITIVE_TYPES: readonly string[] = ['健康', '財運'];
