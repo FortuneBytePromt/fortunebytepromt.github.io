@@ -49,7 +49,7 @@ service cloud.firestore {
       return !('interpretation' in request.resource.data)
         || (request.resource.data.interpretation is string && request.resource.data.interpretation.size() <= 10000);
     }
-    // 2026-12（本機草稿，尚未發布）：新增 updatedAt（增量同步）、remindAfter（隔天回訪）、tags（分類標籤，僅管理員可寫）
+    // 2026-12：新增 updatedAt（增量同步）、remindAfter（隔天回訪）、tags（分類標籤，僅管理員可寫）
     function validTags() {
       return !('tags' in request.resource.data)
         || (request.resource.data.tags is list && request.resource.data.tags.size() <= 3);
