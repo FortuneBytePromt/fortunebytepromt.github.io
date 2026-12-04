@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DailyCard from '../islands/DailyCard';
+import FollowUpCard from '../islands/FollowUpCard';
 import { SITE } from '../config';
 
 const jsonLd = {
@@ -36,6 +37,7 @@ const explore = [
 
 <BaseLayout title={SITE.title} path="/" jsonLd={jsonLd}>
   <div class="container">
+    <FollowUpCard client:only="react" />
     <section class="hero">
       <div class="hero-copy stack">
         <p class="eyebrow">易經數字卦 · 梅花易數</p>

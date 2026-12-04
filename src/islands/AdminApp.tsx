@@ -22,7 +22,8 @@ import { useAuth, useIsAdmin } from '../lib/useAuth';
 import { taipeiDate } from '../lib/daily';
 import { previousDate } from '../lib/streak';
 import { getHexagram } from '../lib/iching';
-import { guaNumFromKey, type DivinationRecord } from '../lib/records';
+import { fromSnap, guaNumFromKey, type DivinationRecord } from '../lib/records';
+import { fullSync, incrementalSync, readAdminCache, type AdminCache } from '../lib/adminCache';
 import { aggregate, toPublicStats, MIN_SAMPLE } from '../lib/stats';
 import { DEFAULT_DAILY_LIMIT } from '../lib/usage';
 
@@ -37,27 +38,44 @@ const TABS: [TabKey, string][] = [
 const COL = collection(db, 'divinationRecords');
 const pct = (r: number) => `${Math.round(r * 100)}%`;
 
-/** 台灣時區某日 00:00 */
-function taipeiMidnight(date: string): Date {
-  return new Date(`${date}T00:00:00+08:00`);
-}
 
 export default function AdminApp() {
   const { user, loading } = useAuth();
   const admin = useIsAdmin(user, loading);
   const [tab, setTab] = useState<TabKey>('overview');
-  const [all, setAll] = useState<DivinationRecord[] | null>(null);
+  const [cache, setCache] = useState<AdminCache | null>(null);
   const [allBusy, setAllBusy] = useState(false);
+  const [syncMsg, setSyncMsg] = useState('');
+  const all = cache?.records ?? null;
 
   async function loadAll() {
     setAllBusy(true);
     try {
-      const snap = await getDocs(COL);
-      setAll(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<DivinationRecord, 'id'>) })));
+      const c = await fullSync();
+      setCache(c);
+      setSyncMsg(`已完整讀取 ${c.records.length} 筆（${c.records.length} 次讀取）。`);
+    } catch {
+      setSyncMsg('讀取失敗，請確認帳號具管理員權限。');
     } finally {
       setAllBusy(false);
     }
   }
+
+  // 有快取就先顯示，再只抓變動的（通常個位數讀取）
+  useEffect(() => {
+    if (!admin) return;
+    const c = readAdminCache();
+    if (!c) return;
+    setCache(c);
+    setAllBusy(true);
+    incrementalSync(c)
+      .then(({ cache: next, changed }) => {
+        setCache(next);
+        setSyncMsg(`使用本機快取，已同步 ${changed} 筆變動。`);
+      })
+      .catch(() => setSyncMsg('增量同步失敗，顯示的是本機快取。'))
+      .finally(() => setAllBusy(false));
+  }, [admin]);
 
   if (loading || admin === undefined) return <p className="muted">檢查權限中…</p>;
   if (!user || !admin) {
@@ -75,7 +93,7 @@ export default function AdminApp() {
 
   const needAll = (
     <div className="card stack" style={{ '--stack-gap': '10px' } as React.CSSProperties}>
-      <p className="muted">此功能需要讀取全部占卜紀錄（資料量大時會較慢，也會增加 Firestore 讀取用量）。</p>
+      <p className="muted">此功能需要讀取全部占卜紀錄一次；之後會存在這台電腦，下次只讀有變動的幾筆。</p>
       <button type="button" className="btn btn-sm" onClick={loadAll} disabled={allBusy}>
         {allBusy ? '讀取中…' : '讀取全部紀錄'}
       </button>
@@ -84,6 +102,14 @@ export default function AdminApp() {
 
   return (
     <div className="stack" style={{ '--stack-gap': '24px' } as React.CSSProperties}>
+      {cache && (
+        <p className="muted small" aria-live="polite">
+          本機快取 {cache.records.length} 筆・上次完整讀取 {new Date(cache.fullAt).toLocaleString('zh-TW')}　{syncMsg}{' '}
+          <button type="button" className="btn btn-sm btn-quiet" onClick={loadAll} disabled={allBusy}>
+            {allBusy ? '同步中…' : '完整重新同步'}
+          </button>
+        </p>
+      )}
       <div className="segmented" role="tablist" aria-label="後台功能">
         {TABS.map(([key, label]) => (
           <button key={key} type="button" role="tab" aria-selected={tab === key} onClick={() => setTab(key)}>
@@ -92,8 +118,8 @@ export default function AdminApp() {
         ))}
       </div>
       <div role="tabpanel">
-        {tab === 'overview' && <Overview />}
-        {tab === 'records' && <Records />}
+        {tab === 'overview' && <Overview rows={all} />}
+        {tab === 'records' && <Records all={all} />}
         {tab === 'users' && (all ? <Users rows={all} /> : needAll)}
         {tab === 'accuracy' && (all ? <Accuracy rows={all} /> : needAll)}
         {tab === 'settings' && <Settings />}
@@ -102,7 +128,32 @@ export default function AdminApp() {
   );
 }
 
-function Overview() {
+/** 由紀錄算出總覽數字（有快取時不必再查 Firestore） */
+function summarize(rows: { time: number; uid: string }[], total: number) {
+  const today = taipeiDate();
+  const dates = [today];
+  for (let i = 0; i < 29; i++) dates.unshift(previousDate(dates[0]));
+  const perDay = new Map(dates.map((d) => [d, 0]));
+  const activeToday = new Set<string>();
+  let todayCount = 0;
+  for (const r of rows) {
+    if (!r.time) continue;
+    const day = taipeiDate(new Date(r.time));
+    if (perDay.has(day)) perDay.set(day, (perDay.get(day) ?? 0) + 1);
+    if (day === today) {
+      todayCount++;
+      activeToday.add(r.uid);
+    }
+  }
+  return {
+    total,
+    today: todayCount,
+    activeToday: activeToday.size,
+    days: dates.map((date) => ({ date, count: perDay.get(date) ?? 0 })),
+  };
+}
+
+function Overview({ rows }: { rows: DivinationRecord[] | null }) {
   const [data, setData] = useState<{
     total: number;
     today: number;
@@ -112,39 +163,23 @@ function Overview() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (rows) {
+      setData(summarize(rows, rows.length));
+      return;
+    }
     (async () => {
       try {
-        const today = taipeiDate();
-        const dates = [today];
-        for (let i = 0; i < 29; i++) dates.unshift(previousDate(dates[0]));
+        const start = new Date(`${taipeiDate()}T00:00:00+08:00`).getTime() - 29 * 86_400_000;
         const [total, recent] = await Promise.all([
           getCount(COL),
-          getDocs(query(COL, where('timestamp', '>=', Timestamp.fromDate(taipeiMidnight(dates[0]))))),
+          getDocs(query(COL, where('timestamp', '>=', Timestamp.fromMillis(start)))),
         ]);
-        const perDay = new Map(dates.map((d) => [d, 0]));
-        const activeToday = new Set<string>();
-        let todayCount = 0;
-        for (const d of recent.docs) {
-          const ts = d.data().timestamp as Timestamp | undefined;
-          if (!ts) continue;
-          const day = taipeiDate(ts.toDate());
-          if (perDay.has(day)) perDay.set(day, (perDay.get(day) ?? 0) + 1);
-          if (day === today) {
-            todayCount++;
-            activeToday.add(String(d.data().uid));
-          }
-        }
-        setData({
-          total: total.data().count,
-          today: todayCount,
-          activeToday: activeToday.size,
-          days: dates.map((date) => ({ date, count: perDay.get(date) ?? 0 })),
-        });
+        setData(summarize(recent.docs.map(fromSnap), total.data().count));
       } catch {
         setError('讀取統計失敗（請確認 Firestore 規則已部署、帳號具管理員權限）。');
       }
     })();
-  }, []);
+  }, [rows]);
 
   if (error) return <p className="field-error">{error}</p>;
   if (!data) return <p className="muted">讀取中…</p>;
@@ -203,13 +238,18 @@ function Overview() {
   );
 }
 
-function Records() {
+function Records({ all }: { all: DivinationRecord[] | null }) {
   const [rows, setRows] = useState<DivinationRecord[]>([]);
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
   async function load(byEmail?: string) {
+    if (all) {
+      // 有快取：本機篩選，不讀 Firestore
+      setRows((byEmail ? all.filter((r) => r.email === byEmail) : all).slice(0, byEmail ? 100 : 50));
+      return;
+    }
     setBusy(true);
     setError('');
     try {
@@ -217,7 +257,7 @@ function Records() {
         ? query(COL, where('email', '==', byEmail), orderBy('timestamp', 'desc'), limit(100))
         : query(COL, orderBy('timestamp', 'desc'), limit(50));
       const snap = await getDocs(q);
-      setRows(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<DivinationRecord, 'id'>) })));
+      setRows(snap.docs.map(fromSnap));
     } catch {
       setError('讀取失敗。依電子郵件搜尋需要 Firestore 複合索引（email + timestamp），請依錯誤訊息中的連結建立。');
     } finally {
@@ -226,7 +266,8 @@ function Records() {
   }
   useEffect(() => {
     load();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [all]);
 
   return (
     <div className="stack" style={{ '--stack-gap': '16px' } as React.CSSProperties}>
@@ -261,6 +302,7 @@ function RecordTable({ rows }: { rows: DivinationRecord[] }) {
             <th>時間</th>
             <th>電子郵件</th>
             <th>類型</th>
+            <th>標籤</th>
             <th>問題</th>
             <th>本卦</th>
             <th>回饋</th>
@@ -271,9 +313,10 @@ function RecordTable({ rows }: { rows: DivinationRecord[] }) {
             const n = guaNumFromKey(r.baseGua);
             return (
               <tr key={r.id}>
-                <td>{r.timestamp?.toDate().toLocaleString('zh-TW') ?? ''}</td>
+                <td>{r.time ? new Date(r.time).toLocaleString('zh-TW') : ''}</td>
                 <td>{r.email}</td>
                 <td>{r.questionType}</td>
+                <td>{r.tags?.join('、') ?? ''}</td>
                 <td className="cell-wrap">{r.question}</td>
                 <td>{n ? `${getHexagram(n).name}（${r.yao}）` : r.baseGua}</td>
                 <td>{r.feedback ?? '—'}</td>
@@ -292,7 +335,7 @@ function Users({ rows }: { rows: DivinationRecord[] }) {
     for (const r of rows) {
       const u = m.get(r.uid) ?? { email: r.email ?? '', total: 0, last: 0, types: new Set<string>() };
       u.total++;
-      u.last = Math.max(u.last, r.timestamp?.toMillis() ?? 0);
+      u.last = Math.max(u.last, r.time);
       if (r.questionType) u.types.add(r.questionType);
       m.set(r.uid, u);
     }
