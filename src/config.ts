@@ -15,6 +15,8 @@ export const SITE = {
   adsenseClient: 'ca-pub-5479456509868941',
   /** 站內 AI 解卦的 Cloudflare Worker 網址（見 backend/README-deploy.md）；空字串＝改用「複製提示詞到 ChatGPT」 */
   workerUrl: 'https://fortunebyte-interpret.fortunebytepromt.workers.dev',
+  /** 互動占卜（卡片式流程，另外部署在 Cloudflare Worker；程式不在此 repo） */
+  interactiveUrl: 'https://fortune.fortunebytepromt.workers.dev/',
   /** 意見回饋表單（沿用舊站） */
   feedbackForm: 'https://forms.gle/LfKNxZ1Qpym4exgq6',
 } as const;
@@ -31,6 +33,7 @@ export interface NavItem {
 
 export const NAV: NavItem[] = [
   { href: '/fortune.html', label: '占卜' },
+  { href: SITE.interactiveUrl, label: '互動占卜' },
   { href: '/gua/index.html', label: '六十四卦' },
   { href: '/daily.html', label: '每日一卦' },
   { href: '/ziwei.html', label: '紫微排盤' },

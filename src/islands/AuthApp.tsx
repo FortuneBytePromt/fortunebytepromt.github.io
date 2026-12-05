@@ -10,6 +10,7 @@ import {
 } from 'firebase/auth';
 import { auth } from '../lib/firebase';
 import { useAuth } from '../lib/useAuth';
+import { PASSWORD_MAX, PASSWORD_MIN, signupPasswordError } from '../lib/password';
 
 type Tab = 'login' | 'register';
 
@@ -21,7 +22,8 @@ const ERRORS: Record<string, string> = {
   'auth/invalid-credential': '電子郵件或密碼不正確',
   'auth/missing-password': '請輸入密碼',
   'auth/email-already-in-use': '此電子郵件已被註冊',
-  'auth/weak-password': '密碼強度不足（至少 6 個字元）',
+  'auth/weak-password': `密碼需要 ${PASSWORD_MIN}–${PASSWORD_MAX} 個字元`,
+  'auth/password-does-not-meet-requirements': `密碼需要 ${PASSWORD_MIN}–${PASSWORD_MAX} 個字元`,
   'auth/too-many-requests': '嘗試次數過多，請稍後再試',
   'auth/popup-closed-by-user': '登入視窗已關閉',
   'auth/popup-blocked': '瀏覽器擋住了登入視窗，請允許彈出視窗後再試',
@@ -65,7 +67,8 @@ export default function AuthApp({ initialTab = 'login' }: { initialTab?: Tab }) 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (tab === 'register') {
-      if (password.length < 6) return setMsg({ ok: false, text: '密碼至少 6 個字元' });
+      const bad = signupPasswordError(password);
+      if (bad) return setMsg({ ok: false, text: bad });
       if (password !== confirm) return setMsg({ ok: false, text: '兩次輸入的密碼不一致' });
       return run(() => createUserWithEmailAndPassword(auth, email.trim(), password), done);
     }
@@ -150,7 +153,8 @@ export default function AuthApp({ initialTab = 'login' }: { initialTab?: Tab }) 
             type="password"
             autoComplete={tab === 'login' ? 'current-password' : 'new-password'}
             required
-            minLength={6}
+            maxLength={tab === 'register' ? PASSWORD_MAX : undefined}
+            placeholder={tab === 'register' ? `${PASSWORD_MIN}–${PASSWORD_MAX} 個字元` : undefined}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />

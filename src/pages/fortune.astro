@@ -24,6 +24,15 @@ const jsonLd = {
       <p class="lead">選擇問題類型、寫下想問的事，輸入三個數字或依當下時間起卦。</p>
     </header>
 
+    <a class="card interactive-cta" href={SITE.interactiveUrl}>
+      <span class="stack" style="--stack-gap: 4px">
+        <span class="eyebrow">新功能・測試中</span>
+        <span class="card-title">試試互動占卜</span>
+        <span class="card-desc">AI 先幫你把問題問得更具體，再起卦；卦象一頁看完，解卦一頁一頁翻。登入後每天可 AI 解卦 5 次（與本站合計）。</span>
+      </span>
+      <span class="cta-arrow" aria-hidden="true">→</span>
+    </a>
+
     <FortuneApp client:only="react">
       <div slot="fallback" class="card card-lg" style="min-height: 520px">
         <p class="muted">占卜工具載入中…（需要啟用 JavaScript）</p>
@@ -49,6 +58,19 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
+  .interactive-cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-color: var(--gold);
+    background: linear-gradient(180deg, rgba(212, 176, 98, 0.1), rgba(212, 176, 98, 0.03)), var(--surface);
+  }
+  .cta-arrow {
+    flex: none;
+    font-size: 24px;
+    color: var(--gold-strong);
+  }
   .how {
     margin: 0;
     padding-left: 1.4em;
