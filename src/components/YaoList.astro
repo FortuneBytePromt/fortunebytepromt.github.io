@@ -1,0 +1,42 @@
+---
+// 八宮文章裡的六爻爻辭清單
+interface Props {
+  yao: { pos: string; text: string }[];
+}
+const { yao } = Astro.props;
+---
+
+<ul class="palace-yao">
+  {
+    yao.map((y) => (
+      <li>
+        <span class="yao-pos">{y.pos}</span>
+        <span>{y.text}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .palace-yao {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--body);
+  }
+  .palace-yao li {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    line-height: 1.8;
+  }
+  .yao-pos {
+    color: var(--gold-strong);
+    font-family: var(--font-serif);
+    min-width: 3em;
+    flex-shrink: 0;
+  }
+</style>
