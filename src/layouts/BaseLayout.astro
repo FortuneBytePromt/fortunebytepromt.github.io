@@ -21,6 +21,8 @@ interface Props {
   ads?: boolean;
   /** 導覽列要標示為目前頁的連結 */
   active?: string;
+  /** 不要頁首頁尾（整頁式的互動頁自己有頁首） */
+  bare?: boolean;
 }
 
 const {
@@ -33,6 +35,7 @@ const {
   noindex = false,
   ads = true,
   active,
+  bare = false,
 } = Astro.props;
 
 const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
@@ -118,10 +121,10 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要內容</a>
-    <Header active={active} />
+    {!bare && <Header active={active} />}
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    {!bare && <Footer />}
   </body>
 </html>
