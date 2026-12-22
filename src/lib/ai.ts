@@ -12,7 +12,8 @@ export function cleanAiText(text: string): string {
 }
 export type StreamResult =
   | { ok: true; text: string }
-  | { ok: false; reason: 'unauthorized' | 'limit' | 'network' | 'server'; status?: number };
+  /** text：串流途中斷線時，已經收到的前半段（reason 為 'network'） */
+  | { ok: false; reason: 'unauthorized' | 'limit' | 'network' | 'server'; status?: number; text?: string };
 
 export async function streamInterpretation(
   workerUrl: string,
@@ -40,9 +41,15 @@ export async function streamInterpretation(
   const decoder = new TextDecoder();
   let text = '';
   for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    text += decoder.decode(value, { stream: true });
+    let chunk: ReadableStreamReadResult<Uint8Array>;
+    try {
+      chunk = await reader.read();
+    } catch {
+      // 途中斷線（手機換網路、切到背景太久等）：把已收到的部分交還給畫面，不要讓它停在「解卦中」
+      return { ok: false, reason: 'network', ...(text ? { text } : {}) };
+    }
+    if (chunk.done) break;
+    text += decoder.decode(chunk.value, { stream: true });
     onChunk(text);
   }
   return { ok: true, text };

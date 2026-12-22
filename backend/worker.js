@@ -8,10 +8,11 @@
  *
  * 職責：
  *   1. 驗證 Firebase ID token（RS256，Google JWK）→ 取得 uid
- *   2. 以使用者 token 經 Firestore REST 檢查每日次數（settings/system 的 dailyLimit
- *      與 userUsage/<uid>_<YYYYMMDD> 的 count）→ 超量回 429
- *   3. 後端組 system prompt + 使用者卦象 → 呼叫 LLM（串流）
- *   4. 串流回傳；成功後遞增 userUsage（後端計次，封住前端繞過）
+ *   2. 以使用者 token 經 Firestore REST 檢查並「先扣」每日次數（settings/system 的 dailyLimit
+ *      與 userUsage/<uid>_<YYYYMMDD> 的 count）→ 超量回 429。
+ *      一定要在呼叫 LLM 之前扣：先呼叫再扣的話，同時送出多個請求會全部通過檢查。
+ *   3. 後端組 system prompt + 使用者卦象 → 呼叫 LLM（串流）；失敗時退還次數
+ *   4. 串流回傳
  *
  * LLM 供應商（擇一）：
  *   - "workers-ai"（建議）：Cloudflare Workers AI，同一個 Worker 內直接跑模型，
@@ -92,17 +93,19 @@ export default {
     }
     const uid = claims.sub;
 
-    // 2. 後端計次檢查
+    // 2. 後端計次：先扣一次，扣成功才往下走
+    let usage;
     try {
-      const { count, limit, docId } = await checkUsage(idToken, projectId, uid);
-      if (count >= limit) {
-        return json({ error: "DailyLimitReached", limit }, 429, origin);
-      }
-      // 通過 → 先記住要遞增的目標（成功取得 LLM 回應後再寫）
-      request._usage = { docId, nextCount: count + 1, idToken, projectId };
+      usage = await reserveUsage(idToken, projectId, uid);
     } catch (e) {
       console.error("usage check failed:", String(e.message || e));
       return json({ error: "UsageCheckFailed" }, 500, origin);
+    }
+    if (usage.status === "limit") {
+      return json({ error: "DailyLimitReached", limit: usage.limit }, 429, origin);
+    }
+    if (usage.status === "busy") {
+      return json({ error: "TooManyConcurrentRequests" }, 503, origin);
     }
 
     // 3. 組 prompt → 呼叫 LLM（串流）
@@ -113,17 +116,11 @@ export default {
       upstream = await callLLM(env, provider, systemPrompt, userContent);
     } catch (e) {
       console.error("LLM call failed:", String(e.message || e));
+      giveCredit(usage.docId);
       return json({ error: "LLMError" }, 502, origin);
     }
 
-    // 4. 取得 200 後先遞增計次，再把文字串流回瀏覽器
-    try {
-      await incrementUsage(request._usage);
-    } catch (e) {
-      // 計次寫入失敗不阻斷使用者體驗，但記錄
-      console.error("incrementUsage failed:", e);
-    }
-
+    // 4. 把文字串流回瀏覽器
     const textStream = parseProviderStream(upstream, provider);
     return new Response(textStream, {
       status: 200,
@@ -252,43 +249,87 @@ function fsDoc(projectId, path) {
   return `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${path}`;
 }
 
-async function checkUsage(idToken, projectId, uid) {
-  const auth = { Authorization: "Bearer " + idToken };
+// 模型出錯時退還次數。Firestore 規則不允許把次數改小（防止用戶端歸零），所以退還的次數記在 Worker 記憶體，
+// 下一次請求直接抵用。只在同一個 Worker 實例有效：馬上重試通常抵用得到，實例重啟後就沒有了。
+const credits = new Map(); // docId → 可抵用次數
+function giveCredit(docId) {
+  if (credits.size > 1000) credits.clear();
+  credits.set(docId, (credits.get(docId) || 0) + 1);
+}
+function takeCredit(docId) {
+  const n = credits.get(docId) || 0;
+  if (n > 1) credits.set(docId, n - 1);
+  else credits.delete(docId);
+  return n > 0;
+}
 
-  // 每日上限（settings/system.dailyLimit），讀不到則預設 5
+/** 每日上限（settings/system.dailyLimit），讀不到則預設 5 */
+async function readLimit(idToken, projectId) {
   let limit = 5;
-  const sres = await fetch(fsDoc(projectId, "settings/system"), { headers: auth });
-  if (sres.ok) {
-    const sdoc = await sres.json();
+  const res = await fetch(fsDoc(projectId, "settings/system"), {
+    headers: { Authorization: "Bearer " + idToken },
+  });
+  if (res.ok) {
+    const sdoc = await res.json();
     const v = sdoc.fields && sdoc.fields.dailyLimit;
     if (v) limit = parseInt(v.integerValue ?? v.doubleValue ?? limit, 10);
   }
-
-  // 今日已用次數
-  const docId = todayDocId(uid);
-  let count = 0;
-  const ures = await fetch(fsDoc(projectId, "userUsage/" + docId), { headers: auth });
-  if (ures.ok) {
-    const udoc = await ures.json();
-    const v = udoc.fields && udoc.fields.count;
-    if (v) count = parseInt(v.integerValue ?? v.doubleValue ?? 0, 10);
-  } else if (ures.status !== 404) {
-    throw new Error("Firestore read failed: " + ures.status);
-  }
-  return { count, limit, docId };
+  return limit;
 }
 
-async function incrementUsage(usage) {
-  if (!usage) return;
-  const { docId, nextCount, idToken, projectId } = usage;
-  const url =
-    fsDoc(projectId, "userUsage/" + docId) + "?updateMask.fieldPaths=count";
-  const res = await fetch(url, {
-    method: "PATCH",
-    headers: { Authorization: "Bearer " + idToken, "Content-Type": "application/json" },
-    body: JSON.stringify({ fields: { count: { integerValue: String(nextCount) } } }),
+/** 今日已用次數；precondition 是「文件從我讀到之後沒有人改過」的寫入條件 */
+async function readUsage(idToken, projectId, docId) {
+  const res = await fetch(fsDoc(projectId, "userUsage/" + docId), {
+    headers: { Authorization: "Bearer " + idToken },
   });
-  if (!res.ok) throw new Error("Firestore write failed: " + res.status);
+  if (res.status === 404) return { count: 0, precondition: "&currentDocument.exists=false" };
+  if (!res.ok) throw new Error("Firestore read failed: " + res.status);
+  const udoc = await res.json();
+  const v = udoc.fields && udoc.fields.count;
+  return {
+    count: v ? parseInt(v.integerValue ?? v.doubleValue ?? 0, 10) : 0,
+    precondition: udoc.updateTime
+      ? "&currentDocument.updateTime=" + encodeURIComponent(udoc.updateTime)
+      : "",
+  };
+}
+
+// 寫入被擋下、代表「同時有別的請求先扣了」的狀態碼：前置條件不符（400／409／412）或規則只准 +1（403）
+const CONFLICT = new Set([400, 403, 409, 412]);
+const RESERVE_ATTEMPTS = 5;
+
+/**
+ * 先扣一次再放行。回傳 { status: "ok" | "limit" | "busy", limit?, docId }。
+ * 同時多個請求搶著扣時只有一個會成功，其他的重讀次數再試；試滿仍搶不到回 busy。
+ */
+async function reserveUsage(idToken, projectId, uid) {
+  const docId = todayDocId(uid);
+  if (takeCredit(docId)) return { status: "ok", docId };
+
+  const limitPromise = readLimit(idToken, projectId);
+  let lastStatus = 0;
+  for (let attempt = 1; attempt <= RESERVE_ATTEMPTS; attempt++) {
+    const [limit, { count, precondition }] = await Promise.all([
+      limitPromise,
+      readUsage(idToken, projectId, docId),
+    ]);
+    if (count >= limit) return { status: "limit", limit, docId };
+
+    const res = await fetch(
+      fsDoc(projectId, "userUsage/" + docId) + "?updateMask.fieldPaths=count" + precondition,
+      {
+        method: "PATCH",
+        headers: { Authorization: "Bearer " + idToken, "Content-Type": "application/json" },
+        body: JSON.stringify({ fields: { count: { integerValue: String(count + 1) } } }),
+      }
+    );
+    if (res.ok) return { status: "ok", docId };
+    if (!CONFLICT.has(res.status)) throw new Error("Firestore write failed: " + res.status);
+    lastStatus = res.status;
+    await new Promise((r) => setTimeout(r, Math.random() * 60 * attempt));
+  }
+  console.warn("usage reserve gave up after conflicts, last status:", lastStatus);
+  return { status: "busy", docId };
 }
 
 // ---------- Prompt 組合 ----------
