@@ -12,7 +12,7 @@ import { buildPrompt, chatGptUrl, workerPayload } from '../lib/prompt';
 import { cleanAiText, streamInterpretation } from '../lib/ai';
 import { saveInterpretation, saveRecord } from '../lib/records';
 import { getDailyLimit, getTodayCount, incrementUsage } from '../lib/usage';
-import { taipeiDate } from '../lib/daily';
+import { askedToday, rememberAsked } from '../lib/asked';
 import { QUESTION_TYPES, SENSITIVE_TYPES, SITE } from '../config';
 import Glyph from '../components/react/Glyph';
 
@@ -22,26 +22,6 @@ type AiState =
   | { status: 'error'; message: string };
 
 const pad = (n: number) => String(n).padStart(2, '0');
-const normalizeQuestion = (q: string) => q.replace(/[\s，。、！？!?,.]/g, '');
-
-function askedToday(q: string): boolean {
-  try {
-    const list: string[] = JSON.parse(localStorage.getItem(`fb-asked:${taipeiDate()}`) ?? '[]');
-    return list.includes(normalizeQuestion(q));
-  } catch {
-    return false;
-  }
-}
-function rememberAsked(q: string) {
-  try {
-    const key = `fb-asked:${taipeiDate()}`;
-    const list: string[] = JSON.parse(localStorage.getItem(key) ?? '[]');
-    const n = normalizeQuestion(q);
-    if (!list.includes(n)) localStorage.setItem(key, JSON.stringify([...list, n].slice(-20)));
-  } catch {
-    /* 無痕模式等情況下 localStorage 不可用，略過 */
-  }
-}
 
 export default function FortuneApp() {
   const { user, loading } = useAuth();

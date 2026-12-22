@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../interactive/interactive.css';
+
+const description = '互動式易經數字卦占卜：先幫你把問題問得更具體，再起卦，卦象一頁看完，解卦一頁一頁翻。';
+---
+
+<BaseLayout title="互動占卜" description={description} path="/interactive.html" ads={false} bare>
+  <div class="ix" id="ix">
+    <header class="top">
+      <a class="brand" href="/">FortuneByte</a>
+      <div class="acct" id="acct"></div>
+    </header>
+    <h1 class="visually-hidden">易經數字卦互動占卜</h1>
+    <ol class="steps" id="steps" aria-label="占卜步驟">
+      <li>提問</li>
+      <li>聚焦</li>
+      <li>卦象</li>
+      <li>解卦</li>
+    </ol>
+    <div class="deck" id="deck"></div>
+    <noscript><p>這個頁面需要啟用 JavaScript。</p></noscript>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../interactive/app';
+</script>
