@@ -18,7 +18,7 @@ import Glyph from '../components/react/Glyph';
 
 type AiState =
   | { status: 'idle' }
-  | { status: 'streaming' | 'done'; text: string }
+  | { status: 'streaming' | 'done' | 'interrupted'; text: string }
   | { status: 'error'; message: string };
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -128,6 +128,8 @@ export default function FortuneApp() {
         if (res.ok) {
           setAi({ status: 'done', text: res.text });
           if (recordId) saveInterpretation(recordId, res.text).catch(() => {});
+        } else if (res.text) {
+          setAi({ status: 'interrupted', text: res.text });
         } else {
           const message =
             res.reason === 'limit'
@@ -142,6 +144,9 @@ export default function FortuneApp() {
         await incrementUsage(user.uid).catch(() => {});
       }
       refreshUsage();
+    } catch {
+      // 例如離線時換不到登入憑證：不能讓畫面停在「解卦中」
+      setAi({ status: 'error', message: 'AI 解卦暫時無法使用，請稍後再試，或用下方的提示詞到 ChatGPT 解卦。' });
     } finally {
       setBusy(false);
     }
@@ -176,8 +181,8 @@ export default function FortuneApp() {
   }
 
   const sensitive = SENSITIVE_TYPES.includes(questionType);
-  const showAi = ai.status === 'streaming' || ai.status === 'done';
-  const showFallback = reading && !selfRead && !showAi;
+  const showAi = ai.status === 'streaming' || ai.status === 'done' || ai.status === 'interrupted';
+  const showFallback = reading && !selfRead && ai.status !== 'streaming' && ai.status !== 'done';
   const loginHref = `/login.html?returnTo=${encodeURIComponent('/fortune.html')}`;
 
   return (
@@ -349,6 +354,11 @@ export default function FortuneApp() {
               <div className="ai-text" aria-live="polite" aria-busy={ai.status === 'streaming'}>
                 {cleanAiText(ai.text) || '解卦中…'}
               </div>
+              {ai.status === 'interrupted' && (
+                <p className="notice" role="status">
+                  連線中斷，以上是已經收到的部分。你可以用下方的提示詞到 ChatGPT 取得完整解讀。
+                </p>
+              )}
               <p className="muted small">解讀由 AI 依卦辭與爻辭產生，可能有誤，僅供反思參考。</p>
             </div>
           )}

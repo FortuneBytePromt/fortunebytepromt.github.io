@@ -1,6 +1,5 @@
-// 網址對照：線上舊站（origin/main）的每個 .html，新站 dist/ 都必須有對應檔案，避免 SEO 斷層。
+// 網址對照：改版前舊站（清單凍結在 legacy-urls.json，取自 commit bfbe3e3）的每個 .html，新站 dist/ 都必須有對應檔案，避免 SEO 斷層。
 // 用法：npm run build && node tools/check-urls.mjs   （有缺漏時以非 0 結束）
-import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -13,11 +12,7 @@ const RETIRED = new Map([
   ['admin-articles.html', '後台文章 CRUD 退役：公開頁從未讀取 articles 集合，文章改由 repo 管理'],
 ]);
 
-const legacy = execSync('git ls-tree -r --name-only origin/main', { cwd: root, encoding: 'utf8' })
-  .split('\n')
-  .filter((f) => f.endsWith('.html'))
-  // 舊站根目錄以外、非網頁的工具檔不在對照範圍
-  .filter((f) => !f.startsWith('tools/') && !f.startsWith('node_modules/'));
+const legacy = JSON.parse(readFileSync(root + 'tools/legacy-urls.json', 'utf8'));
 
 const missing = [];
 let ok = 0;

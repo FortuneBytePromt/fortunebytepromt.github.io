@@ -92,10 +92,15 @@ export function toSse(text: string, format: 'openai' | 'response', perEvent = 7)
   return s + 'data: [DONE]\n\n';
 }
 
+/** 替身 Firestore 的文件版本：次數變了，updateTime 就變 */
+const versionOf = (count: number) => `2026-01-01T00:00:00.${String(count).padStart(6, '0')}Z`;
+
 export interface FirestoreState {
   dailyLimit: number;
   count: number;
   patches: unknown[];
+  /** 設定後，每次寫入都回這個狀態碼（模擬一直搶不到） */
+  rejectWrites?: number;
 }
 
 /**
@@ -124,11 +129,26 @@ export function installFetch(opts: {
     }
     if (url.includes('/documents/userUsage/')) {
       if (init.method === 'PATCH') {
-        opts.state.patches.push(JSON.parse(String(init.body)));
+        // 比照正式環境：前置條件不符回 400／409，規則只准每次 +1，否則 403
+        if (opts.state.rejectWrites) return new Response('', { status: opts.state.rejectWrites });
+        const q = new URL(url).searchParams;
+        if (q.get('currentDocument.exists') === 'false' && opts.state.count) return new Response('', { status: 409 });
+        const seen = q.get('currentDocument.updateTime');
+        if (seen && seen !== versionOf(opts.state.count)) return new Response('', { status: 400 });
+        const body = JSON.parse(String(init.body));
+        const next = Number(body.fields.count.integerValue);
+        if (next !== opts.state.count + 1) return new Response('', { status: 403 });
+        opts.state.count = next;
+        opts.state.patches.push(body);
         return new Response('{}');
       }
       return opts.state.count
-        ? new Response(JSON.stringify({ fields: { count: { integerValue: String(opts.state.count) } } }))
+        ? new Response(
+            JSON.stringify({
+              fields: { count: { integerValue: String(opts.state.count) } },
+              updateTime: versionOf(opts.state.count),
+            }),
+          )
         : new Response('', { status: 404 });
     }
     if (url.includes('generativelanguage.googleapis.com') && opts.gemini) {

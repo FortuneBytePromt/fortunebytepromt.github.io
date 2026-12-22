@@ -60,7 +60,6 @@ async function post(body: unknown, e = env) {
 
 beforeAll(async () => {
   signer = await createTokenSigner();
-  token = await signer.sign();
   restore = installFetch({
     jwk: signer.jwk,
     state,
@@ -77,10 +76,14 @@ beforeAll(async () => {
   });
 });
 afterAll(() => restore?.());
-beforeEach(() => {
+let uidSeq = 0;
+beforeEach(async () => {
+  // 每個測試用不同使用者：Worker 會在記憶體記住「退還的次數」，不能帶到下一個測試
+  token = await signer.sign({ sub: `uid-${++uidSeq}` });
   state.count = 0;
   state.dailyLimit = 3;
   state.patches.length = 0;
+  state.rejectWrites = undefined;
 });
 
 describe('Workers AI 串流', () => {
@@ -125,15 +128,18 @@ describe('Workers AI 串流', () => {
     expect(ai.runs[1].input.chat_template_kwargs).toBeUndefined();
   });
 
-  it('模型錯誤（例如當日額度用完）→ 502，不扣使用者次數；細節只寫進 Worker Logs', async () => {
+  it('模型錯誤（例如當日額度用完）→ 502 並退還次數，重試直接抵用；細節只寫進 Worker Logs', async () => {
     const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
     env = { AI: { run: async () => Promise.reject(new Error('3036: daily free allocation exceeded')) } };
     const { res, body } = await post({ idToken: token, payload });
     expect(res.status).toBe(502);
     expect(body).toEqual({ error: 'LLMError' });
     expect(String(logged.mock.calls.flat().join(' '))).toContain('3036');
-    expect(state.patches).toHaveLength(0);
     logged.mockRestore();
+    // 先扣的那一次在重試時抵用，總共只算 1 次
+    env = { AI: fakeAI(['data: {"response":"ok"}\n']) };
+    expect((await post({ idToken: token, payload })).res.status).toBe(200);
+    expect(state.count).toBe(1);
   });
 
   it('只有思考內容的串流會正常結束（不會卡住）', async () => {
@@ -277,7 +283,53 @@ describe('HTTP 與驗證', () => {
   });
 });
 
+describe('每日次數不能用並發繞過', () => {
+  it('同時 30 個請求：呼叫模型的次數等於扣掉的次數，且不超過上限', async () => {
+    const warned = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const ai = fakeAI(['data: {"response":"ok"}\n']);
+    env = { AI: ai };
+    const all = await Promise.all(Array.from({ length: 30 }, () => post({ idToken: token, payload })));
+    const ok = all.filter((r) => r.res.status === 200).length;
+    expect(ok).toBeGreaterThan(0);
+    expect(ok).toBeLessThanOrEqual(state.dailyLimit);
+    expect(ai.runs).toHaveLength(ok);
+    expect(state.count).toBe(ok);
+    expect(all.every((r) => [200, 429, 503].includes(r.res.status))).toBe(true);
+    warned.mockRestore();
+  });
+
+  it.each([
+    [403, 503],
+    [500, 500],
+  ])('扣次數一直回 %i → %i，不呼叫模型', async (reject, expected) => {
+    const mutes = [vi.spyOn(console, 'warn'), vi.spyOn(console, 'error')].map((m) => m.mockImplementation(() => {}));
+    const ai = fakeAI(['data: {"response":"ok"}\n']);
+    env = { AI: ai };
+    state.rejectWrites = reject;
+    expect((await post({ idToken: token, payload })).res.status).toBe(expected);
+    expect(ai.runs).toHaveLength(0);
+    mutes.forEach((m) => m.mockRestore());
+  });
+});
+
 describe('前端 streamInterpretation 與 Worker 的錯誤對應', () => {
+  it('串流途中斷線：回報 network 並交還已收到的文字', async () => {
+    let n = 0;
+    const broken = () =>
+      new ReadableStream<Uint8Array>({
+        pull(c) {
+          if (n++ === 0) c.enqueue(new TextEncoder().encode('data: {"response":"前半段"}\n'));
+          else c.error(new TypeError('network error'));
+        },
+      });
+    env = { AI: fakeAI(broken) };
+    expect(await streamInterpretation(WORKER_URL, token, payload, () => {})).toEqual({
+      ok: false,
+      reason: 'network',
+      text: '前半段',
+    });
+  });
+
   it('成功時逐步回報並回傳全文', async () => {
     env = { AI: fakeAI(['data: {"response":"第一段"}\n', 'data: {"response":"第二段"}\n']) };
     const seen: string[] = [];

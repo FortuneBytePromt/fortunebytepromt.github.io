@@ -4,6 +4,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import HexagramGlyph from '../../components/HexagramGlyph.astro';
 import { HEXAGRAMS, getHexagram, guaciBody } from '../../lib/iching';
 import { palaceOf } from '../../lib/palaces';
+import { guaNote } from '../../lib/guaNotes';
+import { relationsOf } from '../../lib/relations';
 import { SITE } from '../../config';
 
 export function getStaticPaths() {
@@ -20,14 +22,18 @@ const { palace, stage } = palaceOf(num);
 const body = guaciBody(h);
 const path = `/gua/${nn}.html`;
 
-const title = `第${num}卦 ${h.name} — 卦辭與六爻爻辭`;
-const description = `第${num}卦${h.name}：${body}查看${h.name}的卦辭與六爻爻辭原文，屬京房八宮${palace.palace}宮${stage}卦。`.slice(0, 150);
+const note = guaNote(num);
+const rel = relationsOf(num);
 
-const jsonLd = [
+const title = note?.title ?? `第${num}卦 ${h.name} — 卦辭與六爻爻辭`;
+const description = note?.description ?? `第${num}卦${h.name}：${body}查看${h.name}的卦辭與六爻爻辭原文，屬京房八宮${palace.palace}宮${stage}卦。`.slice(0, 150);
+
+const jsonLd: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: `第${num}卦 ${h.name}`,
+    headline: note?.title ?? `第${num}卦 ${h.name}`,
+    ...(note ? { datePublished: note.date, dateModified: note.date } : {}),
     description,
     inLanguage: 'zh-Hant',
     mainEntityOfPage: SITE.url + path,
@@ -44,6 +50,17 @@ const jsonLd = [
     ],
   },
 ];
+if (note) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: note.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
 ---
 
 <BaseLayout
@@ -66,24 +83,43 @@ const jsonLd = [
       <div class="stack" style="--stack-gap: 8px">
         <p class="eyebrow">第 {num} 卦 · {palace.palace}宮{stage}</p>
         <h1 class="page-title">{h.name}</h1>
+        {note && <p class="summary">{note.summary}</p>}
       </div>
     </header>
 
     <section class="stack" style="--stack-gap: 16px" aria-labelledby="guaci">
       <h2 id="guaci" class="section-title">卦辭</h2>
       <p class="card guaci">{body}</p>
+      {note && <p class="body"><strong>白話：</strong>{note.guaci}</p>}
     </section>
 
+    {
+      note && (
+        <div class="prose">
+          <note.Content />
+        </div>
+      )
+    }
+
     <section class="stack" style="--stack-gap: 16px" aria-labelledby="yao">
-      <h2 id="yao" class="section-title">六爻爻辭與小象</h2>
+      <h2 id="yao" class="section-title">{note ? '六爻爻辭、小象與白話' : '六爻爻辭與小象'}</h2>
       <ol class="yao-list">
         {
-          [...h.yao, ...(h.yong ? [h.yong] : [])].map((y) => (
+          [...h.yao, ...(h.yong ? [h.yong] : [])].map((y, i) => (
             <li>
               <span class="yao-pos">{y.pos}</span>
               <span class="yao-body">
                 <span>{y.text}</span>
                 <span class="yao-xiang">象曰：{y.xiang}</span>
+                {note?.yao[i] && (
+                  <>
+                    <span class="yao-plain"><strong>白話：</strong>{note.yao[i].plain}</span>
+                    <span>{note.yao[i].advice}</span>
+                    <span class="yao-xiang">
+                      此爻變動，之卦為<a href={`/gua/${pad(rel.changed[i].num)}.html`}>{rel.changed[i].name}</a>
+                    </span>
+                  </>
+                )}
               </span>
             </li>
           ))
@@ -93,6 +129,29 @@ const jsonLd = [
         爻由下而上排列：初爻在最下，上爻在最上。「象曰」為〈小象傳〉，是《易傳》對各爻的解說，可幫助判斷爻辭的吉凶方向。
       </p>
     </section>
+
+    {
+      note && (
+        <>
+          <section class="stack" style="--stack-gap: 12px" aria-labelledby="related">
+            <h2 id="related" class="section-title">相關的卦</h2>
+            <ul class="related">
+              <li>互卦<a href={`/gua/${pad(rel.hu.num)}.html`}>{rel.hu.name}</a>：看事情過程中的內在狀況。</li>
+              <li>覆卦<a href={`/gua/${pad(rel.fu.num)}.html`}>{rel.fu.name}</a>：換到對方的立場看同一件事。</li>
+            </ul>
+          </section>
+          <section class="stack" style="--stack-gap: 12px" aria-labelledby="faq">
+            <h2 id="faq" class="section-title">常見問題</h2>
+            {note.faq.map((f) => (
+              <details class="card faq-item">
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </section>
+        </>
+      )
+    }
 
     <section class="card card-lg stack" style="--stack-gap: 16px" aria-labelledby="about">
       <h2 id="about" class="section-title">關於「{h.name}」</h2>
@@ -167,6 +226,32 @@ const jsonLd = [
     font-weight: 700;
     min-width: 3em;
     flex-shrink: 0;
+  }
+  .summary {
+    color: var(--text-2);
+    line-height: 1.8;
+    max-width: 30em;
+  }
+  .yao-plain {
+    margin-top: 6px;
+    color: var(--text);
+  }
+  .related {
+    margin: 0;
+    padding-left: 1.2em;
+    color: var(--body);
+    line-height: 1.9;
+  }
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .faq-item p {
+    margin-top: 10px;
+    color: var(--body);
+    line-height: 1.9;
   }
   .note {
     font-size: 14px;

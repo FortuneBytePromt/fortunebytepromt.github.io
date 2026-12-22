@@ -6,6 +6,7 @@ export const SITE = {
   description:
     'FortuneByte 易經數字卦占卜：輸入問題與三個數字起卦，取得本卦、之卦、互卦與覆卦，並以白話解讀卦辭與爻辭。',
   contactEmail: 'fortunebytepromt@gmail.com',
+  threadsUrl: 'https://www.threads.com/@fortunebytepromt',
   defaultOgImage: '/og-default.png',
   /** Google Analytics 4 評估 ID（例 G-XXXXXXXXXX），空字串＝不載入 */
   gaId: 'G-BTPBC6DW3E',

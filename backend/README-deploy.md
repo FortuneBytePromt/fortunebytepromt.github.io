@@ -58,7 +58,8 @@
 - 瀏覽器 DevTools → Network：對 Worker 的回應應為串流文字。
 - 連續占卜到超過每日上限 → Worker 回 `429 DailyLimitReached`。
 - 未帶有效 token → Worker 回 `401 Unauthorized`。
-- 模型出錯（含 Workers AI 當日額度用完）→ Worker 回 `502 LLMError`，**不會扣使用者當日次數**。
+- 次數在**呼叫模型之前**先扣（避免同時送出多個請求繞過每日上限）。模型出錯（含 Workers AI 當日額度用完）→ Worker 回 `502 LLMError`，並退還這一次：退還記在 Worker 記憶體，馬上重試會直接抵用；Worker 實例剛好重啟時抵用不到。
+- 同一人同時送出太多請求、搶不到扣次數 → `503 TooManyConcurrentRequests`。
 - 用量：Cloudflare 後台 → **AI** → **Workers AI** 可看每日 Neurons 使用量。
 
 ## 本機測試（可選）
