@@ -1,12 +1,15 @@
 ---
 // 根目錄的文章頁，沿用舊網址：
 //  - Y_0001、E_0001、E_0002、F_0001、F_0002：內容由 tools/convert-articles.mjs 從舊頁逐字轉出
-//  - Y_0002–Y_0009：京房八宮，卦辭爻辭由 gua.json 產生
+//  - Y_0002–Y_0009：京房八宮，卦辭爻辭由 gua.json 產生；白話解讀在 src/content/palaces/
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import HexagramGlyph from '../components/HexagramGlyph.astro';
+import YaoList from '../components/YaoList.astro';
 import articlesData from '../data/articles.json';
 import { PALACES, PALACE_STAGES, type Palace } from '../lib/palaces';
 import { getHexagram, guaciBody } from '../lib/iching';
+import { palaceNote } from '../lib/palaceNotes';
+import { guaNote } from '../lib/guaNotes';
 
 interface Article {
   id: string;
@@ -81,17 +84,27 @@ const wrapTables = (html: string) =>
       const p = props.palace;
       const hexes = p.hexagrams.map((n) => getHexagram(n));
       const sequence = hexes.map((h, i) => `${PALACE_STAGES[i]}${h.name}`).join('、');
-      const title = `易經六十四卦詳解：${p.palace}宮八卦`;
-      const description = `京房八宮的${p.palace}宮：${sequence}。每卦附卦辭與六爻爻辭原文。`;
+      const note = palaceNote(p.id);
+      const title = note?.title ?? `易經六十四卦詳解：${p.palace}宮八卦`;
+      const description = note?.description ?? `京房八宮的${p.palace}宮：${sequence}。每卦附卦辭與六爻爻辭原文。`;
       const idx = PALACES.findIndex((x) => x.id === p.id);
       const prev = PALACES[idx - 1];
       const next = PALACES[idx + 1];
       return (
-        <ArticleLayout title={title} description={description} path={`/${p.id}.html`} eyebrow="京房八宮" date={p.date}>
+        <ArticleLayout title={title} description={description} path={`/${p.id}.html`} eyebrow="京房八宮" date={p.date} updated={note?.updated} faq={note?.faq}>
           <p class="lead">
             京房八宮將六十四卦分為八宮，每宮以一個八純卦為本宮，依序變爻得到一世至五世卦，再經遊魂、歸魂共八卦。
             {p.palace}宮以{hexes[0].name}為本宮，依序為：{sequence}。
           </p>
+          {note && (
+            <>
+              <p class="palace-summary">{note.summary}</p>
+              <div class="prose">
+                <note.Content />
+              </div>
+              <h2 class="section-title">{p.palace}宮八卦逐一看</h2>
+            </>
+          )}
           <ol class="palace-list">
             {hexes.map((h, i) => (
               <li class="card palace-card">
@@ -99,23 +112,49 @@ const wrapTables = (html: string) =>
                   <HexagramGlyph num={h.num} size="sm" />
                   <div class="stack" style="--stack-gap: 2px">
                     <span class="eyebrow">{PALACE_STAGES[i]}卦 · 第 {h.num} 卦</span>
-                    <h2 class="palace-name">
-                      <a href={`/gua/${String(h.num).padStart(2, '0')}.html`}>{h.name}</a>
-                    </h2>
+                    {note ? (
+                      <h3 class="palace-name">
+                        <a href={`/gua/${String(h.num).padStart(2, '0')}.html`}>{h.name}</a>
+                      </h3>
+                    ) : (
+                      <h2 class="palace-name">
+                        <a href={`/gua/${String(h.num).padStart(2, '0')}.html`}>{h.name}</a>
+                      </h2>
+                    )}
                   </div>
                 </div>
                 <p class="palace-guaci">{guaciBody(h)}</p>
-                <ul class="palace-yao">
-                  {h.yao.map((y) => (
-                    <li>
-                      <span class="yao-pos">{y.pos}</span>
-                      <span>{y.text}</span>
-                    </li>
-                  ))}
-                </ul>
+                {note && (
+                  <div class="palace-plain">
+                    <p><strong>卦辭白話：</strong>{guaNote(h.num)?.guaci}</p>
+                    <p><strong>在{p.palace}宮的位置：</strong>{note.roles[i]}</p>
+                    <p>
+                      <a href={`/gua/${String(h.num).padStart(2, '0')}.html`}>看{h.name}的感情、工作、財運解讀 →</a>
+                    </p>
+                  </div>
+                )}
+                {note ? (
+                  <details>
+                    <summary>六爻爻辭原文</summary>
+                    <YaoList yao={h.yao} />
+                  </details>
+                ) : (
+                  <YaoList yao={h.yao} />
+                )}
               </li>
             ))}
           </ol>
+          {note && (
+            <section class="stack" style="--stack-gap: 16px" aria-labelledby="faq">
+              <h2 id="faq" class="section-title">常見問題</h2>
+              {note.faq.map((item) => (
+                <details class="card palace-faq">
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </section>
+          )}
           <Fragment slot="foot">
             {prev && <a href={`/${prev.id}.html`}>← {prev.palace}宮</a>}
             {next && <a href={`/${next.id}.html`}>{next.palace}宮 →</a>}
@@ -168,25 +207,32 @@ const wrapTables = (html: string) =>
     color: var(--text-2);
     line-height: 1.8;
   }
-  .palace-yao {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .palace-summary {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    line-height: 1.8;
+    color: var(--text);
+  }
+  .palace-plain {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     color: var(--body);
+    line-height: 1.9;
   }
-  .palace-yao li {
-    display: flex;
-    gap: 14px;
-    align-items: baseline;
-    line-height: 1.8;
+  .palace-card summary,
+  .palace-faq summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.7;
   }
-  .yao-pos {
-    color: var(--gold-strong);
-    font-family: var(--font-serif);
-    min-width: 3em;
-    flex-shrink: 0;
+  .palace-card details[open] summary {
+    margin-bottom: 10px;
+  }
+  .palace-faq p {
+    margin-top: 10px;
+    color: var(--body);
+    line-height: 1.9;
   }
 </style>

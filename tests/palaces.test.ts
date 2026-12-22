@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PALACES, palaceOf } from '../src/lib/palaces';
-import { getHexagram } from '../src/lib/iching';
+import { getHexagram, linesOf } from '../src/lib/iching';
 
 describe('京房八宮', () => {
   it('八宮各 8 卦，恰好涵蓋 64 卦各一次', () => {
@@ -31,5 +31,25 @@ describe('京房八宮', () => {
     expect(palaceOf(11).palace.palace).toBe('坤');
     expect(palaceOf(14).palace.palace).toBe('乾');
     expect(palaceOf(14).stage).toBe('歸魂');
+  });
+});
+
+describe('八宮的變爻順序（八宮文章的說明以此為準）', () => {
+  // 每一步相對前一卦變動的爻位（初爻＝0）
+  const STEPS = [[0], [1], [2], [3], [4], [3], [0, 1, 2]];
+
+  it('一世到五世由初爻往上各變一爻，遊魂變回四爻，歸魂變回下三爻', () => {
+    for (const p of PALACES) {
+      const lines = p.hexagrams.map(linesOf);
+      STEPS.forEach((step, i) => {
+        const changed = [0, 1, 2, 3, 4, 5].filter((y) => lines[i][y] !== lines[i + 1][y]);
+        expect(changed, `${p.palace}宮第 ${i + 2} 卦`).toEqual(step);
+      });
+    }
+  });
+
+  it('乾宮陽爻數為 6、5、4、3、2、1、2、5', () => {
+    const qian = PALACES.find((p) => p.palace === '乾')!;
+    expect(qian.hexagrams.map((n) => linesOf(n).filter((l) => l === 'yang').length)).toEqual([6, 5, 4, 3, 2, 1, 2, 5]);
   });
 });
