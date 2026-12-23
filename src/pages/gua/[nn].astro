@@ -7,6 +7,7 @@ import { palaceOf } from '../../lib/palaces';
 import { guaNote } from '../../lib/guaNotes';
 import { relationsOf } from '../../lib/relations';
 import { READING_DATE, guaReading } from '../../lib/yijing';
+import { mirrorOf } from '../../lib/mirror';
 import { SITE } from '../../config';
 
 export function getStaticPaths() {
@@ -26,6 +27,8 @@ const path = `/gua/${nn}.html`;
 const note = guaNote(num);
 const rel = relationsOf(num);
 const reading = guaReading(num);
+const mirror = mirrorOf(num);
+const ORD = '一二三四五六';
 
 const title = note?.title ?? `第${num}卦 ${h.name} — 卦辭與六爻爻辭`;
 const description = note?.description ?? `第${num}卦${h.name}：${body}查看${h.name}的卦辭與六爻爻辭原文，屬京房八宮${palace.palace}宮${stage}卦。`.slice(0, 150);
@@ -143,6 +146,32 @@ if (note) {
         爻由下而上排列：初爻在最下，上爻在最上。「象曰」為〈小象傳〉，是《易傳》對各爻的解說，可幫助判斷爻辭的吉凶方向。
       </p>
     </section>
+
+    {
+      mirror && (
+        <section class="stack" style="--stack-gap: 16px" aria-labelledby="mirror">
+          <h2 id="mirror" class="section-title">倒過來看</h2>
+          <p class="body">
+            {mirror.self ? (
+              <>把{mirror.lines[0].short}卦上下顛倒，還是{mirror.lines[0].short}卦，第{ORD[mirror.lines[0].place - 1]}爻和第{ORD[mirror.lines[1].place - 1]}爻剛好對調。</>
+            ) : (
+              <>把{mirror.lines[0].short}卦上下顛倒，就是<a href={`/gua/${pad(mirror.lines[1].gua.num)}.html`}>{mirror.lines[1].gua.name}</a>，{mirror.lines[0].short}卦的第{ORD[mirror.lines[0].place - 1]}爻，落在{mirror.lines[1].short}卦的第{ORD[mirror.lines[1].place - 1]}爻。</>
+            )}
+            兩句爻辭都有「{mirror.shared}」。
+          </p>
+          <div class="mirror-pair">
+            {mirror.lines.map((l) => (
+              <blockquote class="classic"><span class="classic-label">{l.short}{l.yao.pos}</span>{l.yao.text}</blockquote>
+            ))}
+          </div>
+          <p class="body"><strong>解讀：</strong>{mirror.reading}</p>
+          {mirror.lines.slice(0, mirror.self ? 2 : 1).map((l) => (
+            <p class="body"><strong>占到{l.yao.pos}：</strong>{l.tip}</p>
+          ))}
+          <p class="muted note">詞句重複是經文本來就有的，兩句放在一起怎麼解釋，是本站的解讀。</p>
+        </section>
+      )
+    }
 
     {
       reading.wenyan && (
@@ -289,6 +318,11 @@ if (note) {
   }
   .classic + .body {
     margin-bottom: 12px;
+  }
+  .mirror-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
   .classic-label {
     color: var(--gold-strong);
