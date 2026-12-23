@@ -1,4 +1,4 @@
-// 每日一卦頁（藍圖 C）：今日卦象、變爻、之卦，並記錄連續造訪天數。
+// 每日一卦頁（藍圖 C）：今日卦象、變爻、之卦與白話重點、最近七天，並記錄連續造訪天數。
 import { useEffect, useState } from 'react';
 import { useAuth } from '../lib/useAuth';
 import { dailyReading, taipeiDate } from '../lib/daily';
@@ -6,10 +6,17 @@ import { guaciBody } from '../lib/iching';
 import { lunarString } from '../lib/time';
 import { recordVisit } from '../lib/streakStore';
 import type { Streak } from '../lib/streak';
+import { TOPICS, dailyNoteUrl, pastDates, type DailyNote } from '../lib/dailyNote';
 import { SITE } from '../config';
 import Glyph from '../components/react/Glyph';
 
 const pad = (n: number) => String(n).padStart(2, '0');
+
+async function loadNote(num: number): Promise<DailyNote> {
+  const res = await fetch(dailyNoteUrl(num));
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
 
 export default function DailyGua() {
   const { user, loading } = useAuth();
@@ -18,12 +25,25 @@ export default function DailyGua() {
   const [streak, setStreak] = useState<Streak | null>(null);
   const [info, setInfo] = useState('');
   const r = dailyReading(today);
+  const [notes, setNotes] = useState<{ base: DailyNote; changed: DailyNote } | 'error' | null>(null);
+  const baseNum = r.base.num;
+  const changedNum = r.changed.num;
   const [y, m, d] = today.split('-').map(Number);
 
   useEffect(() => {
     if (loading) return;
     recordVisit(today, user).then(setStreak);
   }, [loading, user, today]);
+
+  useEffect(() => {
+    let alive = true;
+    Promise.all([loadNote(baseNum), loadNote(changedNum)])
+      .then(([base, changed]) => alive && setNotes({ base, changed }))
+      .catch(() => alive && setNotes('error'));
+    return () => {
+      alive = false;
+    };
+  }, [baseNum, changedNum]);
 
   async function share() {
     const url = `${SITE.url}/gua/${pad(r.base.num)}.html`;
@@ -79,6 +99,47 @@ export default function DailyGua() {
         </div>
       </div>
 
+      {notes === null && <div className="skeleton" aria-hidden="true" />}
+      {notes === 'error' && (
+        <p className="muted">白話解讀暫時載入不了，可以先看下方的{r.base.name}全文，或稍後重新整理。</p>
+      )}
+      {notes !== null && notes !== 'error' && (
+        <>
+          <section className="stack daily-note" aria-labelledby="daily-plain">
+            <h2 id="daily-plain" className="section-title">
+              今天的提醒
+            </h2>
+            <p className="daily-lead">{notes.base.summary}</p>
+            <p>
+              <strong>卦辭白話：</strong>
+              {notes.base.guaci}
+            </p>
+            <p>
+              <strong>今日變爻（{r.yao.pos}）：</strong>
+              {notes.base.yao[r.changeIndex].plain}
+            </p>
+            <p>{notes.base.yao[r.changeIndex].advice}</p>
+          </section>
+          <section className="stack daily-note" aria-labelledby="daily-topics">
+            <h2 id="daily-topics" className="section-title">
+              感情、工作、財運怎麼看
+            </h2>
+            <dl className="daily-topics">
+              {TOPICS.map((t) => (
+                <div key={t} className="card">
+                  <dt>{t}</dt>
+                  <dd>{notes.base.topics[t]}</dd>
+                </div>
+              ))}
+            </dl>
+            <p>
+              <strong>接下來的方向：</strong>
+              變爻之後成為<a href={`/gua/${pad(r.changed.num)}.html`}>{r.changed.name}</a>。{notes.changed.summary}
+            </p>
+          </section>
+        </>
+      )}
+
       <div className="btn-row">
         <a className="btn btn-primary" href={`/gua/${pad(r.base.num)}.html`}>
           閱讀{r.base.name}全文
@@ -99,6 +160,27 @@ export default function DailyGua() {
           後可在不同裝置延續。
         </p>
       )}
+
+      <section className="stack daily-note" aria-labelledby="daily-week">
+        <h2 id="daily-week" className="section-title">
+          最近七天
+        </h2>
+        <ul className="daily-week">
+          {pastDates(today, 7).map((date) => {
+            const past = dailyReading(date);
+            const [, pm, pd] = date.split('-').map(Number);
+            return (
+              <li key={date}>
+                <span className="muted">
+                  {pm} 月 {pd} 日
+                </span>
+                <a href={`/gua/${pad(past.base.num)}.html`}>{past.base.name}</a>
+                <span className="muted">{past.yao.pos}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
     </div>
   );
 }

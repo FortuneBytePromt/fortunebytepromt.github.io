@@ -1,24 +1,68 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DailyGua from '../islands/DailyGua';
+
+const faq = [
+  {
+    q: '每日一卦是針對我個人的運勢嗎？',
+    a: '不是。同一天每個人看到的卦都一樣，它是一個反思的題目，不是個人運勢。有具體的問題想問，請到占卜頁用自己的數字起卦。',
+  },
+  {
+    q: '看到不好的卦，今天要取消行程嗎？',
+    a: '不需要。例如山地剝、坎為水這類卦，談的是基礎流失或遇到險阻，可以當成多檢查一次、說話慢一點的提醒，照常過日子就好。',
+  },
+  {
+    q: '每日一卦什麼時候更新？',
+    a: '台灣時間每天凌晨 12 點換成新的一卦。如果頁面整夜開著，重新整理就會看到新的內容。',
+  },
+  {
+    q: '本卦、變爻、之卦要先看哪一個？',
+    a: '先看本卦的卦辭，了解整體的處境；再看今日變爻，這是當天最重要的提醒；最後看之卦，當成事情可能發展的方向。',
+  },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
 ---
 
 <BaseLayout
   title="今日一卦 — 每日易經卦象"
-  description="FortuneByte 每日一卦：每天一個易經卦象與變爻爻辭，所有人同一卦，適合作為一天的反思起點。"
+  description="每天一個易經卦象，附卦辭與變爻的白話解釋，以及感情、工作、財運的提醒，還能回顧最近七天。所有人同一卦，適合作為一天的反思起點。"
   path="/daily.html"
+  jsonLd={jsonLd}
   active="/daily.html"
 >
   <div class="container container-narrow section stack" style="--stack-gap: 32px">
     <header class="stack" style="--stack-gap: 12px">
       <p class="eyebrow">每日一卦</p>
       <h1 class="page-title">今日一卦</h1>
-      <p class="lead">每天一個卦象，所有人看到的都一樣。讀一讀卦辭與今日的變爻，把它當成今天的一個提醒。</p>
+      <p class="lead">每天一個卦象，所有人看到的都一樣。花一分鐘讀完白話重點，挑一句話帶著過今天。</p>
     </header>
 
     <DailyGua client:only="react">
       <div slot="fallback" class="skeleton" aria-hidden="true"></div>
     </DailyGua>
+
+    <section class="prose" aria-labelledby="how">
+      <h2 id="how">怎麼用這一卦過一天</h2>
+      <p>每日一卦最適合當成一個觀察的題目。你可以分三段來用：</p>
+      <ol>
+        <li><strong>早上</strong>：讀「今天的提醒」，挑一句和你有關的話，記在手機或筆記本裡。</li>
+        <li><strong>白天</strong>：遇到要做決定、快要生氣或猶豫的時候，想起那句話，先停一下再回應。</li>
+        <li><strong>晚上</strong>：花兩分鐘寫下今天哪件事和這一卦有關。沒有關聯也可以照實寫，不必硬湊。</li>
+      </ol>
+      <p>
+        想學易經的人，也可以每天只記一個卦。先看卦象由哪兩個八卦組成，再讀卦辭和一個變爻，點進卦頁看完整說明。卦會重複出現，第二次遇到時，試著先說出它的意思再往下讀。
+      </p>
+    </section>
 
     <section class="stack" style="--stack-gap: 12px" aria-labelledby="what">
       <h2 id="what" class="section-title">今日一卦怎麼來的</h2>
@@ -26,5 +70,31 @@ import DailyGua from '../islands/DailyGua';
         今日一卦以台灣日期為種子產生三個數字，再用與<a href="/fortune.html">數字卦占卜</a>相同的方法起卦，所以同一天每個人看到的卦相同，隔天自動換新。它不是針對你個人問題的占卜；想問自己的事，請到占卜頁起卦。
       </p>
     </section>
+
+    <section class="stack" style="--stack-gap: 12px" aria-labelledby="faq">
+      <h2 id="faq" class="section-title">常見問題</h2>
+      {
+        faq.map((f) => (
+          <details class="card faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </section>
   </div>
 </BaseLayout>
+
+<style>
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .faq-item p {
+    margin-top: 10px;
+    color: var(--body);
+    line-height: 1.9;
+  }
+</style>
