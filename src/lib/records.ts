@@ -1,6 +1,7 @@
 // 占卜紀錄 divinationRecords 的存取。
 // 欄位（2026-12 重新設計，向下相容舊資料）：
 //   uid, email, questionType, question, baseGua, changedGua, yao, timestamp  ← 舊站即有
+//   （yao：數字卦是一個爻位；大衍起卦可能是「初九、九五」或「不變」，見 dayan.ts movingLabel）
 //   interpretation?  AI 解讀
 //   feedback?        '準' | '不準'
 //   updatedAt        每次建立／更新都寫入 serverTimestamp()，讓用戶端「只抓變動過的」（見 recordCache.ts）
@@ -24,7 +25,7 @@ import {
 } from 'firebase/firestore/lite';
 import type { User } from 'firebase/auth';
 import { db } from './firebase';
-import type { Reading } from './iching';
+import type { Hexagram, Yao } from './iching';
 
 export type Feedback = '準' | '不準';
 
@@ -37,7 +38,7 @@ export interface DivinationRecord {
   question: string;
   baseGua: string; // 例 "11_地天泰"
   changedGua: string;
-  yao: string; // 例 "九三"
+  yao: string; // 例 "九三"、"初九、九五"、"不變"
   feedback?: Feedback;
   interpretation?: string;
   tags?: string[];
@@ -72,7 +73,9 @@ export function fromSnap(d: QueryDocumentSnapshot): DivinationRecord {
   };
 }
 
-export async function saveRecord(user: User, r: Reading, questionType: string, question: string): Promise<string> {
+type Savable = { base: Pick<Hexagram, 'key'>; changed: Pick<Hexagram, 'key'>; yao: Pick<Yao, 'pos'> };
+
+export async function saveRecord(user: User, r: Savable, questionType: string, question: string): Promise<string> {
   const ref = await addDoc(collection(db, COL), {
     uid: user.uid,
     email: user.email ?? '',

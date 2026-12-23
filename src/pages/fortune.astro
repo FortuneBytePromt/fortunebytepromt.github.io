@@ -3,7 +3,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import FortuneApp from '../islands/FortuneApp';
 import { SITE } from '../config';
 
-const description = '易經數字卦線上占卜：輸入問題與三個數字（或依當下時間）起卦，立即取得本卦、之卦、互卦、覆卦與變爻爻辭，並以白話解讀。';
+const description = '易經線上占卜：用三個數字起卦，或用大衍筮法起出多個變爻，立即取得本卦、之卦、互卦、覆卦與該看的卦辭爻辭，並附白話解讀。';
+
+/** 大衍起卦：變幾爻，看哪裡（規則在 src/lib/dayan.ts judge） */
+const rules = [
+  ['沒有', '本卦卦辭', '有'],
+  ['一爻', '那條爻辭', '有，最多'],
+  ['兩爻', '兩條爻辭：下爻先發生，上爻是結果', '沒有，推論'],
+  ['三爻', '本卦和之卦的卦辭，一樣重', '有'],
+  ['四爻', '之卦卦辭', '沒有，推論'],
+  ['五爻', '之卦卦辭', '有，一例'],
+  ['六爻', '乾看用九、坤看用六，其他看之卦卦辭', '乾、坤有經文，其他推論'],
+];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
@@ -19,9 +30,9 @@ const jsonLd = {
 <BaseLayout title="易經數字卦占卜" description={description} path="/fortune.html" jsonLd={jsonLd} active="/fortune.html">
   <div class="container container-narrow section stack" style="--stack-gap: 32px">
     <header class="stack" style="--stack-gap: 12px">
-      <p class="eyebrow">易經數字卦 · 梅花易數</p>
+      <p class="eyebrow">易經數字卦 · 大衍筮法</p>
       <h1 class="page-title">易經數字卦占卜</h1>
-      <p class="lead">選擇問題類型、寫下想問的事，輸入三個數字或依當下時間起卦。</p>
+      <p class="lead">選擇問題類型、寫下想問的事，用三個數字起卦，或用大衍筮法一爻一爻起卦。</p>
     </header>
 
     <a class="card interactive-cta" href="/interactive.html">
@@ -41,11 +52,30 @@ const jsonLd = {
 
     <section class="stack" style="--stack-gap: 14px" aria-labelledby="how">
       <h2 id="how" class="section-title">怎麼起卦</h2>
+      <h3 class="how-sub">數字起卦</h3>
       <ol class="how">
         <li>第一個數字除以 8 的餘數決定<strong>下卦</strong>，第二個數字決定<strong>上卦</strong>，餘數對應先天八卦數（1 乾、2 兌、3 離、4 震、5 巽、6 坎、7 艮、0 坤）。</li>
         <li>第三個數字除以 6 的餘數決定<strong>變爻</strong>（餘數 1 為初爻，0 為上爻）。</li>
         <li>由本卦推出之卦、互卦與覆卦，再依卦辭與變爻爻辭解讀。</li>
       </ol>
+      <h3 class="how-sub">大衍起卦</h3>
+      <p class="how-p">
+        <a href="/yizhuan/xici-shang.html">〈繫辭上〉</a>寫了用四十九根蓍草起卦的方法：分成兩堆、掛起一根、四根四根地數，做三次得一爻，十八次得一卦。每一爻會得到 6、7、8、9 其中一個數：6 是老陰、9 是老陽，會變；7 是少陽、8 是少陰，不變。所以一卦可能沒有變爻，也可能六爻全變。
+      </p>
+      <p class="how-p">變幾爻、該看哪裡，原則是<strong>動的少，聽爻；動的多，聽卦</strong>：</p>
+      <div class="how-table">
+        <table>
+          <thead>
+            <tr><th scope="col">變爻</th><th scope="col">看哪裡</th><th scope="col">古代占例</th></tr>
+          </thead>
+          <tbody>
+            {rules.map(([n, where, basis]) => <tr><th scope="row">{n}</th><td>{where}</td><td>{basis}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="how-p">
+        經文只寫了怎麼起卦，沒有寫好幾爻一起變時怎麼斷。這張表是本站的整理，根據是《左傳》《國語》的占例和乾、坤兩卦的用九、用六；朱熹在四、五爻變時的看法不同，結果頁會附上。書上留下來的占例以一爻變為主，後人復原的蓍草算法，也未必和春秋時代完全一樣。
+      </p>
       <p class="muted">
         詳細說明請見<a href="/about.html">關於與方法</a>與<a href="/articles/guide.html">使用指南</a>。有任何建議，歡迎填寫<a
           href={SITE.feedbackForm}
@@ -79,7 +109,40 @@ const jsonLd = {
     flex-direction: column;
     gap: 8px;
   }
-  .how strong {
+  .how strong,
+  .how-p strong {
     color: var(--text);
+  }
+  .how-sub {
+    margin-top: 8px;
+    font-size: 21px;
+  }
+  .how-p {
+    color: var(--body);
+  }
+  .how-table {
+    overflow-x: auto;
+  }
+  .how-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    color: var(--body);
+  }
+  .how-table th,
+  .how-table td {
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  .how-table thead th {
+    background: var(--surface);
+    color: var(--text-2);
+    font-weight: 500;
+  }
+  .how-table tbody th {
+    color: var(--text);
+    font-weight: 500;
+    white-space: nowrap;
   }
 </style>

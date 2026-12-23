@@ -1,4 +1,4 @@
-// 每日一卦頁用的白話摘要。建置時由 src/content/gua/*.md 產生 /gua/note/<卦序>.json，
+// 每日一卦頁與占卜結果用的白話摘要。建置時由 src/content/gua/*.md 產生 /gua/note/<卦序>.json，
 // 頁面只下載當天需要的兩卦，不必把 64 卦的內容都放進程式檔。
 export const TOPICS = ['感情', '工作', '財運'] as const;
 export type Topic = (typeof TOPICS)[number];
@@ -12,6 +12,12 @@ export interface DailyNote {
   yao: { plain: string; advice: string }[];
   /** 各主題的開頭重點 */
   topics: Record<Topic, string>;
+  /** 逐句解讀（yijing-reading.json）；爻由初爻到上爻，乾、坤多一筆用九／用六 */
+  reading: { guaci: string; yao: string[] };
+  /** 依主題的回覆：第 0 筆是卦辭，之後由初爻到上爻（乾、坤多一筆用九／用六）；每筆依序為工作、感情、財運、學業、家庭、人際 */
+  replies: string[][];
+  /** 不分主題的提醒，順序同 replies */
+  general: string[];
 }
 
 export const dailyNoteUrl = (num: number) => `/gua/note/${String(num).padStart(2, '0')}.json`;
@@ -26,6 +32,31 @@ export function topicLeads(markdown: string): Record<Topic, string> {
       return [topic, lead];
     }),
   ) as Record<Topic, string>;
+}
+
+/** 乾用九、坤用六不分主題的提醒 */
+const YONG_ADVICE: Record<number, string> = {
+  1: '大家都有本事的時候，不必搶著當頭，各自把份內的事做好。',
+  2: '選定正的方向，長久守下去，不要半途改變。',
+};
+
+export function composeNote(
+  num: number,
+  note: Pick<DailyNote, 'summary' | 'guaci' | 'yao'>,
+  markdown: string,
+  reading: { guaci: string; yao: string[] },
+  replies: string[][],
+): DailyNote {
+  const yong = YONG_ADVICE[num];
+  return {
+    summary: note.summary,
+    guaci: note.guaci,
+    yao: note.yao.map(({ plain, advice }) => ({ plain, advice })),
+    topics: topicLeads(markdown),
+    reading: { guaci: reading.guaci, yao: reading.yao },
+    replies,
+    general: [note.summary, ...note.yao.map((y) => y.advice), ...(yong ? [yong] : [])],
+  };
 }
 
 /** 往前數 days 天的日期（不含當天），新到舊 */

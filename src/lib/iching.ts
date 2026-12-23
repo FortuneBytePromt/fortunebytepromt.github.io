@@ -16,7 +16,7 @@ export interface Hexagram {
   name: string; // 例 "地天泰"
   guaci: string; // 卦辭（含卦名前綴，例 "地天泰：泰，小往大來，吉亨。"）
   yao: Yao[]; // 由下而上 6 爻
-  /** 只有乾（用九）、坤（用六）有；數字卦一次只變一爻，起卦不會用到 */
+  /** 只有乾（用九）、坤（用六）有：六爻全動時看的話。數字卦一次只變一爻，用不到；大衍起卦才會用到 */
   yong?: Yao;
 }
 
@@ -46,6 +46,17 @@ function trigramIndex(bits: readonly number[]): number {
   return (TRIGRAM_BINARY as readonly string[]).indexOf(bits.join(''));
 }
 
+/** 由六爻查卦（由下而上，1 = 陰、0 = 陽） */
+export function hexagramFromLines(lines: readonly number[]): Hexagram {
+  return lookup(trigramIndex(lines.slice(3)), trigramIndex(lines.slice(0, 3)));
+}
+
+/** 互卦：下卦取 2、3、4 爻，上卦取 3、4、5 爻 */
+export const huHexagram = (l: readonly number[]) => hexagramFromLines([l[1], l[2], l[3], l[2], l[3], l[4]]);
+
+/** 覆卦（綜卦）：六爻上下顛倒 */
+export const fuHexagram = (l: readonly number[]) => hexagramFromLines([...l].reverse());
+
 export interface Reading {
   numbers: [number, number, number];
   /** 變爻位置，0 = 初爻（最下）… 5 = 上爻 */
@@ -73,14 +84,6 @@ export function castByNumbers(n1: number, n2: number, n3: number): Reading {
 
   const changedLines = [...lines];
   changedLines[changeIndex] = changedLines[changeIndex] ? 0 : 1;
-  const changed = lookup(trigramIndex(changedLines.slice(3)), trigramIndex(changedLines.slice(0, 3)));
-
-  // 互卦：下卦取 2、3、4 爻，上卦取 3、4、5 爻
-  const hu = lookup(trigramIndex([lines[2], lines[3], lines[4]]), trigramIndex([lines[1], lines[2], lines[3]]));
-
-  // 覆卦：六爻上下顛倒
-  const rev = [...lines].reverse();
-  const fu = lookup(trigramIndex(rev.slice(3)), trigramIndex(rev.slice(0, 3)));
 
   return {
     numbers: [n1, n2, n3],
@@ -89,9 +92,9 @@ export function castByNumbers(n1: number, n2: number, n3: number): Reading {
     changedLines,
     base,
     yao: base.yao[changeIndex],
-    changed,
-    hu,
-    fu,
+    changed: hexagramFromLines(changedLines),
+    hu: huHexagram(lines),
+    fu: fuHexagram(lines),
   };
 }
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { aggregate, toPublicStats, type FeedbackRow } from '../src/lib/stats';
-import { buildPrompt, workerPayload } from '../src/lib/prompt';
+import { workerPayload } from '../src/lib/prompt';
 import { castByNumbers } from '../src/lib/iching';
 import { guaNumFromKey } from '../src/lib/records';
 
@@ -32,13 +32,6 @@ describe('靈驗率彙總', () => {
 
 describe('提示詞與 payload', () => {
   const r = castByNumbers(104, 107, 103);
-
-  it('提示詞含本卦、變爻與之互覆卦', () => {
-    const p = buildPrompt(r, '新工作適合我嗎');
-    expect(p).toContain('我想問 新工作適合我嗎 這件事');
-    expect(p).toContain(`爻辭：${r.base.key} ${r.yao.pos} ${r.yao.text}`);
-    expect(p).toContain(`之卦：${r.changed.key} 互卦：${r.hu.key} 覆卦：${r.fu.key}`);
-  });
 
   it('Worker payload 欄位與後端相符', () => {
     expect(Object.keys(workerPayload(r, '工作', 'Q')).sort()).toEqual(

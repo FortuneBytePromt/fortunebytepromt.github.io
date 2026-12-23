@@ -597,6 +597,11 @@ details summary {
   cursor: pointer;
   padding: 0 18px;
 }
+.segmented button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.segmented button[aria-pressed='true'],
 .segmented button[aria-selected='true'] {
   background: var(--gold);
   color: var(--ink);
@@ -715,6 +720,169 @@ details summary {
 }
 .glyph-changing {
   --glyph-color: var(--text);
+}
+
+/* ---------- 大衍起卦 ---------- */
+/* 爻由下往上長：清單順序是初爻到上爻，畫面上倒過來排 */
+.cast-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+}
+.cast-lines li {
+  display: grid;
+  grid-template-columns: 3em 96px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 16px;
+  min-height: 28px;
+}
+.cast-place {
+  color: var(--text-2);
+  font-size: 15px;
+}
+.cast-bar {
+  height: 10px;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 2px;
+}
+.cast-empty .cast-bar {
+  border: 1px dashed var(--line-strong);
+}
+.cast-yang {
+  background: var(--gold);
+}
+.cast-yin::before,
+.cast-yin::after {
+  content: '';
+  width: 44%;
+  border-radius: 2px;
+  background: var(--gold);
+}
+.cast-yang.cast-moving,
+.cast-yin.cast-moving::before,
+.cast-yin.cast-moving::after {
+  background: var(--text);
+}
+.cast-name strong {
+  color: var(--text);
+}
+.cast-remain {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 560px) {
+  .cast-lines li {
+    grid-template-columns: 2.2em 72px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+  .cast-remain {
+    grid-column: 2 / -1;
+  }
+}
+.coin-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+.dayan-pair {
+  justify-content: center;
+  align-items: flex-start;
+}
+.dayan-gua {
+  flex: 1 1 220px;
+  max-width: 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.dayan-arrow {
+  align-self: center;
+  color: var(--gold);
+  font-size: 28px;
+}
+.dayan-moving {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 12px;
+}
+.dayan-judge > p,
+.passage > p {
+  color: var(--body);
+}
+.dayan-judge > p.muted,
+.passage > p.muted {
+  color: var(--muted);
+}
+.passages {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 720px) {
+  .passages-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.passage {
+  border-left: 3px solid var(--gold);
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.passage > p.eyebrow {
+  color: var(--gold);
+}
+.passage > p.result-guaci {
+  color: var(--text);
+}
+.passage-title {
+  margin: 0;
+  font-size: 18px;
+}
+.passage strong {
+  color: var(--text);
+}
+.topic-reply {
+  background: var(--surface-2, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.topic-reply p {
+  color: var(--text);
+}
+.topic-reply p.muted {
+  color: var(--muted);
+}
+.briefs {
+  margin: 8px 0 0;
+  padding-left: 1.2em;
+  color: var(--body);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+@media (max-width: 560px) {
+  .dayan-arrow {
+    flex: 1 0 100%;
+    text-align: center;
+    transform: rotate(90deg);
+    line-height: 1;
+  }
 }
 
 /* ---------- 隔天回訪卡片（FollowUpCard） ---------- */

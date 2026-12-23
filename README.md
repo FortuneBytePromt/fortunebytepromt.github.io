@@ -22,6 +22,7 @@ node tools/check-urls.mjs   # 建置後：舊網址涵蓋、sitemap 與 canonica
 | 位置 | 內容 |
 |---|---|
 | `src/pages/` | 頁面。`build.format: 'preserve'` 讓網址與舊站相同（`fortune.html`、`gua/01.html`、`Y_0001.html`） |
+| `src/lib/dayan.ts` | 大衍起卦（零到六個變爻）與「變幾爻、看哪裡」的規則；沒有古代占例的格子標為推論 |
 | `src/islands/` | React 互動元件：占卜、登入、紀錄、後台、每日一卦、靈驗率 |
 | `src/interactive/` | 互動占卜頁 `/interactive.html`（提問 → 聚焦 → 卦象 → 解卦）。開發時開 `/interactive.html?demo` 可不登入、不呼叫 AI 看完整流程 |
 | `src/lib/iching.ts` | 起卦演算法（純函式），`tests/iching.golden.test.ts` 保證與舊站結果一致 |
