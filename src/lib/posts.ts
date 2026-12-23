@@ -54,4 +54,7 @@ export const POSTS: Post[] = Object.entries(modules)
   }))
   .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
 
-export const postPath = (slug: string) => `/articles/${slug}.html`;
+/** F_0001、F_0002 沿用舊站根目錄網址，其餘在 /articles/ 底下 */
+export const isRootPost = (slug: string) => /^F_\d{4}$/.test(slug);
+
+export const postPath = (slug: string) => (isRootPost(slug) ? `/${slug}.html` : `/articles/${slug}.html`);

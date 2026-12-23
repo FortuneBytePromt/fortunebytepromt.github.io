@@ -1,8 +1,10 @@
 ---
 // 根目錄的文章頁，沿用舊網址：
-//  - Y_0001、E_0001、E_0002、F_0001、F_0002：內容由 tools/convert-articles.mjs 從舊頁逐字轉出
+//  - F_0001、F_0002：Markdown，在 src/content/articles/
+//  - Y_0001、E_0001、E_0002：內容由 tools/convert-articles.mjs 從舊頁逐字轉出
 //  - Y_0002–Y_0009：京房八宮，卦辭爻辭由 gua.json 產生；白話解讀在 src/content/palaces/
 import ArticleLayout from '../layouts/ArticleLayout.astro';
+import PostArticle from '../components/PostArticle.astro';
 import HexagramGlyph from '../components/HexagramGlyph.astro';
 import YaoList from '../components/YaoList.astro';
 import articlesData from '../data/articles.json';
@@ -10,6 +12,7 @@ import { PALACES, PALACE_STAGES, type Palace } from '../lib/palaces';
 import { getHexagram, guaciBody } from '../lib/iching';
 import { palaceNote } from '../lib/palaceNotes';
 import { guaNote } from '../lib/guaNotes';
+import { POSTS, isRootPost, type Post } from '../lib/posts';
 
 interface Article {
   id: string;
@@ -22,7 +25,10 @@ interface Article {
 }
 const ARTICLES = articlesData as Article[];
 
-type Props = { kind: 'article'; article: Article } | { kind: 'palace'; palace: Palace };
+type Props =
+  | { kind: 'article'; article: Article }
+  | { kind: 'palace'; palace: Palace }
+  | { kind: 'post'; post: Post };
 
 export function getStaticPaths() {
   return [
@@ -31,6 +37,10 @@ export function getStaticPaths() {
       props: { kind: 'article' as const, article },
     })),
     ...PALACES.map((palace) => ({ params: { slug: palace.id }, props: { kind: 'palace' as const, palace } })),
+    ...POSTS.filter((post) => isRootPost(post.slug)).map((post) => ({
+      params: { slug: post.slug },
+      props: { kind: 'post' as const, post },
+    })),
   ];
 }
 
@@ -40,8 +50,9 @@ const wrapTables = (html: string) =>
   html.replace(/<table/g, '<div class="table-wrap"><table').replace(/<\/table>/g, '</table></div>');
 ---
 
+{props.kind === 'post' && <PostArticle post={props.post} />}
 {
-  props.kind === 'article' ? (
+  props.kind === 'article' && (
     <ArticleLayout
       title={props.article.title}
       description={props.article.description}
@@ -79,7 +90,10 @@ const wrapTables = (html: string) =>
         ) : null;
       })()}
     </ArticleLayout>
-  ) : (
+  )
+}
+{
+  props.kind === 'palace' &&
     (() => {
       const p = props.palace;
       const hexes = p.hexagrams.map((n) => getHexagram(n));
@@ -162,7 +176,6 @@ const wrapTables = (html: string) =>
         </ArticleLayout>
       );
     })()
-  )
 }
 
 <style>

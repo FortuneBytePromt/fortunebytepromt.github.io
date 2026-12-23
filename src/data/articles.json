@@ -25,23 +25,5 @@
     "date": "2024-03-31",
     "category": "占卜實例驗證",
     "html": "<div class=\"section\">\n<h2 class=\"section-title\">深夜的思考</h2>\n<p>\n半夜睡不著，來記錄一下這段心情。<br>\n我正在思考一件事——<br>\n到底，要不要信任那個人？\n</p>\n</div>\n<div class=\"divination-box\">\n<h3>📘 起卦結果</h3>\n<div class=\"hexagram-display\">\n<div class=\"hexagram-symbol\">䷗</div>\n<div class=\"hexagram-name\">地雷復</div>\n<div class=\"hexagram-line\">六二</div>\n</div>\n</div>\n<div class=\"interpretation\">\n<h3>爻辭解析</h3>\n<p>\n「休復，吉。」<br>\n「休」代表善、美好。這句話的意思是：<br>\n一個人若能平和地回來、不再犯錯，那是值得讚許的。<br>\n就像走過彎路的人，終究能找到回家的路。\n</p>\n<div>\n✨ 這是一種「不二過」的象徵。\n</div>\n</div>\n<div class=\"reflection\">\n<p>\n📖 依卦象來看，是可以信任的。<br>\n明天中午也會知道結果，但現在的我，<br>\n還是有點忐忑不安……<br>\n也許修煉還不夠，\n</p>\n</div>\n<div class=\"section\">\n<h2 class=\"section-title\">延伸閱讀</h2>\n<ul>\n<li>\n<a href=\"E_0001.html\">\n→ 占卜案例分享1 審核結果的驗證\n</a>\n</li>\n<li>\n<a href=\"Y_0001.html\">\n→ 易經基礎入門：64卦對照表\n</a>\n</li>\n</ul>\n</div>"
-  },
-  {
-    "id": "F_0001",
-    "group": "notes",
-    "title": "為什麼要使用數字卦系統？",
-    "description": "很多人問我：「為什麼要提供這個數字卦系統？為什麼不直接提供 prompt 就好？」 今天我想分享三個重要原因，讓大家更了解這個系統的價值。",
-    "date": "2024-03-31",
-    "category": "隨手記",
-    "html": "<p>\n很多人問我：「為什麼要提供這個數字卦系統？為什麼不直接提供 prompt 就好？」\n今天我想分享三個重要原因，讓大家更了解這個系統的價值。\n</p>\n<div class=\"reason-card\">\n<div class=\"reason-number\">1</div>\n<h2 class=\"reason-title\">簡易</h2>\n<div class=\"reason-content\">\n<p>易經講求簡易，這個系統最初是為了解決我自己使用上的困擾。在實際使用後，發現它不僅方便，而且效果很好，於是決定推廣出來，希望能幫助更多人。</p>\n<p>這個系統將複雜的占卜過程簡化，讓每個人都能輕鬆上手，真正體現了易經「簡易」的精神。</p>\n</div>\n</div>\n<div class=\"reason-card\">\n<div class=\"reason-number\">2</div>\n<h2 class=\"reason-title\">AI 的亂數不是真亂數</h2>\n<div class=\"reason-content\">\n<p>很多人習慣讓 AI 自己抽牌、擲筊，但這些結果常常會重複出現。看似隨機，實則不準。</p>\n<p>數字卦系統通過真實的隨機數生成，確保每次占卜都是真正隨機的結果，避免了 AI 偽隨機數帶來的偏差。</p>\n</div>\n</div>\n<div class=\"reason-card\">\n<div class=\"reason-number\">3</div>\n<h2 class=\"reason-title\">簡化流程</h2>\n<div class=\"reason-content\">\n<p>傳統的數字卦需要：</p>\n<ul>\n<li>取得三個隨機數字</li>\n<li>根據規則分別取得下卦上卦</li>\n<li>計算變爻</li>\n<li>查詢卦辭爻辭</li>\n</ul>\n<p>光是這些步驟就難倒了 90% 想入門的人。我設計的數字卦小工具，只需要三個數字，就能幫你看清現在正在變的地方。</p>\n</div>\n</div>\n<div class=\"highlight-box\">\n<h3><span class=\"emoji-icon\">💡</span> 系統特點</h3>\n<p>這個數字卦系統：</p>\n<ul>\n<li>操作簡單，容易上手</li>\n<li>使用真實隨機數，結果可靠</li>\n<li>流程清晰，步驟明確</li>\n<li>適合初學者使用</li>\n</ul>\n</div>\n<div class=\"conclusion\">\n<h2>結語</h2>\n<p>易經是一門深奧的學問，但入門不應該太難。通過這個數字卦系統，我希望能夠：</p>\n<ul>\n<li>降低易經占卜的門檻</li>\n<li>提供更準確的占卜結果</li>\n<li>幫助更多人接觸易經智慧</li>\n</ul>\n</div>\n<h2 class=\"section-title\">延伸閱讀</h2>\n<ul>\n<li>數字卦系統使用指南</li>\n<li>如何正確解讀卦象</li>\n<li>更多占卜案例分享</li>\n</ul>"
-  },
-  {
-    "id": "F_0002",
-    "group": "notes",
-    "title": "六十四卦的排列奧秘",
-    "description": "《易經》的六十四卦，其排列順序並非隨意，而是源自《序卦傳》。這部古老的文獻，為孔子所作，猶如《易經》的「關卡設計說明書」，為我們揭示了卦序的深層邏輯。",
-    "date": "2024-03-31",
-    "category": "隨手記",
-    "html": "<div class=\"section\">\n<h2 class=\"section-title\">序卦傳：易經的「關卡設計說明書」</h2>\n<p>\n《易經》的六十四卦，其排列順序並非隨意，而是源自《序卦傳》。這部古老的文獻，為孔子所作，猶如《易經》的「關卡設計說明書」，為我們揭示了卦序的深層邏輯。\n</p>\n</div>\n<div class=\"highlight-box\">\n<h3>📜 二二相耦，非覆即變</h3>\n<p>\n這句話揭示了六十四卦排列的核心法則：六十四卦可以兩兩成對，共組成三十二對。每一對卦，要麼是上下顛倒的「覆卦」，要麼是陰陽互換的「變卦」。\n</p>\n</div>\n<div class=\"section\">\n<h2 class=\"section-title\">覆卦與變卦的奧秘</h2>\n<div class=\"example-box\">\n<h3>覆卦示例</h3>\n<div class=\"hexagram-pair\">\n<div class=\"hexagram-item\">\n<div class=\"hexagram-symbol\">䷂</div>\n<div class=\"hexagram-name\">水雷屯</div>\n<div>坎上震下</div>\n</div>\n<div>\n↓ 上下顛倒 ↓\n</div>\n<div class=\"hexagram-item\">\n<div class=\"hexagram-symbol\">䷃</div>\n<div class=\"hexagram-name\">山水蒙</div>\n<div>艮上坎下</div>\n</div>\n</div>\n</div>\n<div class=\"example-box\">\n<h3>變卦示例</h3>\n<div class=\"hexagram-pair\">\n<div class=\"hexagram-item\">\n<div class=\"hexagram-symbol\">䷀</div>\n<div class=\"hexagram-name\">乾為天</div>\n<div>全陽</div>\n</div>\n<div>\n↓ 陰陽互換 ↓\n</div>\n<div class=\"hexagram-item\">\n<div class=\"hexagram-symbol\">䷁</div>\n<div class=\"hexagram-name\">坤為地</div>\n<div>全陰</div>\n</div>\n</div>\n</div>\n</div>\n<div class=\"quote\">\n「天道人事，恆以相易而相反，又以相反而復初。」\n</div>\n<div class=\"section\">\n<h2 class=\"section-title\">排列的智慧</h2>\n<p>\n這種對應關係，不僅展示了卦象之間的變化，也體現了《易經》中「相反相成」的哲理。通過這種排列方式，我們可以：\n</p>\n<ul>\n<li>\n<span>•</span>\n只需記住三十二對卦象，便能掌握整部《易經》的卦序\n</li>\n<li>\n<span>•</span>\n理解卦象之間的內在聯繫和變化規律\n</li>\n<li>\n<span>•</span>\n體會《易經》中蘊含的辯證思維和宇宙觀\n</li>\n</ul>\n</div>\n<div class=\"section\">\n<h2 class=\"section-title\">延伸閱讀</h2>\n<ul>\n<li>\n<a href=\"Y_0001.html\">\n→ 易經基礎入門：64卦對照表\n</a>\n</li>\n<li>\n<a href=\"F_0001.html\">\n→ 為什麼要使用數字卦系統\n</a>\n</li>\n</ul>\n</div>"
   }
 ]

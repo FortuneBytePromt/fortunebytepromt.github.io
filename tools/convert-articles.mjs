@@ -39,8 +39,7 @@ const ARTICLES = [
   { id: 'Y_0001', group: 'learn' },
   { id: 'E_0001', group: 'case' },
   { id: 'E_0002', group: 'case' },
-  { id: 'F_0001', group: 'notes' },
-  { id: 'F_0002', group: 'notes' },
+  // F_0001、F_0002 已改寫為 src/content/articles/F_000n.md
 ];
 
 const articles = ARTICLES.map(({ id, group }) => {

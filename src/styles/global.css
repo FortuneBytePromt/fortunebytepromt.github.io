@@ -454,7 +454,9 @@ a.card:hover {
   border-radius: var(--radius);
   padding: 16px;
 }
+.prose blockquote,
 .prose .quote {
+  margin-inline: 0;
   border-left: 3px solid var(--gold);
   padding-left: 18px;
   color: var(--text-2);
