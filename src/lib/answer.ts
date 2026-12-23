@@ -1,5 +1,5 @@
 // 占卜結果的「依主題回覆」與 AI 解卦資料。
-// - 每一條爻辭（與卦辭）都事先寫好六個主題的回覆（src/data/topic-replies.json），不用登入就看得到
+// - 每一條爻辭（與卦辭）都事先寫好七個主題的回覆（src/data/topic-replies.json），不用登入就看得到
 // - AI 只負責把本站寫好的白話、解讀與主題方向接到使用者的問題上，不另外解經
 import { judge, movingLabel, type DayanReading, type Passage } from './dayan';
 import { dailyNoteUrl, type DailyNote } from './dailyNote';
@@ -28,14 +28,14 @@ export function passageNote(p: Passage, notes: Notes | null): { plain?: string; 
 }
 
 /** topic-replies.json 每一條的欄位順序 */
-const REPLY_COLUMN: Record<string, number> = { 工作: 0, 感情: 1, 財運: 2, 學業: 3, 家庭: 4, 人際: 5 };
+const REPLY_COLUMN: Record<string, number> = { 工作: 0, 感情: 1, 財運: 2, 學業: 3, 家庭: 4, 人際: 5, 健康: 6 };
 
-export const HEALTH_REPLY =
-  '身體的事請直接看醫生，不要用卦來判斷病情、用藥或要不要開刀。卦爻辭裡說到病和藥，講的多半是處境，不能照字面拿來治病。';
+/** 健康的回覆談取捨，不談病情；這段說明固定附在回覆後面 */
+export const HEALTH_NOTE =
+  '這裡談的是取捨時怎麼想，不是判斷病情。經文裡的吉、凶、病、藥，講的是處境，不是你的身體。診斷、用藥和手術時機，請和醫生一起決定；症狀突然變嚴重，先就醫。';
 
 /** 依問題類型回覆主要依據的每一句；資料還沒載入時回傳 null */
 export function topicReplies(r: DayanReading, type: string, notes: Notes | null): { role: string; text: string }[] | null {
-  if (type === '健康') return [{ role: '', text: HEALTH_REPLY }];
   const { main } = judge(r);
   const list = main.map((p) => {
     const note = notes?.[p.hexagram.num];
@@ -100,8 +100,9 @@ ${reply ? `\n🧭 依主題的方向\n${reply}\n` : ''}
 1. 吉凶和條件只照「主要依據」，不要另外解經，也不要加上沒有寫的意思。
 2. 引用經文要逐字照抄，不要引用上面沒有的經文或典故。
 3. 我沒有說的事不要猜，不要預言日期、金額或一定會發生的結果。
-4. 健康、法律、投資的問題，請提醒我找專業人士，不要替我判斷。
-5. 如果這件事不正當，或只是同一件事反覆再問，請直接告訴我不適合占。
+4. 健康的問題，可以談怎麼取捨、該問醫生什麼、怎麼安排生活；不要判斷病情，不要叫我停藥、換藥、拒絕或延後治療，也不要預測會不會好。
+5. 法律、投資的問題，請提醒我找專業人士，不要替我判斷。
+6. 如果這件事不正當，或只是同一件事反覆再問，請直接告訴我不適合占。
 
 請用台灣繁體中文，精簡回答：
 📘 這句話在說什麼
@@ -131,11 +132,16 @@ export function unverifiedQuotes(aiText: string, r: DayanReading, notes: Notes |
   }))];
 }
 
-/** 問題裡提到自己或別人有危險：給求助專線，不起卦 */
-export function urgentHelp(question: string): string | null {
+/** 問題裡提到自己或別人有危險、或健康問題裡有正在發生的急症：給求助專線，不起卦 */
+export function urgentHelp(question: string, type = ''): string | null {
   if (/自殺|自殘|輕生|想死|不想活|活不下去|結束(自己的)?生命|傷害自己/.test(question))
     return '這件事比占卜重要。請現在就打 1925 安心專線（24 小時、免費），或告訴身邊信得過的人；有立即危險請打 119 或 110。';
   if (/家暴|性侵|性騷擾|被虐待|虐待我|動手打|打我(?!電話)|跟蹤我|威脅我/.test(question))
     return '安全最要緊。請打 113 保護專線（24 小時、免費）找人幫忙；有立即危險請打 110。';
+  if (
+    type === '健康' &&
+    /胸口?[^，。？]{0,3}痛|喘不[過上]氣|呼吸困難|大量出血|血流不止|吐血|意識不清|叫不醒|嘴歪|(半邊|單側)[^，。？]{0,4}(無力|沒力|不能動|麻)/.test(question)
+  )
+    return '這聽起來可能是急症，不要等占卜。如果是現在正在發生，或是突然出現的，請馬上打 119 或去急診；如果已經有一段時間，也請盡快看醫生。';
   return null;
 }

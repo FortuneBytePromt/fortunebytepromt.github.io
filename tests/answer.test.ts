@@ -4,7 +4,7 @@ import { parse } from 'yaml';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { HEXAGRAMS } from '../src/lib/iching';
 import { dayanReading, judge, movingLabel, readingFromLabel, type DayanReading, type LineNumber } from '../src/lib/dayan';
-import { HEALTH_REPLY, askPayload, askPrompt, topicReplies, unverifiedQuotes, urgentHelp, type Notes } from '../src/lib/answer';
+import { HEALTH_NOTE, askPayload, askPrompt, topicReplies, unverifiedQuotes, urgentHelp, type Notes } from '../src/lib/answer';
 import { composeNote } from '../src/lib/dailyNote';
 import { streamInterpretation } from '../src/lib/ai';
 import { QUESTION_TYPES } from '../src/config';
@@ -26,16 +26,16 @@ const ALL: DayanReading[] = [];
 for (let n = 0; n < 4096; n++) ALL.push(dayanReading(Array.from({ length: 6 }, (_, i) => (6 + ((n >> (2 * i)) & 3)) as LineNumber)));
 
 describe('依主題回覆的內容', () => {
-  it('64 卦的卦辭與每一爻（含用九、用六）都有六個主題，沒有空白或重複', () => {
+  it('64 卦的卦辭與每一爻（含用九、用六）都有七個主題，沒有空白或重複', () => {
     expect(replies).toHaveLength(64);
     const all = replies.flatMap((g, i) => {
       expect(g, HEXAGRAMS[i].name).toHaveLength(HEXAGRAMS[i].yong ? 8 : 7);
       return g.flatMap((row) => {
-        expect(row).toHaveLength(6);
+        expect(row).toHaveLength(7);
         return row;
       });
     });
-    expect(all).toHaveLength(2700);
+    expect(all).toHaveLength(3150);
     expect(new Set(all).size).toBe(all.length);
     for (const t of all) expect(t).toMatch(/^[^\sA-Za-z0-9]{8,60}[。？]$/);
   });
@@ -51,8 +51,7 @@ describe('topicReplies', () => {
       for (const type of QUESTION_TYPES) {
         const list = topicReplies(r, type, NOTES);
         expect(list, `${r.base.name} ${movingLabel(r)} ${type}`).not.toBeNull();
-        if (type === '健康') expect(list![0].text).toBe(HEALTH_REPLY);
-        else expect(list).toHaveLength(judge(r).main.length);
+        expect(list).toHaveLength(judge(r).main.length);
       }
     }
   });
@@ -63,6 +62,14 @@ describe('topicReplies', () => {
     expect(replies[10][6][2]).toContain('停止擴張');
   });
 
+  it('健康談取捨：有自己的回覆，不叫人停藥、不預測會不會好', () => {
+    const r = readingFromLabel(21, '六五')!;
+    expect(topicReplies(r, '健康', NOTES)![0].text).toBe(replies[20][5][6]);
+    expect(replies[20][5][6]).toContain('風險');
+    for (const row of replies.flat()) expect(row[6]).not.toMatch(/停藥|換藥|減藥|不(用|必)(看醫生|吃藥|開刀)|會好的|痊癒|癌|死/);
+    expect(HEALTH_NOTE).toContain('和醫生一起決定');
+  });
+
   it('家庭和人際各有自己的回覆，問家庭不會談朋友圈', () => {
     const r = readingFromLabel(3, '不變')!;
     expect(topicReplies(r, '家庭', NOTES)![0].text).toBe(replies[2][0][4]);
@@ -70,10 +77,10 @@ describe('topicReplies', () => {
     for (const row of replies.flat()) expect(row[4]).not.toMatch(/圈子|同事|客戶/);
   });
 
-  it('解讀還沒載入時回傳 null；健康不用等', () => {
+  it('解讀還沒載入時回傳 null', () => {
     const r = readingFromLabel(3, '初九')!;
     expect(topicReplies(r, '工作', null)).toBeNull();
-    expect(topicReplies(r, '健康', null)).toHaveLength(1);
+    expect(topicReplies(r, '健康', null)).toBeNull();
   });
 });
 
@@ -113,6 +120,13 @@ describe('防錯', () => {
 
   it('不在這一卦的經文會被抓出來', () => {
     expect(unverifiedQuotes('爻辭說「飛龍在天，利見大人」。《繫辭》：「窮則變，變則通」', r, NOTES)).toEqual(['飛龍在天，利見大人', '窮則變，變則通']);
+  });
+
+  it('健康問題：正在發生的急症請人就醫，一般的取捨照常起卦', () => {
+    for (const q of ['突然胸口很痛怎麼辦', '爸爸半邊身體沒力', '一直喘不過氣']) expect(urgentHelp(q, '健康')).toContain('119');
+    for (const q of ['膝蓋要不要開刀', '中風後要不要換一家復健', '化療還要不要繼續', '要不要做健檢', '背痛要不要看中醫'])
+      expect(urgentHelp(q, '健康')).toBeNull();
+    expect(urgentHelp('工作壓力大到喘不過氣，要離職嗎', '工作')).toBeNull();
   });
 
   it('提到自己或別人有危險時給專線，一般問題不會誤觸', () => {

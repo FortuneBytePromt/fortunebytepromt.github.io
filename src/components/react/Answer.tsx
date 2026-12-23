@@ -1,6 +1,6 @@
 // 占卜結果的主要回答：該看哪一句 → 依主題回覆 → 配不配得上。數字起卦與大衍起卦共用。
 import { judge, type DayanReading, type Passage } from '../../lib/dayan';
-import { passageNote, topicReplies, type Notes } from '../../lib/answer';
+import { HEALTH_NOTE, passageNote, topicReplies, type Notes } from '../../lib/answer';
 
 export const guaHref = (num: number) => `/gua/${String(num).padStart(2, '0')}.html`;
 
@@ -73,11 +73,10 @@ export default function Answer({ reading: r, byNumbers, type, notes, failed }: P
               {x.text}
             </p>
           ))}
-          {type !== '健康' && (
-            <p className="muted small">
-              這是照上面的經文推出來的方向，不是保證。{type === '財運' && '重大的財務決定請先問過專業人士。'}
-            </p>
-          )}
+          <p className="muted small">
+            {type === '健康' ? HEALTH_NOTE : '這是照上面的經文推出來的方向，不是保證。'}
+            {type === '財運' && '重大的財務決定請先問過專業人士。'}
+          </p>
         </div>
       )}
 
