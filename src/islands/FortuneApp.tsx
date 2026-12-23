@@ -95,7 +95,7 @@ export default function FortuneApp() {
   function start(all: boolean) {
     setError('');
     setInfo('');
-    const urgent = urgentHelp(question);
+    const urgent = urgentHelp(question, questionType);
     setHelp(urgent);
     if (urgent) {
       setAsked(null);

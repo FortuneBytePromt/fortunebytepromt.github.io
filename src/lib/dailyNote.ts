@@ -14,7 +14,7 @@ export interface DailyNote {
   topics: Record<Topic, string>;
   /** 逐句解讀（yijing-reading.json）；爻由初爻到上爻，乾、坤多一筆用九／用六 */
   reading: { guaci: string; yao: string[] };
-  /** 依主題的回覆：第 0 筆是卦辭，之後由初爻到上爻（乾、坤多一筆用九／用六）；每筆依序為工作、感情、財運、學業、家庭、人際 */
+  /** 依主題的回覆：第 0 筆是卦辭，之後由初爻到上爻（乾、坤多一筆用九／用六）；每筆依序為工作、感情、財運、學業、家庭、人際、健康 */
   replies: string[][];
   /** 不分主題的提醒，順序同 replies */
   general: string[];
