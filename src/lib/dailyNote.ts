@@ -1,4 +1,4 @@
-// 每日一卦頁用的白話摘要。建置時由 src/content/gua/*.md 產生 /gua/note/<卦序>.json，
+// 每日一卦頁與大衍起卦結果用的白話摘要。建置時由 src/content/gua/*.md 產生 /gua/note/<卦序>.json，
 // 頁面只下載當天需要的兩卦，不必把 64 卦的內容都放進程式檔。
 export const TOPICS = ['感情', '工作', '財運'] as const;
 export type Topic = (typeof TOPICS)[number];
@@ -12,6 +12,8 @@ export interface DailyNote {
   yao: { plain: string; advice: string }[];
   /** 各主題的開頭重點 */
   topics: Record<Topic, string>;
+  /** 逐句解讀（yijing-reading.json）；爻由初爻到上爻，乾、坤多一筆用九／用六 */
+  reading: { guaci: string; yao: string[] };
 }
 
 export const dailyNoteUrl = (num: number) => `/gua/note/${String(num).padStart(2, '0')}.json`;

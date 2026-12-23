@@ -6,7 +6,8 @@ import { cleanAiText } from '../lib/ai';
 import { deleteRecord, guaNumFromKey, setFeedback, type DivinationRecord, type Feedback } from '../lib/records';
 import { clearCache, loadOlder, patchCached, readCache, syncMyRecords, type RecordCache } from '../lib/recordCache';
 import { getHexagram, guaciBody } from '../lib/iching';
-import { buildReviewPrompt, chatGptUrl } from '../lib/prompt';
+import { buildDayanPrompt, buildReviewPrompt, chatGptUrl } from '../lib/prompt';
+import { judge, readingFromLabel } from '../lib/dayan';
 import Glyph from '../components/react/Glyph';
 import FollowUpCard from './FollowUpCard';
 
@@ -136,23 +137,27 @@ export default function HistoryApp() {
           const changed = changedNum ? getHexagram(changedNum) : null;
           const yaoIdx = base ? base.yao.findIndex((y) => y.pos === r.yao) : -1;
           const yaoText = base && yaoIdx >= 0 ? base.yao[yaoIdx].text : '';
+          // 大衍起卦：沒有變爻或好幾個變爻（只有一個變爻時，和數字卦的顯示方式相同）
+          const multi = baseNum && yaoIdx < 0 ? readingFromLabel(baseNum, r.yao) : null;
           const time = r.time ? new Date(r.time).toLocaleString('zh-TW') : '';
           const reviewUrl =
             base &&
             chatGptUrl(
-              buildReviewPrompt({
-                question: r.question,
-                baseKey: r.baseGua,
-                guaci: base.guaci,
-                yaoPos: r.yao,
-                yaoText,
-                changedKey: r.changedGua,
-              }),
+              multi
+                ? buildDayanPrompt(multi, r.question)
+                : buildReviewPrompt({
+                    question: r.question,
+                    baseKey: r.baseGua,
+                    guaci: base.guaci,
+                    yaoPos: r.yao,
+                    yaoText,
+                    changedKey: r.changedGua,
+                  }),
             );
           return (
             <li key={r.id} className="card stack record" style={{ '--stack-gap': '12px' } as React.CSSProperties}>
               <div className="record-head">
-                {base && <Glyph num={base.num} changeIndex={yaoIdx >= 0 ? yaoIdx : undefined} size="sm" />}
+                {base && <Glyph num={base.num} changeIndex={multi ? multi.moving : yaoIdx >= 0 ? yaoIdx : undefined} size="sm" />}
                 <div className="stack" style={{ '--stack-gap': '4px', minWidth: 0 } as React.CSSProperties}>
                   <span className="muted small">
                     {r.questionType} · <time>{time}</time>
@@ -170,7 +175,7 @@ export default function HistoryApp() {
                   {base && (
                     <p className="small">
                       <a href={`/gua/${pad(base.num)}.html`}>{base.name}</a>（{r.yao}）
-                      {changed && (
+                      {changed && changedNum !== baseNum && (
                         <>
                           {' '}→ <a href={`/gua/${pad(changed.num)}.html`}>{changed.name}</a>
                         </>
@@ -181,7 +186,11 @@ export default function HistoryApp() {
               </div>
               {base && (
                 <p className="muted small">
-                  卦辭：{guaciBody(base)}　爻辭：{yaoText}
+                  {multi
+                    ? judge(multi)
+                        .main.map((p) => `${p.label}：${p.text}`)
+                        .join('　')
+                    : `卦辭：${guaciBody(base)}　爻辭：${yaoText}`}
                 </p>
               )}
               {openId === r.id && r.interpretation && (
