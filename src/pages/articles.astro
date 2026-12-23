@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import articlesData from '../data/articles.json';
 import { PALACES } from '../lib/palaces';
 import { POSTS, postPath } from '../lib/posts';
+import { YIZHUAN, YIZHUAN_INTRO, yizhuanPath } from '../lib/yijing';
 
 interface Article {
   id: string;
@@ -27,13 +28,21 @@ const sections = [
     id: 'learn',
     title: '易經內容深度學習',
     items: [
-      { href: '/gua/index.html', title: '六十四卦總覽', desc: '逐卦查閱卦辭與六爻爻辭。' },
+      { href: '/gua/index.html', title: '六十四卦總覽', desc: '逐卦查閱卦辭、彖傳、象傳與六爻，附白話和解讀。' },
       ...byGroup('learn'),
       ...PALACES.map((p) => ({
         href: `/${p.id}.html`,
         title: `易經六十四卦詳解：${p.palace}宮八卦`,
         desc: `京房八宮的${p.palace}宮，附卦辭與六爻爻辭。`,
       })),
+    ],
+  },
+  {
+    id: 'yizhuan',
+    title: '易傳解讀',
+    items: [
+      { href: '/yizhuan/index.html', title: '易傳解讀總覽', desc: '十翼是什麼、各篇在哪裡、怎麼讀。' },
+      ...YIZHUAN.map((b) => ({ href: yizhuanPath(b.slug), title: b.name, desc: YIZHUAN_INTRO[b.slug] })),
     ],
   },
   {

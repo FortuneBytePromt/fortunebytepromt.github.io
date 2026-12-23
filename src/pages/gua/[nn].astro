@@ -6,6 +6,7 @@ import { HEXAGRAMS, getHexagram, guaciBody } from '../../lib/iching';
 import { palaceOf } from '../../lib/palaces';
 import { guaNote } from '../../lib/guaNotes';
 import { relationsOf } from '../../lib/relations';
+import { READING_DATE, guaReading } from '../../lib/yijing';
 import { SITE } from '../../config';
 
 export function getStaticPaths() {
@@ -24,6 +25,7 @@ const path = `/gua/${nn}.html`;
 
 const note = guaNote(num);
 const rel = relationsOf(num);
+const reading = guaReading(num);
 
 const title = note?.title ?? `第${num}卦 ${h.name} — 卦辭與六爻爻辭`;
 const description = note?.description ?? `第${num}卦${h.name}：${body}查看${h.name}的卦辭與六爻爻辭原文，屬京房八宮${palace.palace}宮${stage}卦。`.slice(0, 150);
@@ -33,7 +35,7 @@ const jsonLd: Record<string, unknown>[] = [
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: note?.title ?? `第${num}卦 ${h.name}`,
-    ...(note ? { datePublished: note.date, dateModified: note.date } : {}),
+    ...(note ? { datePublished: note.date, dateModified: READING_DATE } : {}),
     description,
     inLanguage: 'zh-Hant',
     mainEntityOfPage: SITE.url + path,
@@ -87,10 +89,13 @@ if (note) {
       </div>
     </header>
 
+    <p class="body overview">{reading.overview}</p>
+
     <section class="stack" style="--stack-gap: 16px" aria-labelledby="guaci">
       <h2 id="guaci" class="section-title">卦辭</h2>
       <p class="card guaci">{body}</p>
       {note && <p class="body"><strong>白話：</strong>{note.guaci}</p>}
+      <p class="body"><strong>解讀：</strong>{reading.guaci}</p>
     </section>
 
     {
@@ -101,8 +106,16 @@ if (note) {
       )
     }
 
+    <section class="stack" style="--stack-gap: 16px" aria-labelledby="tuan">
+      <h2 id="tuan" class="section-title">彖傳與大象</h2>
+      <blockquote class="classic"><span class="classic-label">彖曰</span>{reading.tuan.text}</blockquote>
+      <p class="body"><strong>解讀：</strong>{reading.tuan.reading}</p>
+      <blockquote class="classic"><span class="classic-label">象曰</span>{reading.xiang.text}</blockquote>
+      <p class="body"><strong>解讀：</strong>{reading.xiang.reading}</p>
+    </section>
+
     <section class="stack" style="--stack-gap: 16px" aria-labelledby="yao">
-      <h2 id="yao" class="section-title">{note ? '六爻爻辭、小象與白話' : '六爻爻辭與小象'}</h2>
+      <h2 id="yao" class="section-title">六爻爻辭、小象與解讀</h2>
       <ol class="yao-list">
         {
           [...h.yao, ...(h.yong ? [h.yong] : [])].map((y, i) => (
@@ -111,10 +124,11 @@ if (note) {
               <span class="yao-body">
                 <span>{y.text}</span>
                 <span class="yao-xiang">象曰：{y.xiang}</span>
+                {note?.yao[i] && <span class="yao-plain"><strong>白話：</strong>{note.yao[i].plain}</span>}
+                <span class="yao-plain"><strong>解讀：</strong>{reading.yao[i]}</span>
                 {note?.yao[i] && (
                   <>
-                    <span class="yao-plain"><strong>白話：</strong>{note.yao[i].plain}</span>
-                    <span>{note.yao[i].advice}</span>
+                    <span class="yao-plain"><strong>提醒：</strong>{note.yao[i].advice}</span>
                     <span class="yao-xiang">
                       此爻變動，之卦為<a href={`/gua/${pad(rel.changed[i].num)}.html`}>{rel.changed[i].name}</a>
                     </span>
@@ -129,6 +143,25 @@ if (note) {
         爻由下而上排列：初爻在最下，上爻在最上。「象曰」為〈小象傳〉，是《易傳》對各爻的解說，可幫助判斷爻辭的吉凶方向。
       </p>
     </section>
+
+    {
+      reading.wenyan && (
+        <section class="stack" style="--stack-gap: 16px" aria-labelledby="wenyan">
+          <h2 id="wenyan" class="section-title">文言</h2>
+          <p class="muted note">〈文言傳〉只有乾、坤兩卦有，把卦辭和爻辭再細講一遍。</p>
+          {reading.wenyan.map((w) => (
+            <>
+              <blockquote class="classic">
+                {w.text.map((line) => (
+                  <p>{line}</p>
+                ))}
+              </blockquote>
+              <p class="body"><strong>解讀：</strong>{w.reading}</p>
+            </>
+          ))}
+        </section>
+      )
+    }
 
     {
       note && (
@@ -156,7 +189,10 @@ if (note) {
     <section class="card card-lg stack" style="--stack-gap: 16px" aria-labelledby="about">
       <h2 id="about" class="section-title">關於「{h.name}」</h2>
       <p class="body">
-        {h.name}是易經六十四卦中的第 {num} 卦，在京房八宮中屬於<a href={`/${palace.id}.html`}>{palace.palace}宮</a>的{stage}卦。以上為其卦辭與六爻爻辭原文，可作為占得此卦時的解讀依據。
+        {h.name}是易經六十四卦中的第 {num} 卦，在京房八宮中屬於<a href={`/${palace.id}.html`}>{palace.palace}宮</a>的{stage}卦。以上附卦辭、彖傳、大象與六爻的原文和解讀，可作為占得此卦時的依據。
+      </p>
+      <p class="body">
+        想知道六十四卦為什麼這樣排、八卦各代表什麼，可以接著讀<a href="/yizhuan/index.html">《易傳》解讀</a>。
       </p>
       <div class="btn-row">
         <a href="/fortune.html" class="btn btn-primary">用易經數字卦為我占卜</a>
@@ -234,7 +270,30 @@ if (note) {
   }
   .yao-plain {
     margin-top: 6px;
+  }
+  .yao-plain strong,
+  .body strong {
     color: var(--text);
+  }
+  .overview {
+    font-size: 17px;
+  }
+  .classic {
+    margin: 0;
+    padding-left: 16px;
+    border-left: 3px solid var(--gold);
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.9;
+    color: var(--text);
+  }
+  .classic + .body {
+    margin-bottom: 12px;
+  }
+  .classic-label {
+    color: var(--gold-strong);
+    font-weight: 700;
+    margin-right: 10px;
   }
   .related {
     margin: 0;
@@ -258,6 +317,7 @@ if (note) {
   }
   .body {
     color: var(--body);
+    line-height: 1.9;
   }
   .pager {
     display: flex;
