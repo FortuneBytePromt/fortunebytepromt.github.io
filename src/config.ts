@@ -43,6 +43,7 @@ export const NAV: NavItem[] = [
 ];
 
 export const FOOTER_NAV: NavItem[] = [
+  { href: '/phone.html', label: '放進手機' },
   { href: '/about.html', label: '關於與方法' },
   { href: '/books.html', label: '學習資源' },
   { href: '/articles/guide.html', label: '使用指南' },

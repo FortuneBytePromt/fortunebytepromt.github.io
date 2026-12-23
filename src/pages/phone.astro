@@ -1,0 +1,293 @@
+---
+// 每日一卦放進手機：行事曆訂閱與加到主畫面的教學。不執行 JS 也看得到兩種手機的步驟。
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config';
+import { taipeiDate } from '../lib/daily';
+import { googleReminderUrl } from '../lib/phone';
+
+const icsUrl = `${SITE.url}/daily.ics`;
+const webcalUrl = icsUrl.replace(/^https:/, 'webcal:');
+const googleAddUrl = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcalUrl)}`;
+
+const faq = [
+  {
+    q: '要付費或登入嗎？',
+    a: '都不用。行事曆訂閱和加到主畫面都是免費的，也不需要註冊帳號。',
+  },
+  {
+    q: '訂閱行事曆會看到我的其他行程嗎？',
+    a: '不會。訂閱是單向的，你的手機來讀我們公開的每日一卦，我們讀不到你的行事曆。',
+  },
+  {
+    q: '不想看了，怎麼取消？',
+    a: '行事曆在行事曆 App 裡刪除「每日一卦」這個訂閱就好；主畫面的圖示長按後移除即可。',
+  },
+  {
+    q: '行事曆裡的卦和網站上的一樣嗎？',
+    a: '一樣。兩邊都用台灣日期算出來，同一天每個人看到的都是同一卦。',
+  },
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="把每日一卦放進手機"
+  description="免費訂閱每日一卦行事曆，或把 FortuneByte 加到 iPhone、Android 手機的主畫面。不用下載 App，也不用登入。"
+  path="/phone.html"
+  jsonLd={jsonLd}
+  active="/daily.html"
+>
+  <div class="container container-narrow section stack" style="--stack-gap: 32px">
+    <header class="stack" style="--stack-gap: 12px">
+      <p class="eyebrow">每日一卦</p>
+      <h1 class="page-title">把每日一卦放進手機</h1>
+      <p class="lead">不用下載 App，也不用登入。想每天自動看到，就訂閱行事曆；想隨時點開，就加到主畫面。</p>
+    </header>
+
+    <p id="in-app" class="notice" hidden>
+      你正在 <span id="in-app-name"></span> 裡面看這一頁，這裡沒辦法安裝。請從右上角或右下角的選單選「用瀏覽器開啟」，或
+      <button type="button" class="link-btn" data-copy={`${SITE.url}/phone.html`}>複製這頁的網址</button>
+      ，貼到 Safari 或 Chrome。
+    </p>
+    <p id="installed" class="notice" hidden>你已經從主畫面開啟 FortuneByte，加到主畫面這一步完成了。</p>
+
+    <details class="card card-lg device" data-device="ios" open>
+      <summary><h2 class="section-title">iPhone、iPad</h2></summary>
+      <section class="stack way">
+        <h3>每天出現在行事曆</h3>
+        <ol>
+          <li>點下面的「訂閱行事曆」。</li>
+          <li>行事曆 App 會問你要不要訂閱，照畫面確認加入。</li>
+          <li>之後每天的行程最上面會有當天的卦，點進去就是白話提醒。</li>
+        </ol>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={webcalUrl} data-track="calendar_subscribe" data-method="ios">訂閱行事曆</a>
+        </div>
+      </section>
+      <section class="stack way">
+        <h3>加到主畫面</h3>
+        <ol>
+          <li>用 Safari 開啟這個網站。</li>
+          <li>點「分享」。如果沒看到，先點網址列旁的「⋯」。</li>
+          <li>往下滑，選「加入主畫面」。</li>
+          <li>看到「打開為網頁 App」就保持開啟，再點「加入」。</li>
+        </ol>
+      </section>
+    </details>
+
+    <details class="card card-lg device" data-device="android" open>
+      <summary><h2 class="section-title">Android 手機</h2></summary>
+      <section class="stack way">
+        <h3>加到主畫面</h3>
+        <div id="install-row" class="btn-row" hidden>
+          <button type="button" id="install" class="btn btn-primary">安裝到主畫面</button>
+        </div>
+        <ol>
+          <li>用 Chrome 開啟這個網站。</li>
+          <li>點右上角的「⋮」選單。</li>
+          <li>選「加到主畫面」或「安裝應用程式」，再照畫面確認。</li>
+        </ol>
+        <p class="muted small">裝好後長按圖示，可以直接選「今日一卦」。</p>
+      </section>
+      <section class="stack way">
+        <h3>每天早上 8 點提醒</h3>
+        <p>在 Google 日曆加一個每天重複的提醒，點開就能連到今日一卦。</p>
+        <div class="btn-row">
+          <a
+            id="reminder"
+            class="btn"
+            href={googleReminderUrl(taipeiDate())}
+            target="_blank"
+            rel="noopener"
+            data-track="calendar_subscribe"
+            data-method="google_reminder">加入每天提醒</a
+          >
+        </div>
+      </section>
+      <section class="stack way">
+        <h3>每天的卦直接出現在 Google 日曆</h3>
+        <p>
+          Google 規定訂閱要在電腦的瀏覽器做，手機 App 不行。用電腦開啟這一頁，照下面「電腦」的步驟訂閱一次，之後同一個帳號的手機也看得到。
+        </p>
+      </section>
+    </details>
+
+    <details class="card card-lg device" data-device="other" open>
+      <summary><h2 class="section-title">電腦</h2></summary>
+      <section class="stack way">
+        <h3>訂閱到 Google 日曆</h3>
+        <ol>
+          <li>點「用 Google 日曆訂閱」，登入後確認新增。</li>
+          <li>
+            如果沒有跳出確認，在 Google 日曆左側「其他日曆」旁點「＋」，選「加入日曆網址」，貼上訂閱網址。
+          </li>
+        </ol>
+        <div class="btn-row">
+          <a
+            class="btn btn-primary"
+            href={googleAddUrl}
+            target="_blank"
+            rel="noopener"
+            data-track="calendar_subscribe"
+            data-method="google">用 Google 日曆訂閱</a
+          >
+          <button type="button" class="btn" data-copy={icsUrl} data-track="calendar_subscribe" data-method="copy"
+            >複製訂閱網址</button
+          >
+        </div>
+        <p class="muted small ics-url">{icsUrl}</p>
+        <p class="muted small">Outlook 和 Mac 的行事曆也可以用這個網址訂閱。</p>
+      </section>
+    </details>
+
+    <p id="phone-info" class="muted small" aria-live="polite"></p>
+
+    <section class="stack" style="--stack-gap: 12px" aria-labelledby="faq">
+      <h2 id="faq" class="section-title">常見問題</h2>
+      {
+        faq.map((f) => (
+          <details class="card faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </section>
+
+    <div class="btn-row">
+      <a class="btn" href="/daily.html">看今日一卦</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { taipeiDate } from '../lib/daily';
+  import { detectPlatform, googleReminderUrl, inAppBrowser } from '../lib/phone';
+
+  interface InstallPromptEvent extends Event {
+    prompt(): Promise<void>;
+    userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+  }
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const info = $('phone-info');
+
+  function track(name: string, params: Record<string, string> = {}) {
+    (window as { gtag?: (...args: unknown[]) => void }).gtag?.('event', name, params);
+  }
+
+  // 自己的裝置排最前面並展開，其他收合
+  const platform = detectPlatform(navigator.userAgent, navigator.maxTouchPoints);
+  const devices = [...document.querySelectorAll<HTMLDetailsElement>('.device')];
+  const mine = devices.find((d) => d.dataset.device === platform)!;
+  if (mine !== devices[0]) devices[0].before(mine);
+  for (const d of devices) d.open = d === mine;
+
+  const app = inAppBrowser(navigator.userAgent);
+  if (app) {
+    $('in-app-name').textContent = app;
+    $('in-app').hidden = false;
+  }
+
+  const standalone =
+    matchMedia('(display-mode: standalone)').matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true;
+  if (standalone) $('installed').hidden = false;
+
+  $<HTMLAnchorElement>('reminder').href = googleReminderUrl(taipeiDate());
+
+  // Chrome、Edge、三星瀏覽器可以直接跳出安裝視窗；iPhone 沒有這個功能，只能照步驟做
+  let installEvent: InstallPromptEvent | null = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    installEvent = e as InstallPromptEvent;
+    $('install-row').hidden = false;
+  });
+  $('install').addEventListener('click', async () => {
+    if (!installEvent) return;
+    const event = installEvent;
+    installEvent = null; // 每個事件只能用一次
+    $('install-row').hidden = true;
+    await event.prompt();
+    await event.userChoice;
+  });
+  window.addEventListener('appinstalled', () => {
+    info.textContent = '已安裝，到主畫面找 FortuneByte 的圖示。';
+    track('pwa_install');
+  });
+
+  document.addEventListener('click', async (e) => {
+    const el = (e.target as Element).closest<HTMLElement>('[data-copy], [data-track]');
+    if (!el) return;
+    if (el.dataset.track) track(el.dataset.track, { method: el.dataset.method ?? '' });
+    const url = el.dataset.copy;
+    if (!url) return;
+    try {
+      await navigator.clipboard.writeText(url);
+      info.textContent = `已複製：${url}`;
+    } catch {
+      window.prompt('請複製這個網址：', url);
+    }
+  });
+</script>
+
+<style>
+  .device summary {
+    cursor: pointer;
+  }
+  .device summary h2 {
+    display: inline;
+  }
+  .way {
+    --stack-gap: 12px;
+    margin-top: 24px;
+    color: var(--body);
+  }
+  .way + .way {
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .way h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--text);
+  }
+  .way ol {
+    margin: 0;
+    padding-left: 1.5em;
+  }
+  .way li + li {
+    margin-top: 6px;
+  }
+  .ics-url {
+    overflow-wrap: anywhere;
+  }
+  .link-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .faq-item p {
+    margin-top: 10px;
+    color: var(--body);
+    line-height: 1.9;
+  }
+</style>
