@@ -1,64 +1,161 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-// 內容沿用舊站。舊站的「→ 觀看課程」等連結皆為空連結（href="#"），此處先不放連結；取得正確網址後填入 url。
-const resources: { title: string; desc: string; tags: string[]; url?: string }[] = [
+interface Resource {
+  title: string;
+  url: string;
+  tags: string[];
+  desc: string;
+  fit: string;
+  tip: string;
+}
+
+// 連結與課程資訊於 2026-12-23 逐一開啟確認
+const resources: Resource[] = [
   {
-    title: '傅佩榮老師 — 周易哲學（台大開放式課程）',
-    desc: '台大開放式課程中的周易哲學，由傅佩榮老師主講，深入淺出地講解易經的哲學思想，適合初學者建立系統認識。',
-    tags: ['線上課程', 'YouTube', '免費'],
+    title: '傅佩榮「周易哲學」（臺大開放式課程）',
+    url: 'https://ocw.aca.ntu.edu.tw/courses/103S201',
+    tags: ['線上課程', '免費', '入門'],
+    desc: '傅佩榮教授在臺大哲學系開設的課程，授課時間是 2015 年，共 15 講影片，附 14 份講義。課程挑選乾、坤等幾個卦說明，也講〈繫辭傳〉的哲學思想。',
+    fit: '想先弄懂《易經》在講什麼，還不急著占卜的人。',
+    tip: '它不會逐一講完六十四卦。先看前兩三講建立概念，再依興趣選卦來聽。',
   },
   {
-    title: '傅佩榮老師 — 64爻詳細解說',
-    desc: '傅佩榮老師在 YouTube 頻道上針對 64 爻進行的完整解說，適合想要深入理解每一卦意涵的學習者。',
-    tags: ['YouTube 頻道', '進階學習'],
+    title: '傅佩榮《易經新詮》（YouTube 國學官方頻道）',
+    url: 'https://www.youtube.com/playlist?list=PLvh1kerK7Rlvnq6GDNfgSIpFDE6d3FuY4',
+    tags: ['影片', '免費', '逐爻講解'],
+    desc: '傅佩榮在台灣授課的錄影，頻道說明總長約 42 小時，逐一講解六十四卦、三百八十四爻與《易傳》。每卦拆成幾段短片，方便單獨查看。',
+    fit: '占到某一卦，想聽人把六爻從頭講一遍的人。',
+    tip: 'YouTube 上有不少他人轉載的版本，認明「傅佩榮國學官方頻道」。',
   },
   {
-    title: '易學網 — 64爻文字解說',
-    desc: '提供完整的 64 爻文字解說，內容詳實，是查閱卦辭爻辭的好參考資源。',
-    tags: ['網站資源', '文字解說'],
+    title: '易學網（原文與白話註解）',
+    url: 'https://www.eee-learning.com/article/571',
+    tags: ['網站', '免費', '查原文'],
+    desc: '整理《周易》全文，包含六十四卦的卦辭、爻辭，以及〈繫辭〉、〈說卦〉、〈序卦〉、〈雜卦〉等傳文。站上另有白話註解《易經今解》，和寫得更深入、仍在撰寫中的《周易全解》。',
+    fit: '需要查原文，或想比較不同註解的人。',
+    tip: '註解是站長個人的研究，和其他書的說法不同很正常，可以把原文放在旁邊對照。',
   },
   {
-    title: '王溢嘉《易經 101》',
-    desc: '以現代角度詮釋易經的入門書籍，語言平易近人，讓讀者更容易理解易經智慧在生活中的應用。',
-    tags: ['書籍', '入門推薦'],
+    title: '王溢嘉《易經 101：文化八卦的當代解碼》',
+    url: 'https://www.eslite.com/product/10072302132682740912003',
+    tags: ['書籍', '現代觀點'],
+    desc: '有鹿文化出版，用 101 篇短文，從科學、歷史、思維、生活等角度重新看《易經》，也挑戰不少傳統說法。它不是逐卦解釋的工具書。',
+    fit: '對《易經》好奇，但對傳統註解提不起興趣的人。',
+    tip: '書中有一個角度專談情色，部分解讀和傳統差距很大。建議先知道傳統怎麼說，再讀會更有意思。',
+  },
+];
+
+const faq = [
+  {
+    q: '完全沒有基礎，應該先看書還是先看影片？',
+    a: '先看影片比較輕鬆。聽臺大課程的前兩三講，知道卦、爻、卦辭、爻辭各是什麼，再去看書或查原文，會順很多。',
+  },
+  {
+    q: '每個人對同一句爻辭的解釋都不同，要相信誰？',
+    a: '爻辭本來就很短，留下很多解釋空間。可以先看原文，再看小象怎麼說，最後比較兩三家的註解。如果某個說法在原文裡找不到根據，就先保留。',
+  },
+  {
+    q: '學占卜一定要讀完整本《易經》嗎？',
+    a: '不用。占到哪一卦就讀哪一卦，累積起來也很快。想有系統地讀，可以依通行本的順序，兩卦兩卦一起看。',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
   },
 ];
 ---
 
 <BaseLayout
-  title="易經推薦書籍與學習資源"
-  description="易經學習資源推薦：傅佩榮周易哲學課程、64爻解說、易學網與《易經 101》，從入門到進階。"
+  title="易經推薦書籍與學習資源：入門怎麼選"
+  description="整理四個易經學習資源：臺大周易哲學課程、傅佩榮《易經新詮》影片、易學網與《易經 101》，說明各自適合誰、怎麼用，並附四週入門安排。"
   path="/books.html"
+  jsonLd={jsonLd}
 >
   <div class="container container-narrow section stack" style="--stack-gap: 40px">
     <header class="stack" style="--stack-gap: 12px">
       <p class="eyebrow">學習資源</p>
       <h1 class="page-title">易經推薦書籍與學習資源</h1>
-      <p class="lead">精選易經相關的課程、書籍與網站，無論初學或深造，都能找到合適的起點。</p>
+      <p class="lead">
+        學易經的資料很多，難的是不知道先看哪一個。這裡只列四個，各自說明適合誰、怎麼用，以及要留意的地方。
+      </p>
     </header>
 
-    <ul class="resources">
+    <section class="stack" style="--stack-gap: 12px" aria-labelledby="choose">
+      <h2 id="choose" class="section-title">先看你想做什麼</h2>
+      <ul class="prose">
+        <li><strong>想知道易經在講什麼：</strong>從臺大「周易哲學」開始。</li>
+        <li><strong>占到一卦想深入了解：</strong>看《易經新詮》裡那一卦的影片，搭配本站的<a href="/gua/index.html">卦頁白話</a>。</li>
+        <li><strong>想查原文、比較註解：</strong>用易學網。</li>
+        <li><strong>想看不一樣的觀點：</strong>讀《易經 101》。</li>
+      </ul>
+    </section>
+
+    <section class="stack" style="--stack-gap: 16px" aria-labelledby="list">
+      <h2 id="list" class="section-title">四個學習資源</h2>
+      <ul class="resources">
+        {
+          resources.map((r) => (
+            <li class="card stack" style="--stack-gap: 12px">
+              <h3 class="card-title">
+                <a href={r.url} rel="noopener" target="_blank">{r.title}</a>
+              </h3>
+              <p class="res-text">{r.desc}</p>
+              <p class="res-text"><strong>適合：</strong>{r.fit}</p>
+              <p class="res-text"><strong>留意：</strong>{r.tip}</p>
+              <div class="tags">
+                {r.tags.map((t) => (
+                  <span class="tag">{t}</span>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="muted">以上都不是業配，連結也沒有分潤。課程內容與書籍供應可能變動，請以各網站為準。</p>
+    </section>
+
+    <section class="stack prose" style="--stack-gap: 12px" aria-labelledby="plan">
+      <h2 id="plan" class="section-title">四週入門安排</h2>
+      <p>每天約二十分鐘，不需要背誦。</p>
+      <ol>
+        <li><strong>第一週，認識八卦。</strong>記住乾天、坤地、震雷、巽風、坎水、離火、艮山、兌澤，再看<a href="/Y_0001.html">六十四卦對照表</a>，了解上下兩卦怎麼組合。</li>
+        <li><strong>第二週，學會起卦。</strong>跟著<a href="/articles/how-to-cast-number-hexagram.html">數字卦教學</a>，用紙筆算一次，再用<a href="/fortune.html">占卜頁</a>核對。</li>
+        <li><strong>第三週，成對讀卦。</strong>從乾坤、泰否、損益、既濟未濟這四對開始，參考<a href="/F_0002.html">六十四卦的排列順序</a>。</li>
+        <li><strong>第四週，開始做紀錄。</strong>每天看<a href="/daily.html">每日一卦</a>，寫下一句自己的理解，晚上再回頭看看。</li>
+      </ol>
+    </section>
+
+    <section class="stack prose" style="--stack-gap: 12px" aria-labelledby="tips">
+      <h2 id="tips" class="section-title">讀註解時，分清楚三層</h2>
+      <ul>
+        <li><strong>經：</strong>卦辭和爻辭，最早的文字，通常只有短短幾句。</li>
+        <li><strong>傳：</strong>〈彖傳〉、〈象傳〉、〈繫辭傳〉等，是後來對經的解釋。</li>
+        <li><strong>後人的註解：</strong>歷代學者與現代作者的說法，包括本站的白話。</li>
+      </ul>
+      <p>
+        越往下，個人的看法越多。看到一個很肯定的說法，可以先問它出自哪一層。這也是本站卦頁會把原文、小象和白話分開放的原因。
+      </p>
+    </section>
+
+    <section class="stack" style="--stack-gap: 16px" aria-labelledby="faq">
+      <h2 id="faq" class="section-title">常見問題</h2>
       {
-        resources.map((r) => (
-          <li class="card stack" style="--stack-gap: 12px">
-            <h2 class="card-title">{r.url ? <a href={r.url} rel="noopener" target="_blank">{r.title}</a> : r.title}</h2>
-            <p class="card-desc">{r.desc}</p>
-            <div class="tags">
-              {r.tags.map((t) => (
-                <span class="tag">{t}</span>
-              ))}
-            </div>
-          </li>
+        faq.map((f) => (
+          <details class="card faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
         ))
       }
-    </ul>
-
-    <section class="card card-lg stack" style="--stack-gap: 12px" aria-labelledby="tips">
-      <h2 id="tips" class="section-title">學習建議</h2>
-      <p class="muted">
-        建議從台大開放式課程開始，建立基礎概念後再依個人興趣選擇深入方向。傅佩榮老師的講解特別適合初學者；若想系統性入門，王溢嘉的《易經 101》是很好的起點。進階後可搭配易學網的文字資料，對照本站的<a href="/gua/index.html">六十四卦</a>與占卜結果進行自我驗證。
-      </p>
     </section>
   </div>
 </BaseLayout>
@@ -75,9 +172,24 @@ const resources: { title: string; desc: string; tags: string[]; url?: string }[]
   .card-title {
     font-family: var(--font-serif);
   }
+  .res-text {
+    color: var(--body);
+    line-height: 1.9;
+  }
   .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+  }
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .faq-item p {
+    margin-top: 10px;
+    color: var(--body);
+    line-height: 1.9;
   }
 </style>
