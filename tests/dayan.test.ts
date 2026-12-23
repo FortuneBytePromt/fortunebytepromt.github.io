@@ -12,7 +12,7 @@ import {
   type LineNumber,
 } from '../src/lib/dayan';
 import { HEXAGRAMS, castByNumbers, linesOf } from '../src/lib/iching';
-import { buildDayanPrompt, dayanPayload } from '../src/lib/prompt';
+import { dayanPayload } from '../src/lib/prompt';
 import { streamInterpretation } from '../src/lib/ai';
 import {
   ORIGIN,
@@ -184,14 +184,6 @@ describe('提示詞與 AI 資料', () => {
       const p = dayanPayload(r, '工作', '問題');
       for (const [k, max] of Object.entries(LIMITS)) expect(p[k as keyof typeof p].length, `${k} ${movingLabel(r)}`).toBeLessThanOrEqual(max);
       for (const m of judge(r).main) expect(p.guaCi + p.yaoText).toContain(m.text);
-    }
-  });
-
-  it('複製用的提示詞含本卦、變爻、該看的句子與問題', () => {
-    for (const r of ALL.filter((_, i) => i % 7 === 0)) {
-      const text = buildDayanPrompt(r, '要不要換工作');
-      for (const s of [r.base.key, movingLabel(r), '要不要換工作', ...judge(r).main.map((m) => m.text)]) expect(text).toContain(s);
-      expect(text).not.toMatch(/undefined|\[object/);
     }
   });
 });

@@ -853,6 +853,21 @@ details summary {
 .passage strong {
   color: var(--text);
 }
+.topic-reply {
+  background: var(--surface-2, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.topic-reply p {
+  color: var(--text);
+}
+.topic-reply p.muted {
+  color: var(--muted);
+}
 .briefs {
   margin: 8px 0 0;
   padding-left: 1.2em;

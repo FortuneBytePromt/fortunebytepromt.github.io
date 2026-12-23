@@ -6,7 +6,8 @@ import { cleanAiText } from '../lib/ai';
 import { deleteRecord, guaNumFromKey, setFeedback, type DivinationRecord, type Feedback } from '../lib/records';
 import { clearCache, loadOlder, patchCached, readCache, syncMyRecords, type RecordCache } from '../lib/recordCache';
 import { getHexagram, guaciBody } from '../lib/iching';
-import { buildDayanPrompt, buildReviewPrompt, chatGptUrl } from '../lib/prompt';
+import { chatGptUrl } from '../lib/prompt';
+import { askPrompt } from '../lib/answer';
 import { judge, readingFromLabel } from '../lib/dayan';
 import Glyph from '../components/react/Glyph';
 import FollowUpCard from './FollowUpCard';
@@ -137,23 +138,11 @@ export default function HistoryApp() {
           const changed = changedNum ? getHexagram(changedNum) : null;
           const yaoIdx = base ? base.yao.findIndex((y) => y.pos === r.yao) : -1;
           const yaoText = base && yaoIdx >= 0 ? base.yao[yaoIdx].text : '';
+          const cast = baseNum ? readingFromLabel(baseNum, r.yao) : null;
           // 大衍起卦：沒有變爻或好幾個變爻（只有一個變爻時，和數字卦的顯示方式相同）
-          const multi = baseNum && yaoIdx < 0 ? readingFromLabel(baseNum, r.yao) : null;
+          const multi = yaoIdx < 0 ? cast : null;
           const time = r.time ? new Date(r.time).toLocaleString('zh-TW') : '';
-          const reviewUrl =
-            base &&
-            chatGptUrl(
-              multi
-                ? buildDayanPrompt(multi, r.question)
-                : buildReviewPrompt({
-                    question: r.question,
-                    baseKey: r.baseGua,
-                    guaci: base.guaci,
-                    yaoPos: r.yao,
-                    yaoText,
-                    changedKey: r.changedGua,
-                  }),
-            );
+          const reviewUrl = cast && chatGptUrl(askPrompt(cast, r.questionType, r.question, null));
           return (
             <li key={r.id} className="card stack record" style={{ '--stack-gap': '12px' } as React.CSSProperties}>
               <div className="record-head">

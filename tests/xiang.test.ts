@@ -1,7 +1,7 @@
 // 〈小象傳〉資料完整性。文字來源與三方校勘紀錄見 tools/xiang/README.md。
 import { describe, expect, it } from 'vitest';
 import { HEXAGRAMS, getHexagram } from '../src/lib/iching';
-import { buildPrompt } from '../src/lib/prompt';
+import { workerPayload } from '../src/lib/prompt';
 import { castByNumbers } from '../src/lib/iching';
 
 // 常見「只有簡體才用」的字；系、丑、愿、云、济 是原始來源繁簡轉換殘留、已校正過的字
@@ -42,8 +42,8 @@ describe('小象傳', () => {
     expect(x(44, 0)).toBe('繫于金柅，柔道牽也。'); // 姤初六：來源 A 簡體殘留「系」
   });
 
-  it('ChatGPT 提示詞帶入變爻小象', () => {
+  it('給 AI 的資料帶入變爻小象', () => {
     const r = castByNumbers(106, 110, 104); // 節九二
-    expect(buildPrompt(r, '測試')).toContain('小象：不出門庭凶，失時極也。');
+    expect(workerPayload(r, '工作', '測試').yaoXiang).toBe('不出門庭凶，失時極也。');
   });
 });
