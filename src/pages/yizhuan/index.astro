@@ -1,0 +1,59 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { READING_DATE, YIZHUAN, YIZHUAN_EDITS, YIZHUAN_INTRO, yizhuanPath } from '../../lib/yijing';
+---
+
+<ArticleLayout
+  title="易傳解讀：繫辭、說卦、序卦、雜卦全文與白話"
+  description="《易傳》繫辭上傳、繫辭下傳、說卦傳、序卦傳、雜卦傳全文，逐段附白話與解讀；彖傳、象傳、文言收在各卦的頁面裡。"
+  path="/yizhuan/index.html"
+  eyebrow="易傳解讀"
+  date={READING_DATE}
+>
+  <p class="lead">《易傳》又叫十翼，是最早解釋《易經》的十篇文章。這裡逐段附上白話與解讀。</p>
+
+  <div class="grid-cards">
+    {
+      YIZHUAN.map((b) => (
+        <a href={yizhuanPath(b.slug)} class="card">
+          <span class="card-title">{b.name}</span>
+          <span class="card-desc">{YIZHUAN_INTRO[b.slug]}</span>
+        </a>
+      ))
+    }
+  </div>
+
+  <div class="prose">
+    <h2>其餘五篇在哪裡</h2>
+    <p>
+      彖傳上下、象傳上下和文言，都是跟著卦走的，放在<a href="/gua/index.html">六十四卦</a>各卦的頁面裡：卦辭、彖傳、大象、六爻爻辭和小象，每一句都附解讀。文言只有<a
+        href="/gua/01.html#wenyan">乾卦</a
+      >和<a href="/gua/02.html#wenyan">坤卦</a>有。
+    </p>
+
+    <h2>怎麼讀</h2>
+    <ul>
+      <li><strong>原文</strong>：全文照錄。較長的章分成幾段來講。</li>
+      <li><strong>白話</strong>：字面上在說什麼。</li>
+      <li><strong>解讀</strong>：這段話的道理，直接講一種看法，不逐條列出各家說法。</li>
+    </ul>
+    <p>
+      解讀以前，先讀過漢唐各家、王弼與韓康伯、程頤、蘇軾、朱熹、來知德的註，拿來當參考。程頤沒有註繫辭以後的這幾篇。前人想過的事很多，這裡的看法有些會和他們相合。大衍之數怎麼來、雜卦最後八卦為什麼不成對，到今天也沒有定論。
+    </p>
+
+    <h2>底本與改字</h2>
+    <p>原文取自維基文庫的《周易》。下面這些字，照多數古註所用的本子改過：</p>
+    <p class="edits">
+      {YIZHUAN_EDITS.map(([a, b], i) => `${i ? '；' : ''}${a}→${b || '（刪）'}`).join('')}。
+    </p>
+  </div>
+
+  <a slot="foot" href="/gua/index.html">六十四卦總覽 →</a>
+</ArticleLayout>
+
+<style>
+  .edits {
+    font-size: 15px;
+    color: var(--muted);
+  }
+</style>

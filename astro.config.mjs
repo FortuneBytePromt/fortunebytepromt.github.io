@@ -8,7 +8,7 @@ import sitemap from '@astrojs/sitemap';
 // 不應出現在搜尋結果的功能頁（需登入、後台、離線頁）
 const NOINDEX = /\/(admin|history|login|register|offline)\.html$/;
 // 以 src/pages/<dir>/index.astro 輸出的路由
-const DIR_INDEXES = new Set(['/gua']);
+const DIR_INDEXES = new Set(['/gua', '/yizhuan']);
 
 /**
  * @astrojs/sitemap 在 build.format 'preserve' 下會輸出不含副檔名的網址（/gua/01），
