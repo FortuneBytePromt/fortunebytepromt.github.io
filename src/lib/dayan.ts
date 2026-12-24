@@ -210,7 +210,7 @@ export function judge(r: DayanReading): Judgement {
       if (base.yong) {
         return {
           title,
-          how: `六爻全動。${base.name.slice(-1)}卦在這時候另外有一句話，叫「${base.yong.pos}」，就看這一句。`,
+          how: `六爻全動。${base.name[0]}卦在這時候另外有一句話，叫「${base.yong.pos}」，就看這一句。`,
           basis: 'case',
           basisNote: '經文只替乾、坤兩卦寫了六爻全動時看的話。',
           main: [

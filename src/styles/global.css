@@ -778,6 +778,9 @@ details summary {
   .cast-lines li {
     grid-template-columns: 2.2em 72px minmax(0, 1fr);
     column-gap: 12px;
+    /* 先留好兩行的高度，得到一爻時按鈕才不會往下跑 */
+    align-content: start;
+    min-height: 55px;
   }
   .cast-remain {
     grid-column: 2 / -1;
@@ -787,33 +790,6 @@ details summary {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 16px;
-}
-.dayan-pair {
-  justify-content: center;
-  align-items: flex-start;
-}
-.dayan-gua {
-  flex: 1 1 220px;
-  max-width: 320px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-align: center;
-}
-.dayan-arrow {
-  align-self: center;
-  color: var(--gold);
-  font-size: 28px;
-}
-.dayan-moving {
-  flex: 1 0 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px 12px;
 }
 .dayan-judge > p,
 .passage > p {
@@ -875,14 +851,6 @@ details summary {
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-@media (max-width: 560px) {
-  .dayan-arrow {
-    flex: 1 0 100%;
-    text-align: center;
-    transform: rotate(90deg);
-    line-height: 1;
-  }
 }
 
 /* ---------- 隔天回訪卡片（FollowUpCard） ---------- */

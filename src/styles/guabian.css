@@ -1,0 +1,619 @@
+/* 卦的風景（HeroStage、CastStage、DayanResult）。上卦＝外面＝藍，下卦＝你＝金，變爻＝白。
+   --p 由程式每一格更新：0＝本卦，1＝之卦。 */
+.gs,
+.gs-hero,
+.gs-stage-cast {
+  --gs-outer: #7cbbe2;
+  --gs-inner: #e2ba68;
+  --p: 0;
+}
+.gs,
+.gs-title {
+  /* 電腦上比內文欄寬，讓風景攤開；標題跟著對齊 */
+  margin-inline: calc(50% - min(540px, 50vw - 32px));
+}
+.gs {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+/* ---------- 頁面最上面 ---------- */
+.gs-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(440px, 64svh, 600px);
+  background: #0e1120;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.gs-hero-art,
+.gs-hero-art canvas,
+.gs-hero-art::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* 字後面壓暗 */
+.gs-hero-art::after {
+  content: '';
+  background: linear-gradient(90deg, rgba(14, 17, 32, 0.94), rgba(14, 17, 32, 0.82) 36%, rgba(14, 17, 32, 0) 66%);
+}
+.gs-hero-copy {
+  position: relative;
+  padding-block: 40px;
+}
+.gs-hero-copy .lead {
+  max-width: 480px;
+}
+.gs-hero-copy .btn-row {
+  margin-top: 14px;
+}
+.gs-hero-copy .btn:not(.btn-primary) {
+  background: rgba(14, 17, 32, 0.7);
+}
+.gs-hero-gua {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: max(var(--gutter), calc(50% - 490px));
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+}
+.gs-hero-gua::before {
+  content: '';
+  position: absolute;
+  inset: -90px -120px;
+  background: radial-gradient(closest-side, rgba(12, 15, 29, 0.86), rgba(12, 15, 29, 0.6) 50%, rgba(12, 15, 29, 0));
+}
+.gs-hero-gua > * {
+  position: relative;
+}
+.gs-hero .gs-names {
+  min-width: 118px;
+}
+.gs-glyph-live .gs-line {
+  animation: none;
+  transition:
+    column-gap 1.5s ease-in-out,
+    color 0.9s,
+    filter 0.9s;
+}
+.gs-enter {
+  animation: gs-fade 1.2s 0.7s backwards;
+}
+.gs-leave {
+  animation: gs-fade 0.8s reverse forwards;
+}
+.gs-hero-says {
+  position: absolute;
+  z-index: 1;
+  right: max(var(--gutter), calc(50% - 536px));
+  bottom: 18px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 3px 16px 5px;
+  border-radius: 999px;
+  background: rgba(12, 15, 29, 0.78);
+  color: var(--text-2);
+  font-size: 15px;
+}
+.gs-hero-says b {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--gold-strong);
+}
+
+/* ---------- 風景 ---------- */
+.gs-stage {
+  position: relative;
+  /* 舊瀏覽器不認得 svh 時，至少有這個高度 */
+  min-height: 380px;
+  height: clamp(380px, 58svh, 480px);
+  background: #0e1120;
+  overflow: hidden;
+}
+.gs-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gs-stage-cast {
+  /* 一爻一爻起卦時，按鈕在下面，風景停在上方才看得到它長出來 */
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  min-height: 0;
+  height: 300px;
+  /* 撐滿卡片（.card-lg 的內距是 36px） */
+  margin-inline: -36px;
+  border-block: 1px solid var(--line);
+}
+.gs-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4vw, 48px);
+  pointer-events: none;
+}
+/* 字和六爻後面壓暗，線條再密也看得清楚 */
+.gs-center::before {
+  content: '';
+  position: absolute;
+  width: 540px;
+  height: 92%;
+  background: radial-gradient(closest-side, rgba(12, 15, 29, 0.9), rgba(12, 15, 29, 0.72) 45%, rgba(12, 15, 29, 0));
+}
+.gs-center > * {
+  position: relative;
+}
+.gs-glyph {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 132px;
+}
+.gs-line {
+  --gap: 0%;
+  height: 11px;
+  display: flex;
+  column-gap: var(--gap);
+  animation: gs-line 0.8s ease-out;
+}
+.gs-line i {
+  flex: 1;
+  background: currentColor;
+}
+.gs-line i:first-child {
+  border-radius: 2px 0 0 2px;
+}
+.gs-line i:last-child {
+  margin-left: -1px;
+  border-radius: 0 2px 2px 0;
+}
+.gs-out {
+  color: var(--gs-outer);
+}
+.gs-in {
+  color: var(--gs-inner);
+}
+.gs-yin {
+  --gap: 17%;
+}
+.gs-moving {
+  color: #fff;
+  filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.75));
+}
+.gs-moving.gs-yang {
+  --gap: calc(var(--p) * 17%);
+}
+.gs-moving.gs-yin {
+  --gap: calc((1 - var(--p)) * 17%);
+}
+.gs-empty {
+  border: 1px dashed rgba(154, 166, 196, 0.5);
+  border-radius: 2px;
+  animation: none;
+}
+.gs-empty i {
+  background: none;
+}
+.gs-names {
+  display: grid;
+  place-items: center;
+}
+.gs-name {
+  grid-area: 1 / 1;
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif);
+  font-size: 118px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--text);
+  text-shadow:
+    0 0 34px rgba(12, 15, 29, 0.95),
+    0 0 60px rgba(226, 186, 104, 0.35);
+}
+.gs-name-2 {
+  font-size: 80px;
+}
+.gs-name-a {
+  opacity: calc(1 - (var(--p) - 0.36) * 7);
+}
+.gs-name-b {
+  opacity: calc((var(--p) - 0.5) * 7);
+}
+.gs-tag {
+  position: absolute;
+  left: 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 3px 16px 5px;
+  border-radius: 999px;
+  background: rgba(12, 15, 29, 0.78);
+  font-size: 14px;
+  z-index: 1;
+}
+.gs-tag b,
+.gs-side h4 b {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+}
+.gs-tag-out {
+  top: 18px;
+  color: var(--gs-outer);
+}
+.gs-tag-in {
+  bottom: 18px;
+  color: var(--gs-inner);
+}
+
+/* 起卦中：右邊兩格，上面是外面、下面是你 */
+.gs-stage-cast .gs-glyph {
+  width: 116px;
+  gap: 11px;
+}
+.gs-cells {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  width: 76px;
+  height: 150px;
+  text-align: center;
+  font-family: var(--font-serif);
+}
+.gs-cell {
+  display: grid;
+  place-items: center;
+  animation: gs-rise 0.7s ease-out;
+}
+.gs-cell-image {
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1;
+}
+.gs-cell-line {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.gs-cell-line em {
+  display: block;
+  font-size: 15px;
+  font-style: normal;
+  color: #fff;
+}
+.gs-hint {
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--text);
+}
+
+/* 用鍵盤往回跳時，不要被停在上方的風景蓋住 */
+.coin-rows .select {
+  scroll-margin-top: 340px;
+}
+
+/* ---------- 拉桿 ---------- */
+.gs-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px 32px;
+  padding: 22px 36px;
+  border-block: 1px solid var(--line);
+}
+.gs-track-still {
+  grid-template-columns: 1fr;
+  text-align: center;
+}
+.gs-end h3 {
+  font-size: 24px;
+}
+.gs-end h3 a {
+  /* 加大可以點的範圍，不影響排版 */
+  display: inline-block;
+  padding-block: 7px;
+  margin-block: -7px;
+  color: var(--text);
+  text-decoration: none;
+}
+.gs-end h3 a:hover {
+  color: var(--gold-strong);
+}
+.gs-end > p:last-child {
+  color: var(--body);
+}
+.gs-end-b {
+  text-align: right;
+}
+.gs-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.gs-slide .link-btn {
+  min-height: 44px;
+  margin-block: -8px -6px;
+  padding-inline: 12px;
+}
+.gs-slide input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.gs-slide input:active {
+  cursor: grabbing;
+}
+.gs-slide input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--gs-inner), #fff, var(--gs-outer));
+}
+.gs-slide input::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--gs-inner), #fff, var(--gs-outer));
+}
+.gs-slide input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  margin-top: -13px;
+  border: 5px solid var(--surface);
+  border-radius: 50%;
+  background: var(--gold-strong);
+  box-shadow: 0 0 0 2px var(--gold-strong);
+}
+.gs-slide input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 5px solid var(--surface);
+  border-radius: 50%;
+  background: var(--gold-strong);
+  box-shadow: 0 0 0 2px var(--gold-strong);
+}
+
+/* ---------- 你和外面各變了什麼 ---------- */
+.gs-read {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 36px 34px;
+  color: var(--body);
+  font-size: 17px;
+  line-height: 1.9;
+}
+.gs-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(25px, 3.2vw, 34px);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text);
+}
+.gs-who {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gs-phrase {
+  display: inline-block;
+}
+.gs-sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.gs-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 22px 20px;
+  border-top: 3px solid var(--side);
+  border-radius: 4px 4px 14px 14px;
+  background: var(--surface-2);
+}
+.gs-side-in {
+  --side: var(--gs-inner);
+}
+.gs-side-out {
+  --side: var(--gs-outer);
+}
+.gs-side h4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--side);
+}
+.gs-image {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+}
+.gs-guard strong {
+  margin-right: 10px;
+  color: var(--side);
+}
+.gs-rule {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.gs-rule .tag {
+  margin-right: 10px;
+}
+
+@keyframes gs-line {
+  from {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+}
+@keyframes gs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes gs-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gs-line,
+  .gs-cell,
+  .gs-enter {
+    animation: none;
+  }
+}
+
+/* 窄螢幕：卦在上、字在下 */
+@media (max-width: 760px) {
+  .gs-hero {
+    align-items: flex-end;
+    /* 扣掉手機的網址列之後，兩個按鈕仍然在第一個畫面裡 */
+    min-height: clamp(456px, 70svh, 600px);
+  }
+  .gs-hero-art::after {
+    background: linear-gradient(180deg, rgba(14, 17, 32, 0) 36%, rgba(14, 17, 32, 0.84) 58%, rgba(14, 17, 32, 0.95));
+  }
+  .gs-hero-copy {
+    /* 上面留給卦；字放大時整塊會跟著變高，不會疊在一起 */
+    padding-block: 232px 24px;
+  }
+  .gs-hero-gua {
+    top: 34%;
+    right: 0;
+    left: 0;
+    justify-content: center;
+  }
+  .gs-hero-gua::before {
+    inset: -60px 0;
+  }
+  .gs-hero-says {
+    top: 14px;
+    right: auto;
+    bottom: auto;
+    left: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gs-title {
+    margin-inline: 0;
+  }
+  .gs {
+    /* 手機滿版 */
+    margin-inline: calc(var(--gutter) * -1);
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .gs-stage {
+    min-height: 340px;
+    height: clamp(340px, 56svh, 440px);
+  }
+  .gs-stage-cast {
+    min-height: 0;
+    height: 260px;
+  }
+  .gs-center::before {
+    width: 350px;
+    height: 76%;
+  }
+  .gs-glyph {
+    width: 112px;
+    gap: 10px;
+  }
+  .gs-line {
+    height: 10px;
+  }
+  .gs-name {
+    font-size: 96px;
+  }
+  .gs-name-2 {
+    font-size: 66px;
+  }
+  .gs-stage-cast .gs-glyph {
+    width: 100px;
+    gap: 10px;
+  }
+  .gs-stage-cast .gs-line {
+    height: 9px;
+  }
+  .gs-tag {
+    left: 14px;
+  }
+  .gs-track {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px var(--gutter) 18px;
+  }
+  .gs-track-still {
+    grid-template-columns: 1fr;
+  }
+  .gs-slide {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+  .gs-end {
+    align-self: start;
+  }
+  .gs-end h3 {
+    font-size: 21px;
+  }
+  .gs-read {
+    padding: 26px var(--gutter) 28px;
+  }
+  .gs-sides {
+    grid-template-columns: 1fr;
+  }
+}
+/* 手機橫放：整個主視覺要能一眼看完 */
+@media (max-height: 480px) {
+  .gs-stage-cast {
+    position: relative;
+  }
+  .gs-stage:not(.gs-stage-cast) {
+    min-height: 0;
+    height: 300px;
+  }
+}
+/* 最窄的手機：兩個按鈕放在同一排 */
+@media (max-width: 370px) {
+  .gs-hero-copy .btn {
+    padding-inline: 14px;
+    font-size: 15px;
+  }
+}
+
+/* 手機橫放：第一屏就看得到整個卦和按鈕 */
+@media (max-height: 480px) and (min-width: 761px) {
+  .gs-hero {
+    min-height: 250px;
+  }
+}

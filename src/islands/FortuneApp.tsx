@@ -30,6 +30,8 @@ type AiState =
 
 /** 起卦當下的卦、問題與類型；之後改表單不影響已經出來的結果 */
 interface Asked {
+  /** 每次起卦不同，讓結果畫面從頭播放 */
+  id: number;
   r: DayanReading;
   byNumbers: boolean;
   type: string;
@@ -60,6 +62,7 @@ export default function FortuneApp() {
   const [usage, setUsage] = useState<{ count: number; limit: number } | null>(null);
   const [copied, setCopied] = useState(false);
   const [lunar] = useState(() => lunarString());
+  const formRef = useRef<HTMLFormElement>(null);
   const resultRef = useRef<HTMLHeadingElement>(null);
   /** 這次占卜的紀錄；AI 解卦要等它存好才寫得進去 */
   const recordRef = useRef<Promise<string | null>>(Promise.resolve(null));
@@ -85,6 +88,20 @@ export default function FortuneApp() {
   const stalks = method === 'dayan' && dayanMode === 'stalks';
   /** 蓍草分到一半：問題與起卦方式先鎖住 */
   const casting = stalks && cast.length > 0 && cast.length < 6;
+
+  // 頁面最上面的兩個按鈕：選好起卦方式，直接帶到表單
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const hash = (e.target as Element | null)?.closest('a[href="#number"], a[href="#dayan"]')?.getAttribute('href');
+      if (!hash) return;
+      e.preventDefault();
+      if (!casting) setMethod(hash === '#dayan' ? 'dayan' : 'number');
+      formRef.current?.focus({ preventScroll: true });
+      formRef.current?.scrollIntoView({ block: 'start' });
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, [casting]);
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -141,10 +158,10 @@ export default function FortuneApp() {
     }
 
     if (numbers) {
-      show({ r: dayanReading(numbers), byNumbers: false, type: questionType, question: q });
+      show({ id: Date.now(), r: dayanReading(numbers), byNumbers: false, type: questionType, question: q });
     } else {
       const { base, yao } = castByNumbers(...(n as [number, number, number]));
-      show({ r: readingFromLabel(base.num, yao.pos)!, byNumbers: true, type: questionType, question: q });
+      show({ id: Date.now(), r: readingFromLabel(base.num, yao.pos)!, byNumbers: true, type: questionType, question: q });
     }
   }
 
@@ -156,7 +173,13 @@ export default function FortuneApp() {
     setCopied(false);
     setNotes(null);
     setNotesFailed(false);
-    requestAnimationFrame(() => resultRef.current?.focus());
+    requestAnimationFrame(() => {
+      const title = resultRef.current;
+      if (next.byNumbers) return title?.focus();
+      // 大衍的主畫面很高：把標題帶到最上面，整個風景才看得到
+      title?.focus({ preventScroll: true });
+      title?.scrollIntoView({ block: 'start' });
+    });
 
     const token = Symbol();
     latest.current = token;
@@ -267,7 +290,7 @@ export default function FortuneApp() {
         )}
       </div>
 
-      <form className="card card-lg stack" onSubmit={onSubmit} noValidate>
+      <form className="card card-lg stack" onSubmit={onSubmit} noValidate tabIndex={-1} ref={formRef} style={{ scrollMarginTop: 14 }}>
         <p className="muted">不誠不占、不義不占、不疑不占。靜下心，想清楚一件真正想問的事。</p>
 
         <div className="field">
@@ -407,11 +430,11 @@ export default function FortuneApp() {
 
       {asked && result && (
         <section aria-labelledby="result-title" className="stack" style={{ '--stack-gap': '20px' } as React.CSSProperties}>
-          <h2 id="result-title" className="section-title" tabIndex={-1} ref={resultRef}>
+          <h2 id="result-title" className={single ? 'section-title' : 'section-title gs-title'} tabIndex={-1} ref={resultRef} style={{ scrollMarginTop: 14 }}>
             占卜結果
           </h2>
 
-          {!single && <DayanResult reading={result} />}
+          {!single && <DayanResult key={asked.id} reading={result} />}
           {single && (
             <div className="card card-lg result-main">
               <div className="stack" style={{ '--stack-gap': '8px', alignItems: 'center' } as React.CSSProperties}>
