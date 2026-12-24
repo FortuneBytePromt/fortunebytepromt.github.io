@@ -1,25 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { IMAGES, Scene, type Image, type Part } from '../src/lib/scene';
+import { flatPainter, type Painter } from '../src/lib/scene-paint';
 
 const PARTS: Part[] = ['outer', 'inner'];
 
 /** 假畫布：只記下線條的座標 */
-function fakeCanvas() {
+function drawn(scene: Scene, w: number, h: number, now: number): number[] {
   const points: number[] = [];
   const nothing = () => {};
-  const ctx = new Proxy({} as Record<string | symbol, unknown>, {
-    get(target, key) {
-      if (key === 'createLinearGradient') return () => ({ addColorStop: nothing });
-      if (key === 'moveTo' || key === 'lineTo') return (x: number, y: number) => points.push(x, y);
-      return key in target ? target[key] : nothing;
-    },
-  }) as unknown as CanvasRenderingContext2D;
-  return { ctx, points };
-}
-
-function drawn(scene: Scene, w: number, h: number, now: number): number[] {
-  const { ctx, points } = fakeCanvas();
-  scene.draw(ctx, w, h, now);
+  const paint: Painter = { resize: nothing, fill: nothing, half: nothing, line: (pts) => points.push(...pts), end: nothing, wait: nothing, drop: nothing };
+  scene.draw(paint, w, h, now);
   return points;
 }
 
@@ -59,6 +49,33 @@ describe('起卦的風景', () => {
     const after = drawn(scene, 390, 400, 1.2);
     expect(after).toHaveLength(before.length);
     expect(Math.max(...after.map((v, i) => Math.abs(v - before[i])))).toBeLessThan(0.01);
+  });
+
+  it('地平線可以放在高一點的地方（手機第一屏），上下兩邊都還在自己的範圍裡', () => {
+    for (const image of IMAGES) {
+      const scene = new Scene();
+      scene.horizon = 0.34;
+      for (const part of PARTS) scene.morph(part, image, 0, 0);
+      const points = drawn(scene, 390, 531, 9);
+      expect(points.length).toBeGreaterThan(20 * 121 * 2);
+      expect(points.every(Number.isFinite), image).toBe(true);
+    }
+  });
+
+  it('沒有顯示卡可用時，一般畫布也畫得出來，而且每次裁切都有收回', () => {
+    const calls: Record<string, number> = {};
+    const ctx = new Proxy({} as Record<string | symbol, unknown>, {
+      get: (_, key) => (key === 'createLinearGradient' ? () => ({ addColorStop() {} }) : () => void (calls[String(key)] = (calls[String(key)] ?? 0) + 1)),
+      set: () => true,
+    });
+    const paint = flatPainter({ getContext: () => ctx } as unknown as HTMLCanvasElement)!;
+    const scene = new Scene();
+    for (const part of PARTS) scene.morph(part, '天', 0, 0);
+    paint.resize(390, 400, 2);
+    scene.draw(paint, 390, 400, 1);
+    expect(calls.stroke).toBeGreaterThan(20);
+    expect(calls.save).toBe(2);
+    expect(calls.restore).toBe(2);
   });
 
   it('畫面大小改變時照樣畫得出來（手機轉橫）', () => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import data from '../src/data/guabian.json';
 import { HEXAGRAMS, linesOf } from '../src/lib/iching';
 import { dayanReading, type DayanReading, type LineNumber } from '../src/lib/dayan';
-import { imageOf, readChange } from '../src/lib/guabian';
+import { SHOWCASE, imageOf, readChange } from '../src/lib/guabian';
 import { IMAGES } from '../src/lib/scene';
 
 /** 由本卦、之卦造出六個數 */
@@ -23,6 +23,18 @@ describe('卦變資料', () => {
     expect(texts).toHaveLength(56 * 5 + 8 * 2 + 64 * 2);
     for (const t of texts) expect(t.trim(), t).toBe(t);
     for (const t of texts) expect(t.length, t).toBeGreaterThan(1);
+  });
+});
+
+describe('第一屏輪流出現的卦', () => {
+  it('八種景在上面、下面各出現一次，而且每次都真的有爻在變', () => {
+    expect(SHOWCASE.map((x) => x.outer).sort()).toEqual([...IMAGES].sort());
+    expect(SHOWCASE.map((x) => x.inner).sort()).toEqual([...IMAGES].sort());
+    SHOWCASE.forEach((x, i) => {
+      const next = SHOWCASE[(i + 1) % SHOWCASE.length];
+      expect(x.bits.some((b, k) => b !== next.bits[k]), `${x.name}→${next.name}`).toBe(true);
+      expect(x.says.length, x.name).toBeGreaterThan(2);
+    });
   });
 });
 

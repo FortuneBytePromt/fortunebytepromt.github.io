@@ -1,6 +1,7 @@
-/* 大衍起卦的風景（DayanResult、CastStage）。上卦＝外面＝藍，下卦＝你＝金，變爻＝白。
+/* 卦的風景（HeroStage、CastStage、DayanResult）。上卦＝外面＝藍，下卦＝你＝金，變爻＝白。
    --p 由程式每一格更新：0＝本卦，1＝之卦。 */
 .gs,
+.gs-hero,
 .gs-stage-cast {
   --gs-outer: #7cbbe2;
   --gs-inner: #e2ba68;
@@ -16,6 +17,97 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   overflow: hidden;
+}
+
+/* ---------- 頁面最上面 ---------- */
+.gs-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(440px, 64svh, 600px);
+  background: #0e1120;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.gs-hero-art,
+.gs-hero-art canvas,
+.gs-hero-art::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* 字後面壓暗 */
+.gs-hero-art::after {
+  content: '';
+  background: linear-gradient(90deg, rgba(14, 17, 32, 0.94), rgba(14, 17, 32, 0.82) 36%, rgba(14, 17, 32, 0) 66%);
+}
+.gs-hero-copy {
+  position: relative;
+  padding-block: 40px;
+}
+.gs-hero-copy .lead {
+  max-width: 480px;
+}
+.gs-hero-copy .btn-row {
+  margin-top: 14px;
+}
+.gs-hero-copy .btn:not(.btn-primary) {
+  background: rgba(14, 17, 32, 0.7);
+}
+.gs-hero-gua {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: max(var(--gutter), calc(50% - 490px));
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+}
+.gs-hero-gua::before {
+  content: '';
+  position: absolute;
+  inset: -90px -120px;
+  background: radial-gradient(closest-side, rgba(12, 15, 29, 0.86), rgba(12, 15, 29, 0.6) 50%, rgba(12, 15, 29, 0));
+}
+.gs-hero-gua > * {
+  position: relative;
+}
+.gs-hero .gs-names {
+  min-width: 118px;
+}
+.gs-glyph-live .gs-line {
+  animation: none;
+  transition:
+    column-gap 1.5s ease-in-out,
+    color 0.9s,
+    filter 0.9s;
+}
+.gs-enter {
+  animation: gs-fade 1.2s 0.7s backwards;
+}
+.gs-leave {
+  animation: gs-fade 0.8s reverse forwards;
+}
+.gs-hero-says {
+  position: absolute;
+  z-index: 1;
+  right: max(var(--gutter), calc(50% - 536px));
+  bottom: 18px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 3px 16px 5px;
+  border-radius: 999px;
+  background: rgba(12, 15, 29, 0.78);
+  color: var(--text-2);
+  font-size: 15px;
+}
+.gs-hero-says b {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--gold-strong);
 }
 
 /* ---------- 風景 ---------- */
@@ -34,6 +126,10 @@
   height: 100%;
 }
 .gs-stage-cast {
+  /* 一爻一爻起卦時，按鈕在下面，風景停在上方才看得到它長出來 */
+  position: sticky;
+  top: 0;
+  z-index: 2;
   min-height: 0;
   height: 300px;
   /* 撐滿卡片（.card-lg 的內距是 36px） */
@@ -204,6 +300,11 @@
   font-weight: 700;
   letter-spacing: 0.22em;
   color: var(--text);
+}
+
+/* 用鍵盤往回跳時，不要被停在上方的風景蓋住 */
+.coin-rows .select {
+  scroll-margin-top: 340px;
 }
 
 /* ---------- 拉桿 ---------- */
@@ -379,10 +480,47 @@
     transform: translateY(8px);
   }
 }
+@keyframes gs-fade {
+  from {
+    opacity: 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .gs-line,
-  .gs-cell {
+  .gs-cell,
+  .gs-enter {
     animation: none;
+  }
+}
+
+/* 窄螢幕：卦在上、字在下 */
+@media (max-width: 760px) {
+  .gs-hero {
+    align-items: flex-end;
+    /* 扣掉手機的網址列之後，兩個按鈕仍然在第一個畫面裡 */
+    min-height: clamp(456px, 70svh, 600px);
+  }
+  .gs-hero-art::after {
+    background: linear-gradient(180deg, rgba(14, 17, 32, 0) 36%, rgba(14, 17, 32, 0.84) 58%, rgba(14, 17, 32, 0.95));
+  }
+  .gs-hero-copy {
+    /* 上面留給卦；字放大時整塊會跟著變高，不會疊在一起 */
+    padding-block: 232px 24px;
+  }
+  .gs-hero-gua {
+    top: 34%;
+    right: 0;
+    left: 0;
+    justify-content: center;
+  }
+  .gs-hero-gua::before {
+    inset: -60px 0;
+  }
+  .gs-hero-says {
+    top: 14px;
+    right: auto;
+    bottom: auto;
+    left: 12px;
   }
 }
 
@@ -457,8 +595,25 @@
 }
 /* 手機橫放：整個主視覺要能一眼看完 */
 @media (max-height: 480px) {
+  .gs-stage-cast {
+    position: relative;
+  }
   .gs-stage:not(.gs-stage-cast) {
     min-height: 0;
     height: 300px;
+  }
+}
+/* 最窄的手機：兩個按鈕放在同一排 */
+@media (max-width: 370px) {
+  .gs-hero-copy .btn {
+    padding-inline: 14px;
+    font-size: 15px;
+  }
+}
+
+/* 手機橫放：第一屏就看得到整個卦和按鈕 */
+@media (max-height: 480px) and (min-width: 761px) {
+  .gs-hero {
+    min-height: 250px;
   }
 }

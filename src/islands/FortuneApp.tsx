@@ -62,6 +62,7 @@ export default function FortuneApp() {
   const [usage, setUsage] = useState<{ count: number; limit: number } | null>(null);
   const [copied, setCopied] = useState(false);
   const [lunar] = useState(() => lunarString());
+  const formRef = useRef<HTMLFormElement>(null);
   const resultRef = useRef<HTMLHeadingElement>(null);
   /** 這次占卜的紀錄；AI 解卦要等它存好才寫得進去 */
   const recordRef = useRef<Promise<string | null>>(Promise.resolve(null));
@@ -87,6 +88,20 @@ export default function FortuneApp() {
   const stalks = method === 'dayan' && dayanMode === 'stalks';
   /** 蓍草分到一半：問題與起卦方式先鎖住 */
   const casting = stalks && cast.length > 0 && cast.length < 6;
+
+  // 頁面最上面的兩個按鈕：選好起卦方式，直接帶到表單
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const hash = (e.target as Element | null)?.closest('a[href="#number"], a[href="#dayan"]')?.getAttribute('href');
+      if (!hash) return;
+      e.preventDefault();
+      if (!casting) setMethod(hash === '#dayan' ? 'dayan' : 'number');
+      formRef.current?.focus({ preventScroll: true });
+      formRef.current?.scrollIntoView({ block: 'start' });
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, [casting]);
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -275,7 +290,7 @@ export default function FortuneApp() {
         )}
       </div>
 
-      <form className="card card-lg stack" onSubmit={onSubmit} noValidate>
+      <form className="card card-lg stack" onSubmit={onSubmit} noValidate tabIndex={-1} ref={formRef} style={{ scrollMarginTop: 14 }}>
         <p className="muted">不誠不占、不義不占、不疑不占。靜下心，想清楚一件真正想問的事。</p>
 
         <div className="field">

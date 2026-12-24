@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FortuneApp from '../islands/FortuneApp';
+import HeroStage from '../components/react/HeroStage';
 import '../styles/guabian.css';
 import { SITE } from '../config';
 
@@ -29,13 +30,20 @@ const jsonLd = {
 ---
 
 <BaseLayout title="易經數字卦占卜" description={description} path="/fortune.html" jsonLd={jsonLd} active="/fortune.html">
-  <div class="container container-narrow section stack" style="--stack-gap: 32px">
-    <header class="stack" style="--stack-gap: 12px">
+  <header class="gs-hero">
+    <HeroStage client:load />
+    <div class="gs-hero-copy container stack" style="--stack-gap: 12px">
       <p class="eyebrow">易經數字卦 · 大衍筮法</p>
       <h1 class="page-title">易經數字卦占卜</h1>
-      <p class="lead">選擇問題類型、寫下想問的事，用三個數字起卦，或用大衍筮法一爻一爻起卦。</p>
-    </header>
+      <p class="lead">寫下想問的事，選一種方式起卦。</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#number">用三個數字起卦</a>
+        <a class="btn" href="#dayan">一爻一爻起卦</a>
+      </div>
+    </div>
+  </header>
 
+  <div class="container container-narrow section stack" style="--stack-gap: 32px; padding-top: 40px">
     <a class="card interactive-cta" href="/interactive.html">
       <span class="stack" style="--stack-gap: 4px">
         <span class="eyebrow">新功能・測試中</span>

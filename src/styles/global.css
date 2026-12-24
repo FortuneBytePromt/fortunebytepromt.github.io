@@ -778,6 +778,9 @@ details summary {
   .cast-lines li {
     grid-template-columns: 2.2em 72px minmax(0, 1fr);
     column-gap: 12px;
+    /* 先留好兩行的高度，得到一爻時按鈕才不會往下跑 */
+    align-content: start;
+    min-height: 55px;
   }
   .cast-remain {
     grid-column: 2 / -1;

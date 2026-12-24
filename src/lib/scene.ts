@@ -1,6 +1,7 @@
 // 大衍起卦的風景：上卦在地平線上方（外面，藍線），下卦在地平線下方（你自己，金線）。
 // 八種圖案都是同樣多條線、每條同樣多個點，所以任何一種都能順順地變成另一種——卦一變，風景就跟著變。
-// 只有計算和畫布，不碰 React；減少動態時，呼叫端固定 t 就會是靜止的一張圖。
+// 這裡只算線條，怎麼畫到螢幕上在 scene-paint.ts；減少動態時，呼叫端固定 t 就會是靜止的一張圖。
+import type { Color, Painter, Style } from './scene-paint';
 
 export const IMAGES = ['天', '澤', '火', '雷', '風', '水', '山', '地'] as const;
 export type Image = (typeof IMAGES)[number];
@@ -8,9 +9,6 @@ export type Image = (typeof IMAGES)[number];
 /** 每條線的點數。雷的折角每 5 點一折，所以是 5 的倍數加 1 */
 const M = 121;
 const TAU = Math.PI * 2;
-
-/** 透明度、線寬、虛線的實段、空段、位移（像素） */
-type Style = [alpha: number, width: number, on: number, off: number, shift: number];
 
 interface Region {
   w: number;
@@ -98,6 +96,13 @@ const PEAKS = [
   [2.12, 0.72, 0.95, 0.56],
   [-2.5, 0.6, 0.78, 0.5],
   [2.7, 0.3, 0.45, 0.4],
+  [-3.02, 0.44, 0.88, 0.54],
+  [3.26, 0.66, 0.92, 0.56],
+  [-3.56, 0.74, 0.66, 0.46],
+  [3.84, 0.34, 0.6, 0.46],
+  [-4.08, 0.5, 0.96, 0.56],
+  [4.4, 0.6, 0.84, 0.52],
+  [-4.66, 0.34, 0.6, 0.46],
 ] as const;
 
 /** x 是離中線多遠（以高度為單位），d 是遠近 */
@@ -207,6 +212,14 @@ const TONGUES = [
   [1.84, 0.6, 0.21],
   [-2.22, 0.6, 0.21],
   [2.3, 0.82, 0.26],
+  [-2.7, 0.9, 0.27],
+  [2.78, 0.62, 0.21],
+  [-3.18, 0.62, 0.22],
+  [3.24, 0.9, 0.27],
+  [-3.64, 0.8, 0.25],
+  [3.7, 0.6, 0.21],
+  [-4.1, 0.6, 0.21],
+  [4.18, 0.84, 0.26],
 ] as const;
 
 /** 火：上方是貼著地平線的太陽，光往外燒；下方是往上竄的火焰 */
@@ -389,7 +402,7 @@ const isSnapshot = (s: Source): s is Snapshot => typeof s === 'object' && s !== 
 const A = new Float32Array(M * 2);
 const B = new Float32Array(M * 2);
 
-function drawHalf(ctx: CanvasRenderingContext2D, half: HalfState, region: Region, horizon: number, t: number, dim: number) {
+function drawHalf(paint: Painter, half: HalfState, region: Region, horizon: number, t: number, dim: number) {
   const { up, w, h, n } = region;
   const { to } = half;
   let { from } = half;
@@ -402,23 +415,15 @@ function drawHalf(ctx: CanvasRenderingContext2D, half: HalfState, region: Region
   const fade: [number, number] = [mix(fa[0], fb[0], p), mix(fa[1], fb[1], p)];
   // 正在變的那一半會亮一點
   const glow = p < 1 ? Math.sin(Math.PI * p) * 0.45 : 0;
-  const [r, g, b] = (up ? OUTER : INNER).map((c) => Math.round(mix(c, 255, glow)));
-  const ink = ctx.createLinearGradient(0, horizon, 0, horizon + (up ? -h : h));
-  ink.addColorStop(0, `rgba(${r},${g},${b},${fade[0]})`);
-  ink.addColorStop(1, `rgba(${r},${g},${b},${fade[1]})`);
+  const color = (up ? OUTER : INNER).map((c) => Math.round(mix(c, 255, glow)));
+  const dir = up ? -1 : 1;
+  paint.half(horizon, horizon + dir * h, color, fade);
 
   let last = half.last;
   if (!last || last.n !== n || last === from) last = { n, w, h, fade, pts: new Float32Array(n * M * 2), styles: new Float32Array(n * 5) };
   Object.assign(last, { w, h, fade });
   half.last = last;
 
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(0, up ? horizon - h : horizon, w, h);
-  ctx.clip();
-  ctx.strokeStyle = ink;
-  ctx.lineJoin = 'round';
-  const dir = up ? -1 : 1;
   const plot = (s: Source, i: number, out: Float32Array): Style => {
     if (!isSnapshot(s)) return (s ? PATTERNS[s] : still)(i, region, t, out);
     out.set(s.pts.subarray(i * M * 2, (i + 1) * M * 2));
@@ -435,17 +440,12 @@ function drawHalf(ctx: CanvasRenderingContext2D, half: HalfState, region: Region
     }
     last.pts.set(A, i * M * 2);
     last.styles.set(style, i * 5);
-    const [alpha, width, on, off, shift] = style;
-    if (alpha * dim < 0.02) continue;
-    ctx.globalAlpha = clamp(alpha * dim);
-    ctx.lineWidth = width;
-    ctx.setLineDash(off > 0.5 ? [on, off] : []);
-    ctx.lineDashOffset = off > 0.5 ? shift % (on + off) : 0;
-    ctx.beginPath();
-    for (let m = 0; m < M; m++) ctx[m ? 'lineTo' : 'moveTo'](A[m * 2], horizon + dir * A[m * 2 + 1]);
-    ctx.stroke();
+    style[0] = clamp(style[0] * dim);
+    if (style[0] < 0.02) continue;
+    if (style[3] <= 0.5) style[3] = 0;
+    for (let m = 1; m < M * 2; m += 2) A[m] = horizon + dir * A[m];
+    paint.line(A, style);
   }
-  ctx.restore();
 }
 
 export type Part = 'outer' | 'inner';
@@ -453,6 +453,8 @@ export type Part = 'outer' | 'inner';
 export class Scene {
   /** 整體亮度；還沒起卦時調暗 */
   dim = 1;
+  /** 地平線在多高的地方：0＝最上面，1＝最下面 */
+  horizon = 0.5;
   private halves: Record<Part, HalfState> = {
     outer: { from: null, to: null, p: 1, last: null },
     inner: { from: null, to: null, p: 1, last: null },
@@ -470,41 +472,28 @@ export class Scene {
     this.halves[part] = { from, to, p, last: this.halves[part].last };
   }
 
-  /** w、h 是 CSS 像素；ctx 要先依螢幕倍率放大。t 是秒，固定不動就是靜止的圖 */
-  draw(ctx: CanvasRenderingContext2D, w: number, h: number, now: number, t = now) {
-    const hy = Math.round(h / 2);
-    const n = w < 560 ? 34 : 52;
+  /** w、h 是 CSS 像素。t 是秒，固定不動就是靜止的圖 */
+  draw(paint: Painter, w: number, h: number, now: number, t = now) {
+    const hy = Math.round(h * this.horizon);
+    const n = w < 560 ? 34 : w < 1200 ? 52 : 66;
     for (const half of Object.values(this.halves)) if (half.start !== undefined && half.seconds) half.p = clamp((now - half.start) / half.seconds);
 
-    const above = ctx.createLinearGradient(0, 0, 0, hy);
-    above.addColorStop(0, '#0a0e1d');
-    above.addColorStop(1, '#13203c');
-    ctx.fillStyle = above;
-    ctx.fillRect(0, 0, w, hy);
-    const below = ctx.createLinearGradient(0, hy, 0, h);
-    below.addColorStop(0, '#1d1a22');
-    below.addColorStop(1, '#0e1020');
-    ctx.fillStyle = below;
-    ctx.fillRect(0, hy, w, h - hy);
-
-    ctx.fillStyle = '#cfe0f5';
+    paint.fill(0, 0, w, hy, [10, 14, 29, 1], [19, 32, 60, 1]);
+    paint.fill(0, hy, w, h - hy, [29, 26, 34, 1], [14, 16, 32, 1]);
     for (let i = 0; i < Math.round(w / 14); i++) {
-      ctx.globalAlpha = 0.12 + 0.3 * rnd(i, 13) * (0.7 + 0.3 * Math.sin(t * 0.8 + i));
+      const star: Color = [207, 224, 245, 0.12 + 0.3 * rnd(i, 13) * (0.7 + 0.3 * Math.sin(t * 0.8 + i))];
       const s = rnd(i, 12) > 0.85 ? 1.6 : 1;
-      ctx.fillRect(rnd(i, 10) * w, rnd(i, 11) ** 1.2 * hy * 0.92, s, s);
+      paint.fill(rnd(i, 10) * w, rnd(i, 11) ** 1.2 * hy * 0.92, s, s, star);
     }
-    ctx.globalAlpha = 1;
 
-    ctx.globalCompositeOperation = 'lighter';
-    drawHalf(ctx, this.halves.outer, { w, h: hy, up: true, n }, hy, t, this.dim);
-    drawHalf(ctx, this.halves.inner, { w, h: h - hy, up: false, n }, hy, t, this.dim);
-    ctx.globalCompositeOperation = 'source-over';
+    drawHalf(paint, this.halves.outer, { w, h: hy, up: true, n }, hy, t, this.dim);
+    drawHalf(paint, this.halves.inner, { w, h: h - hy, up: false, n }, hy, t, this.dim);
 
-    const line = ctx.createLinearGradient(0, 0, w, 0);
-    line.addColorStop(0, 'rgba(235,207,138,0)');
-    line.addColorStop(0.5, 'rgba(255,240,205,.95)');
-    line.addColorStop(1, 'rgba(235,207,138,0)');
-    ctx.fillStyle = line;
-    ctx.fillRect(0, hy - 0.75, w, 1.5);
+    // 地平線：中間亮，往兩邊淡掉
+    const edge: Color = [235, 207, 138, 0];
+    const middle: Color = [255, 240, 205, 0.95];
+    paint.fill(0, hy - 0.75, w / 2, 1.5, edge, middle, true);
+    paint.fill(w / 2, hy - 0.75, w / 2, 1.5, middle, edge, true);
+    paint.end();
   }
 }

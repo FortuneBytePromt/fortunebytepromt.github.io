@@ -1,22 +1,12 @@
 // 起卦時的風景。還沒起卦，風景一直在變；得到三爻，地平線下的景先定下來；六爻齊了，上面的景也定下來。
 import { useRef } from 'react';
 import { LINE_NAMES, isMoving, type LineNumber } from '../../lib/dayan';
-import { imageOf } from '../../lib/guabian';
+import { SHOWCASE, imageOf } from '../../lib/guabian';
 import type { Image, Part, Scene } from '../../lib/scene';
 import StageGlyph from './StageGlyph';
 import { prefersStill, useScene } from './useScene';
 
-/** 還沒起卦時輪流出現的景 */
-const IDLE: [Image, Image][] = [
-  ['山', '水'],
-  ['天', '地'],
-  ['火', '澤'],
-  ['風', '山'],
-  ['雷', '火'],
-  ['澤', '風'],
-  ['水', '雷'],
-  ['地', '天'],
-];
+/** 還沒起卦時，每隔幾秒換一個景、多暗 */
 const IDLE_SECONDS = 5.5;
 const IDLE_DIM = 0.6;
 
@@ -41,7 +31,7 @@ export default function CastStage({ numbers }: { numbers: (LineNumber | null)[] 
     scene.dim = still ? (started ? 1 : IDLE_DIM) : scene.dim + ((started ? 1 : IDLE_DIM) - scene.dim) * 0.08;
     if (!started) {
       if (fresh || s.shown.inner !== undefined || (now >= s.next && !still)) {
-        const [outer, inner] = IDLE[s.turn++ % IDLE.length];
+        const { outer, inner } = SHOWCASE[s.turn++ % SHOWCASE.length];
         scene.morph('outer', outer, now, still ? 0 : 2.6);
         scene.morph('inner', inner, now, still ? 0 : 2.6);
         s.next = now + IDLE_SECONDS;

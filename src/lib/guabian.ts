@@ -2,7 +2,7 @@
 // 64 卦變 64 卦共 4096 種，都由「下卦怎麼變」和「上卦怎麼變」組成；八卦互變只有 56 種，逐條寫在 guabian.json。
 // 這是本站整理的讀法：9 種互變在《左傳》《國語》有占例，其餘照〈說卦傳〉的八卦形象推。
 import data from '../data/guabian.json';
-import { TRIGRAM_BINARY, TRIGRAM_NAMES } from './iching';
+import { TRIGRAM_BINARY, TRIGRAM_NAMES, getHexagram, linesOf } from './iching';
 import type { DayanReading } from './dayan';
 import { shortName } from './mirror';
 import type { Image } from './scene';
@@ -21,6 +21,13 @@ const ENDS = data.ends as [string, string][];
 
 /** 三爻（由下而上，1＝陰）→ 八卦的象 */
 export const imageOf = (bits: readonly number[]): Image => TRIGRAM_NAMES[(TRIGRAM_BINARY as readonly string[]).indexOf(bits.join(''))];
+
+/** 還沒起卦時輪流展示的卦：蒙、晉、益、同人、恆、咸、節、泰。八種象在上面、下面各出現一次 */
+export const SHOWCASE = [4, 35, 42, 13, 32, 31, 60, 11].map((num) => {
+  const { name } = getHexagram(num);
+  const bits = linesOf(num).map((x) => (x === 'yin' ? 1 : 0));
+  return { name, short: shortName(name), bits, inner: imageOf(bits.slice(0, 3)), outer: imageOf(bits.slice(3)), says: ENDS[num - 1][0] };
+});
 
 export interface Side {
   from: Image;
