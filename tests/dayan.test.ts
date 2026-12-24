@@ -148,6 +148,8 @@ describe('斷法', () => {
   it('乾、坤六爻全動看用九、用六', () => {
     expect(judge(cast(1, [1, 2, 3, 4, 5, 6])).main[0].text).toContain('見群龍无首');
     expect(judge(cast(2, [1, 2, 3, 4, 5, 6])).main[0].text).toContain('利永貞');
+    expect(judge(cast(1, [1, 2, 3, 4, 5, 6])).how).toContain('乾卦在這時候');
+    expect(judge(cast(2, [1, 2, 3, 4, 5, 6])).how).toContain('坤卦在這時候');
   });
 
   it('只有四、五爻變附朱熹的看法，看的是之卦沒動的爻', () => {

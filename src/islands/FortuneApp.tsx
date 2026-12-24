@@ -30,6 +30,8 @@ type AiState =
 
 /** 起卦當下的卦、問題與類型；之後改表單不影響已經出來的結果 */
 interface Asked {
+  /** 每次起卦不同，讓結果畫面從頭播放 */
+  id: number;
   r: DayanReading;
   byNumbers: boolean;
   type: string;
@@ -141,10 +143,10 @@ export default function FortuneApp() {
     }
 
     if (numbers) {
-      show({ r: dayanReading(numbers), byNumbers: false, type: questionType, question: q });
+      show({ id: Date.now(), r: dayanReading(numbers), byNumbers: false, type: questionType, question: q });
     } else {
       const { base, yao } = castByNumbers(...(n as [number, number, number]));
-      show({ r: readingFromLabel(base.num, yao.pos)!, byNumbers: true, type: questionType, question: q });
+      show({ id: Date.now(), r: readingFromLabel(base.num, yao.pos)!, byNumbers: true, type: questionType, question: q });
     }
   }
 
@@ -156,7 +158,13 @@ export default function FortuneApp() {
     setCopied(false);
     setNotes(null);
     setNotesFailed(false);
-    requestAnimationFrame(() => resultRef.current?.focus());
+    requestAnimationFrame(() => {
+      const title = resultRef.current;
+      if (next.byNumbers) return title?.focus();
+      // 大衍的主畫面很高：把標題帶到最上面，整個風景才看得到
+      title?.focus({ preventScroll: true });
+      title?.scrollIntoView({ block: 'start' });
+    });
 
     const token = Symbol();
     latest.current = token;
@@ -407,11 +415,11 @@ export default function FortuneApp() {
 
       {asked && result && (
         <section aria-labelledby="result-title" className="stack" style={{ '--stack-gap': '20px' } as React.CSSProperties}>
-          <h2 id="result-title" className="section-title" tabIndex={-1} ref={resultRef}>
+          <h2 id="result-title" className={single ? 'section-title' : 'section-title gs-title'} tabIndex={-1} ref={resultRef} style={{ scrollMarginTop: 14 }}>
             占卜結果
           </h2>
 
-          {!single && <DayanResult reading={result} />}
+          {!single && <DayanResult key={asked.id} reading={result} />}
           {single && (
             <div className="card card-lg result-main">
               <div className="stack" style={{ '--stack-gap': '8px', alignItems: 'center' } as React.CSSProperties}>

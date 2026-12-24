@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FortuneApp from '../islands/FortuneApp';
+import '../styles/guabian.css';
 import { SITE } from '../config';
 
 const description = '易經線上占卜：用三個數字起卦，或用大衍筮法起出多個變爻，立即取得本卦、之卦、互卦、覆卦與該看的卦辭爻辭，並附白話解讀。';
@@ -75,6 +76,13 @@ const jsonLd = {
       </div>
       <p class="how-p">
         經文只寫了怎麼起卦，沒有寫好幾爻一起變時怎麼斷。這張表是本站的整理，根據是《左傳》《國語》的占例和乾、坤兩卦的用九、用六；朱熹在四、五爻變時的看法不同，結果頁會附上。書上留下來的占例以一爻變為主，後人復原的蓍草算法，也未必和春秋時代完全一樣。
+      </p>
+      <h3 class="how-sub">卦變怎麼讀</h3>
+      <p class="how-p">
+        下卦是你自己，上卦是外面。《左傳》僖公十五年的占例，就是把下卦當我方、上卦當對方。所以先看<strong>誰變了</strong>：只有下卦變，換的是你；只有上卦變，換的是外面；上下都變，等於換了一個場。再看<strong>從哪裡變到哪裡</strong>，例如雷變成地，像雷聲收進土裡，急著動的心靜下來了。
+      </p>
+      <p class="how-p">
+        六十四卦變六十四卦，一共 4,096 種，拆開來都是上下兩個八卦各自怎麼變。八卦互變有 56 種，其中 9 種在《左傳》《國語》裡有人這樣解過，例如「川壅為澤」是水變成澤；其餘是照<a href="/yizhuan/shuogua.html">〈說卦傳〉</a>講的八卦形象推出來的。這是本站整理的讀法，不是經文的規定。只動一、兩爻時，它只當背景，吉凶還是看爻辭。
       </p>
       <p class="muted">
         詳細說明請見<a href="/about.html">關於與方法</a>與<a href="/articles/guide.html">使用指南</a>。有任何建議，歡迎填寫<a

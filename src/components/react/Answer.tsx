@@ -53,7 +53,7 @@ export default function Answer({ reading: r, byNumbers, type, notes, failed }: P
   return (
     <section className="card card-lg stack dayan-judge" aria-labelledby="judge-title" style={{ '--stack-gap': '18px' } as React.CSSProperties}>
       <h3 id="judge-title" className="card-title">
-        先看這裡
+        {byNumbers ? '先看這裡' : '斷吉凶看這裡'}
       </h3>
       <p>{byNumbers ? '數字起卦固定動一爻，看這條爻辭。本卦是現在的處境，之卦是接下來的方向。' : j.how}</p>
       <div className={j.main.length > 1 ? 'passages passages-2' : 'passages'}>

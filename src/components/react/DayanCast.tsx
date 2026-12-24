@@ -1,5 +1,6 @@
 // 大衍起卦的操作區：一爻一爻分蓍草，或輸入自己擲銅錢的結果。
 import { LINE_NAMES, PLACES, castLine, isMoving, numberFromCoins, type CastLine, type LineNumber } from '../../lib/dayan';
+import CastStage from './CastStage';
 
 export type DayanMode = 'stalks' | 'coins';
 
@@ -42,6 +43,11 @@ export default function DayanCast({ mode, onMode, cast, casting, coins, onCoin }
           </button>
         ))}
       </div>
+
+      <CastStage
+        key={mode}
+        numbers={mode === 'stalks' ? PLACES.map((_, i) => cast[i]?.number ?? null) : coins.map((c) => (c === '' ? null : numberFromCoins(Number(c))))}
+      />
 
       {mode === 'stalks' ? (
         <>
