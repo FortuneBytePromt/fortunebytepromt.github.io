@@ -35,7 +35,7 @@ export function useScene(canvas: RefObject<HTMLCanvasElement | null>, tick: (sce
     const frame = (ms: number) => {
       raf = requestAnimationFrame(frame);
       if (before && ms - before < gap) return;
-      now += before ? Math.min(0.1, (ms - before) / 1000) : 0;
+      now += before ? Math.min(0.25, (ms - before) / 1000) : 0;
       before = ms;
       const began = performance.now();
       draw();

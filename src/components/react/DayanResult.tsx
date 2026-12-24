@@ -157,6 +157,8 @@ export default function DayanResult({ reading: r }: { reading: DayanReading }) {
                 max={100}
                 defaultValue={0}
                 aria-label={`從${r.base.name}變到${r.changed.name}`}
+                // 手指一碰到就停止自動播放，不會和人搶拉桿
+                onPointerDown={() => Object.assign(play.current, { auto: false, goal: play.current.p })}
                 onChange={(e) => {
                   play.current.auto = false;
                   play.current.goal = Number(e.target.value) / 100;
