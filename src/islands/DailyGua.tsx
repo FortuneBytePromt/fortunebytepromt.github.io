@@ -6,8 +6,9 @@ import { guaciBody } from '../lib/iching';
 import { lunarString } from '../lib/time';
 import { recordVisit } from '../lib/streakStore';
 import type { Streak } from '../lib/streak';
-import { TOPICS, dailyNoteUrl, pastDates, type DailyNote } from '../lib/dailyNote';
+import { dailyNoteUrl, pastDates, type DailyNote } from '../lib/dailyNote';
 import { SITE } from '../config';
+import DailyAdvice from '../components/react/DailyAdvice';
 import Glyph from '../components/react/Glyph';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -103,42 +104,7 @@ export default function DailyGua() {
       {notes === 'error' && (
         <p className="muted">白話解讀暫時載入不了，可以先看下方的{r.base.name}全文，或稍後重新整理。</p>
       )}
-      {notes !== null && notes !== 'error' && (
-        <>
-          <section className="stack daily-note" aria-labelledby="daily-plain">
-            <h2 id="daily-plain" className="section-title">
-              今天的提醒
-            </h2>
-            <p className="daily-lead">{notes.base.summary}</p>
-            <p>
-              <strong>卦辭白話：</strong>
-              {notes.base.guaci}
-            </p>
-            <p>
-              <strong>今日變爻（{r.yao.pos}）：</strong>
-              {notes.base.yao[r.changeIndex].plain}
-            </p>
-            <p>{notes.base.yao[r.changeIndex].advice}</p>
-          </section>
-          <section className="stack daily-note" aria-labelledby="daily-topics">
-            <h2 id="daily-topics" className="section-title">
-              感情、工作、財運怎麼看
-            </h2>
-            <dl className="daily-topics">
-              {TOPICS.map((t) => (
-                <div key={t} className="card">
-                  <dt>{t}</dt>
-                  <dd>{notes.base.topics[t]}</dd>
-                </div>
-              ))}
-            </dl>
-            <p>
-              <strong>接下來的方向：</strong>
-              變爻之後成為<a href={`/gua/${pad(r.changed.num)}.html`}>{r.changed.name}</a>。{notes.changed.summary}
-            </p>
-          </section>
-        </>
-      )}
+      {notes !== null && notes !== 'error' && <DailyAdvice reading={r} notes={notes} />}
 
       <div className="btn-row">
         <a className="btn btn-primary" href={`/gua/${pad(r.base.num)}.html`}>

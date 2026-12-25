@@ -51,11 +51,11 @@ function dayEvent(date: string, noteOf: (num: number) => IcsNote): string[] {
   const { plain, advice } = note.yao[changeIndex];
   const compact = date.replace(/-/g, '');
   const description = [
-    note.summary,
-    '',
-    `卦辭：${guaciBody(base)}`,
-    `今日變爻 ${yao.pos}：${plain}`,
     advice,
+    '',
+    `今日變爻 ${yao.pos}：${plain}`,
+    `${base.name}：${note.summary}`,
+    `卦辭：${guaciBody(base)}`,
     `之卦：${changed.name}`,
     '',
     `完整解讀：${SITE.url}/daily.html`,

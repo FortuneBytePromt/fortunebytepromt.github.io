@@ -1,25 +1,15 @@
 // 依主題回覆、給 AI 的資料、防錯（src/lib/answer.ts）
-import { readFileSync } from 'node:fs';
-import { parse } from 'yaml';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { HEXAGRAMS } from '../src/lib/iching';
 import { dayanReading, judge, movingLabel, readingFromLabel, type DayanReading, type LineNumber } from '../src/lib/dayan';
 import { HEALTH_NOTE, askPayload, askPrompt, topicReplies, unverifiedQuotes, urgentHelp, type Notes } from '../src/lib/answer';
-import { composeNote } from '../src/lib/dailyNote';
 import { streamInterpretation } from '../src/lib/ai';
 import { QUESTION_TYPES } from '../src/config';
 import replies from '../src/data/topic-replies.json';
-import readings from '../src/data/yijing-reading.json';
 import worker from '../backend/worker.js';
+import { noteOf } from './helpers/notes';
 import { ORIGIN, WORKER_URL, createTokenSigner, installFetch, streamOf, toSse, type FirestoreState } from './helpers/workerHarness';
 
-/** 和建置時一樣組出 /gua/note/NN.json（這裡直接讀 frontmatter，不經 Astro） */
-function noteOf(num: number) {
-  const md = readFileSync(`src/content/gua/${String(num).padStart(2, '0')}.md`, 'utf8').replace(/\r\n/g, '\n');
-  const fm = parse(md.split('---\n')[1]);
-  expect(fm.yao, `第 ${num} 卦`).toHaveLength(6);
-  return composeNote(num, fm, md, readings[num - 1], replies[num - 1]);
-}
 const NOTES: Notes = Object.fromEntries(HEXAGRAMS.map((h) => [h.num, noteOf(h.num)]));
 
 const ALL: DayanReading[] = [];

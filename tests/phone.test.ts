@@ -27,8 +27,9 @@ describe('每日一卦行事曆', () => {
     const event = unfold(ics).split('BEGIN:VEVENT').find((e) => e.includes('DATE:20270101\r\nDTEND'))!;
     expect(event).toContain('DTEND;VALUE=DATE:20270102');
     expect(event).toContain(`SUMMARY:今日一卦：${r.base.name}・${r.yao.pos}\r\n`);
-    expect(event).toContain(`第${r.changeIndex}爻提醒`);
-    expect(event).toContain('順的時候\\,想好');
+    // 那一爻的提醒放最前面，整卦的話排在後面
+    expect(event).toContain(`DESCRIPTION:第${r.changeIndex}爻提醒\\n\\n今日變爻 ${r.yao.pos}：第${r.changeIndex}爻白話`);
+    expect(event).toContain(`\\n${r.base.name}：順的時候\\,想好`);
   });
 
   it('每行不超過 75 位元組且以 CRLF 換行', () => {
