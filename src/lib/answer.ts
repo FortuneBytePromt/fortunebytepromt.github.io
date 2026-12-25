@@ -2,7 +2,7 @@
 // - 每一條爻辭（與卦辭）都事先寫好七個主題的回覆（src/data/topic-replies.json），不用登入就看得到
 // - AI 只負責把本站寫好的白話、解讀與主題方向接到使用者的問題上，不另外解經
 import { judge, movingLabel, type DayanReading, type Passage } from './dayan';
-import { dailyNoteUrl, type DailyNote } from './dailyNote';
+import { REPLY_COLUMN, dailyNoteUrl, type DailyNote } from './dailyNote';
 import { dayanPayload } from './prompt';
 
 export type Notes = Record<number, DailyNote>;
@@ -26,9 +26,6 @@ export function passageNote(p: Passage, notes: Notes | null): { plain?: string; 
     ? { plain: note.guaci, reading: note.reading.guaci }
     : { plain: note.yao[p.part]?.plain, reading: note.reading.yao[p.part] };
 }
-
-/** topic-replies.json 每一條的欄位順序 */
-const REPLY_COLUMN: Record<string, number> = { 工作: 0, 感情: 1, 財運: 2, 學業: 3, 家庭: 4, 人際: 5, 健康: 6 };
 
 /** 健康的回覆談取捨，不談病情；這段說明固定附在回覆後面 */
 export const HEALTH_NOTE =

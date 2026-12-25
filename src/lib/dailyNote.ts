@@ -1,7 +1,8 @@
 // 每日一卦頁與占卜結果用的白話摘要。建置時由 src/content/gua/*.md 產生 /gua/note/<卦序>.json，
 // 頁面只下載當天需要的兩卦，不必把 64 卦的內容都放進程式檔。
-export const TOPICS = ['感情', '工作', '財運'] as const;
-export type Topic = (typeof TOPICS)[number];
+
+/** replies 每一列的欄位順序 */
+export const REPLY_COLUMN: Record<string, number> = { 工作: 0, 感情: 1, 財運: 2, 學業: 3, 家庭: 4, 人際: 5, 健康: 6 };
 
 export interface DailyNote {
   /** 一句話重點 */
@@ -10,11 +11,9 @@ export interface DailyNote {
   guaci: string;
   /** 由初爻到上爻 */
   yao: { plain: string; advice: string }[];
-  /** 各主題的開頭重點 */
-  topics: Record<Topic, string>;
   /** 逐句解讀（yijing-reading.json）；爻由初爻到上爻，乾、坤多一筆用九／用六 */
   reading: { guaci: string; yao: string[] };
-  /** 依主題的回覆：第 0 筆是卦辭，之後由初爻到上爻（乾、坤多一筆用九／用六）；每筆依序為工作、感情、財運、學業、家庭、人際、健康 */
+  /** 依主題的回覆：第 0 筆是卦辭，之後由初爻到上爻（乾、坤多一筆用九／用六）；每筆的欄位見 REPLY_COLUMN */
   replies: string[][];
   /** 不分主題的提醒，順序同 replies */
   general: string[];
@@ -22,16 +21,10 @@ export interface DailyNote {
 
 export const dailyNoteUrl = (num: number) => `/gua/note/${String(num).padStart(2, '0')}.json`;
 
-/** 取出「## 問感情」「## 問工作」「## 問財運」各段的第一句說明；缺少時丟出錯誤，讓建置失敗 */
-export function topicLeads(markdown: string): Record<Topic, string> {
-  const text = markdown.replace(/\r\n/g, '\n');
-  return Object.fromEntries(
-    TOPICS.map((topic) => {
-      const lead = text.match(new RegExp(`^## 問${topic}\\n+([^\\n]+)`, 'm'))?.[1].trim();
-      if (!lead || /^[-#*|]/.test(lead)) throw new Error(`找不到「問${topic}」的開頭說明`);
-      return [topic, lead];
-    }),
-  ) as Record<Topic, string>;
+/** 每日一卦頁的感情、工作、財運：照當天的變爻（由 0 起算）說，不用整卦的通論 */
+export function yaoTopics(note: Pick<DailyNote, 'replies'>, yao: number): { topic: string; text: string }[] {
+  const row = note.replies[yao + 1];
+  return ['感情', '工作', '財運'].map((topic) => ({ topic, text: row[REPLY_COLUMN[topic]] }));
 }
 
 /** 乾用九、坤用六不分主題的提醒 */
@@ -43,7 +36,6 @@ const YONG_ADVICE: Record<number, string> = {
 export function composeNote(
   num: number,
   note: Pick<DailyNote, 'summary' | 'guaci' | 'yao'>,
-  markdown: string,
   reading: { guaci: string; yao: string[] },
   replies: string[][],
 ): DailyNote {
@@ -52,7 +44,6 @@ export function composeNote(
     summary: note.summary,
     guaci: note.guaci,
     yao: note.yao.map(({ plain, advice }) => ({ plain, advice })),
-    topics: topicLeads(markdown),
     reading: { guaci: reading.guaci, yao: reading.yao },
     replies,
     general: [note.summary, ...note.yao.map((y) => y.advice), ...(yong ? [yong] : [])],
