@@ -825,6 +825,7 @@ details summary {
 .passage-title {
   margin: 0;
   font-size: 18px;
+  text-wrap: balance;
 }
 .passage strong {
   color: var(--text);
@@ -843,6 +844,31 @@ details summary {
 }
 .topic-reply p.muted {
   color: var(--muted);
+}
+.topic-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.topic-reply p.eyebrow {
+  color: var(--gold-strong);
+}
+.topic-list {
+  margin: 8px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.topic-list > div {
+  display: grid;
+  grid-template-columns: 3em 1fr;
+}
+.topic-list dt {
+  font-weight: 700;
+  color: var(--gold-strong);
+}
+.topic-list dd {
+  margin: 0;
 }
 .briefs {
   margin: 8px 0 0;

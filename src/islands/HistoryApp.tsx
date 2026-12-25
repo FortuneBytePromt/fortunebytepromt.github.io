@@ -142,7 +142,7 @@ export default function HistoryApp() {
           // 大衍起卦：沒有變爻或好幾個變爻（只有一個變爻時，和數字卦的顯示方式相同）
           const multi = yaoIdx < 0 ? cast : null;
           const time = r.time ? new Date(r.time).toLocaleString('zh-TW') : '';
-          const reviewUrl = cast && chatGptUrl(askPrompt(cast, r.questionType, r.question, null));
+          const reviewUrl = cast && chatGptUrl(askPrompt(cast, r.question, null));
           return (
             <li key={r.id} className="card stack record" style={{ '--stack-gap': '12px' } as React.CSSProperties}>
               <div className="record-head">

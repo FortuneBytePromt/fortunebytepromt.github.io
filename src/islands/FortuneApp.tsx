@@ -1,9 +1,10 @@
 // 占卜主程式（fortune.html）。
 // - 數字起卦：iching.ts（與舊站結果一致，固定一個變爻）；三數皆空時依當下時間起卦
 // - 大衍起卦：dayan.ts（零到六個變爻）；在頁面上分蓍草，或輸入自己擲銅錢的結果。網址加 #dayan 直接打開
+// - 使用者只寫問題，不選類別：頁面看文字判斷是哪方面的事（topic.ts），請 AI 時由 AI 自己判斷
 // - 回答：先給事先寫好的依主題回覆（answer.ts，不用登入）；想問得更細，再按鈕請 AI 接著問題說
 // - AI 解卦：有設定 SITE.workerUrl 且已登入 → 串流；否則退回「複製提示詞到 ChatGPT」（舊站做法）
-// - 責任設計（G）：健康／財運引導、三不占提醒、同日重複提問提醒（再三瀆）
+// - 責任設計（G）：健康／財運的提醒附在回覆後面、三不占提醒、同日重複提問提醒（再三瀆）
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { signOut } from 'firebase/auth';
 import { auth } from '../lib/firebase';
@@ -12,12 +13,13 @@ import { castByNumbers, guaciBody, validateNumbers, type Hexagram } from '../lib
 import { getTimeBasedNumbers, lunarString } from '../lib/time';
 import { chatGptUrl } from '../lib/prompt';
 import { PLACES, castLine, dayanReading, movingLabel, readingFromLabel, type CastLine, type DayanReading, type LineNumber } from '../lib/dayan';
-import { askPayload, askPrompt, loadNotes, unverifiedQuotes, urgentHelp, type Notes } from '../lib/answer';
+import { AI_HEALTH_NOTE, askPayload, askPrompt, loadNotes, unverifiedQuotes, urgentHelp, type Notes } from '../lib/answer';
 import { cleanAiText, streamInterpretation } from '../lib/ai';
 import { saveInterpretation, saveRecord } from '../lib/records';
+import { guessTopics, questionTypeOf, type Topic } from '../lib/topic';
 import { getDailyLimit, getTodayCount, incrementUsage } from '../lib/usage';
 import { askedToday, rememberAsked } from '../lib/asked';
-import { QUESTION_TYPES, SENSITIVE_TYPES, SITE } from '../config';
+import { SITE } from '../config';
 import Glyph from '../components/react/Glyph';
 import DayanCast, { castMissing, coinNumbers, type DayanMode } from '../components/react/DayanCast';
 import DayanResult from '../components/react/DayanResult';
@@ -28,14 +30,15 @@ type AiState =
   | { status: 'streaming' | 'done' | 'interrupted'; text: string }
   | { status: 'error'; message: string };
 
-/** 起卦當下的卦、問題與類型；之後改表單不影響已經出來的結果 */
+/** 起卦當下的卦與問題；之後改表單不影響已經出來的結果 */
 interface Asked {
   /** 每次起卦不同，讓結果畫面從頭播放 */
   id: number;
   r: DayanReading;
   byNumbers: boolean;
-  type: string;
   question: string;
+  /** 從問題看出來的方面，最多兩個；看不出來是空的 */
+  topics: Topic[];
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -43,7 +46,6 @@ const NO_COINS = ['', '', '', '', '', ''];
 
 export default function FortuneApp() {
   const { user, loading } = useAuth();
-  const [questionType, setQuestionType] = useState('');
   const [question, setQuestion] = useState('');
   const [nums, setNums] = useState<[string, string, string]>(['', '', '']);
   const [method, setMethod] = useState<'number' | 'dayan'>(() => (location.hash === '#dayan' ? 'dayan' : 'number'));
@@ -112,13 +114,12 @@ export default function FortuneApp() {
   function start(all: boolean) {
     setError('');
     setInfo('');
-    const urgent = urgentHelp(question, questionType);
+    const urgent = urgentHelp(question);
     setHelp(urgent);
     if (urgent) {
       setAsked(null);
       return;
     }
-    if (!questionType) return setError('請選擇問題類型');
 
     let n = nums.map((s) => (s.trim() === '' ? null : Number(s)));
     let numbers: LineNumber[] | null = null;
@@ -158,10 +159,10 @@ export default function FortuneApp() {
     }
 
     if (numbers) {
-      show({ id: Date.now(), r: dayanReading(numbers), byNumbers: false, type: questionType, question: q });
+      show({ id: Date.now(), r: dayanReading(numbers), byNumbers: false, question: q, topics: guessTopics(q) });
     } else {
       const { base, yao } = castByNumbers(...(n as [number, number, number]));
-      show({ id: Date.now(), r: readingFromLabel(base.num, yao.pos)!, byNumbers: true, type: questionType, question: q });
+      show({ id: Date.now(), r: readingFromLabel(base.num, yao.pos)!, byNumbers: true, question: q, topics: guessTopics(q) });
     }
   }
 
@@ -188,7 +189,7 @@ export default function FortuneApp() {
       .catch(() => latest.current === token && setNotesFailed(true));
     // 儲存失敗不影響看結果
     recordRef.current = user
-      ? saveRecord(user, { base: r.base, changed: r.changed, yao: { pos: movingLabel(r) } }, next.type, next.question).catch(() => null)
+      ? saveRecord(user, { base: r.base, changed: r.changed, yao: { pos: movingLabel(r) } }, questionTypeOf(next.question), next.question).catch(() => null)
       : Promise.resolve(null);
     // 未部署 Worker：由前端計次（僅供顯示剩餘次數）
     if (user && !SITE.workerUrl) incrementUsage(user.uid).then(refreshUsage, () => {});
@@ -197,13 +198,13 @@ export default function FortuneApp() {
   /** 使用者按了才呼叫 AI（每天有次數上限） */
   async function askAi() {
     if (!asked || !user || busy) return;
-    const { r, type, question: q } = asked;
+    const { r, question: q } = asked;
     const record = recordRef.current;
     setBusy(true);
     setAi({ status: 'streaming', text: '' });
     try {
       const token = await user.getIdToken();
-      const res = await streamInterpretation(SITE.workerUrl, token, askPayload(r, type, q, notes), (text) => setAi({ status: 'streaming', text }));
+      const res = await streamInterpretation(SITE.workerUrl, token, askPayload(r, q, notes), (text) => setAi({ status: 'streaming', text }));
       if (res.ok) {
         setAi({ status: 'done', text: res.text });
         record.then((id) => (id ? saveInterpretation(id, res.text) : undefined)).catch(() => {});
@@ -255,12 +256,11 @@ export default function FortuneApp() {
     }
   }
 
-  const sensitive = SENSITIVE_TYPES.includes(questionType);
   const showAi = ai.status === 'streaming' || ai.status === 'done' || ai.status === 'interrupted';
   const result = asked?.r ?? null;
   const canAskAi = Boolean(user && SITE.workerUrl);
   const showMore = asked && ai.status !== 'streaming' && ai.status !== 'done';
-  const prompt = asked ? askPrompt(asked.r, asked.type, asked.question, notes) : '';
+  const prompt = asked ? askPrompt(asked.r, asked.question, notes) : '';
   const badQuotes = asked && ai.status === 'done' ? unverifiedQuotes(ai.text, asked.r, notes) : [];
   const single = asked?.byNumbers ? asked.r.base.yao[asked.r.moving[0]] : null;
   const loginHref = `/login.html?returnTo=${encodeURIComponent('/fortune.html')}`;
@@ -294,25 +294,6 @@ export default function FortuneApp() {
         <p className="muted">不誠不占、不義不占、不疑不占。靜下心，想清楚一件真正想問的事。</p>
 
         <div className="field">
-          <label htmlFor="f-type">問題類型</label>
-          <select id="f-type" className="select" value={questionType} onChange={(e) => setQuestionType(e.target.value)} disabled={casting} required>
-            <option value="">請選擇…</option>
-            {QUESTION_TYPES.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-        </div>
-        {sensitive && (
-          <p className="notice" role="note">
-            {questionType === '健康'
-              ? '健康與醫療的重大決定，請以醫師的專業意見為主；占卜解讀只能作為反思參考。'
-              : '投資與財務的重大決定，請諮詢專業顧問並審慎評估風險；占卜解讀只能作為反思參考。'}
-          </p>
-        )}
-
-        <div className="field">
           <label htmlFor="f-q">你的問題</label>
           <textarea
             id="f-q"
@@ -320,6 +301,7 @@ export default function FortuneApp() {
             rows={3}
             maxLength={300}
             placeholder="例如：這份新工作適合我嗎？"
+            aria-describedby="f-q-hint"
             value={question}
             disabled={casting}
             onChange={(e) => {
@@ -327,6 +309,9 @@ export default function FortuneApp() {
               setDupWarning(false);
             }}
           />
+          <p id="f-q-hint" className="muted small">
+            不用選類別，直接寫就好。寫得具體一點，回覆會更貼近你的事。
+          </p>
         </div>
 
         <div className="field">
@@ -455,11 +440,12 @@ export default function FortuneApp() {
             </div>
           )}
 
-          <Answer reading={result} byNumbers={asked.byNumbers} type={asked.type} notes={notes} failed={notesFailed} />
+          <Answer key={`answer-${asked.id}`} reading={result} byNumbers={asked.byNumbers} topics={asked.topics} notes={notes} failed={notesFailed} />
 
           {showAi && (
             <div className="card card-lg stack" style={{ '--stack-gap': '12px' } as React.CSSProperties}>
               <h3 className="card-title">AI 接著你的問題說</h3>
+              {(asked.topics.includes('健康') || /醫[生師]|[吃用停]藥|開刀|手術|治療/.test(ai.text)) && <p className="notice">{AI_HEALTH_NOTE}</p>}
               <div className="ai-text" aria-live="polite" aria-busy={ai.status === 'streaming'}>
                 {cleanAiText(ai.text) || '解卦中…'}
               </div>
@@ -487,7 +473,7 @@ export default function FortuneApp() {
                 <>
                   <p className="muted">
                     {canAskAi ? (
-                      '上面的回覆是照經文寫好的。AI 可以把它接到你寫的問題上，不會另外解經。'
+                      '上面的回覆是照經文寫好的。AI 會自己看你問的是哪方面的事，把它接到你的問題上，不會另外解經。'
                     ) : SITE.workerUrl ? (
                       <>
                         <a href={loginHref}>登入</a>後可以請 AI 把上面的意思接到你寫的問題上；也可以複製提示詞，貼到 ChatGPT。
