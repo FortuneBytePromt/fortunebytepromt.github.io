@@ -1,0 +1,1 @@
+var e={工作:0,感情:1,財運:2,學業:3,家庭:4,人際:5,健康:6},t=e=>`/gua/note/${String(e).padStart(2,`0`)}.json`;function n(t,n){let r=t.replies[n+1];return[`感情`,`工作`,`財運`].map(t=>({topic:t,text:r[e[t]]}))}function r(e,t){let n=Date.parse(`${e}T00:00:00Z`);return Array.from({length:t},(e,t)=>new Date(n-(t+1)*864e5).toISOString().slice(0,10))}export{n as i,t as n,r,e as t};

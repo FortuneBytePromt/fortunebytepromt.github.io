@@ -1,0 +1,5956 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//FortuneByte//Daily Hexagram//ZH-TW
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:每日一卦
+X-WR-TIMEZONE:Asia/Taipei
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:daily-20261225@fortunebytepromt.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:今日一卦：雷風恆・上六
+DESCRIPTION:不停改變方向，什麼都留不住。先安定下來。\n\
+ n今日變爻 上六：一直震動不停，凶險。\n雷風恆：長久
+ 靠的是持續調整，方向不變，做法可以變。\n卦辭：恆，
+ 亨，无咎，利貞，利有攸往。\n之卦：火風鼎\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20261226@fortunebytepromt.github.io
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:今日一卦：澤天夬・九三
+DESCRIPTION:決定可以堅定，表情不必寫在臉上。會被誤會，
+ 但問心無愧。\n\n今日變爻 九三：怒氣顯在臉上，有凶險
+ 。君子果斷決絕，獨自走路遇到雨，淋濕了還惹來不滿
+ ，沒有過錯。\n澤天夬：該做決定了。公開說明、保持警
+ 覺，不要靠武力解決。\n卦辭：夬，揚于王庭，孚號有厲
+ 。告自邑，不利即戎，利有攸往。\n之卦：兌為澤\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20261227@fortunebytepromt.github.io
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:今日一卦：山澤損・六三
+DESCRIPTION:關係裡人太多會不穩。專心對待一個人或一件事
+ 。\n\n今日變爻 六三：三個人同行，就會減少一個人；一
+ 個人走，就會得到朋友。\n山澤損：先減少，再得到。減
+ 掉多餘的欲望和開銷，心意要足夠。\n卦辭：損，有孚，
+ 元吉，无咎，可貞，利有攸往。曷之用？二簋可用享。\n
+ 之卦：山天大畜\n\n完整解讀：https://fortunebytepromt.github.io
+ /daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20261228@fortunebytepromt.github.io
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:今日一卦：雷山小過・九三
+DESCRIPTION:太有自信而忽略小風險，多一層防備比較好。\n\
+ n今日變爻 九三：不過分防備，就可能被人傷害，凶險。
+ \n雷山小過：稍微超過一點沒關係。適合做小事、放低姿
+ 態，不適合往高處飛。\n卦辭：小過，亨，利貞。可小事
+ ，不可大事。飛鳥遺之音，不宜上，宜下，大吉。\n之卦
+ ：雷地豫\n\n完整解讀：https://fortunebytepromt.github.io/daily.ht
+ ml
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20261229@fortunebytepromt.github.io
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:今日一卦：風水渙・六四
+DESCRIPTION:離開小圈子，會得到更大的支持。\n\n今日變爻 
+ 六四：散開自己的小團體，大吉。散開之後反而聚成山
+ 丘，不是平常人想得到的。\n風水渙：把凍住的東西吹散
+ 。放下小圈子和私心，人心會重新聚起來。\n卦辭：渙，
+ 亨。王假有廟，利涉大川，利貞。\n之卦：天水訟\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20261230@fortunebytepromt.github.io
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:今日一卦：山地剝・六三
+DESCRIPTION:離開不好的圈子，選擇站在正當的一邊，雖然孤
+ 單但沒事。\n\n今日變爻 六三：處在剝蝕之中，沒有過錯
+ 。\n山地剝：根基正在一層層流失。先停下來固本，留住
+ 最後那顆果子。\n卦辭：剝，不利有攸往。\n之卦：艮為
+ 山\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20261231@fortunebytepromt.github.io
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:今日一卦：天雷无妄・初九
+DESCRIPTION:憑著單純的初衷去做，會順利。\n\n今日變爻 初
+ 九：真實不虛妄，前往吉利。\n天雷无妄：照實做，不耍
+ 心機、不預設結果。動機不正，路就會出問題。\n卦辭：
+ 无妄，元亨利貞。其匪正有眚，不利有攸往。\n之卦：天
+ 地否\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270101@fortunebytepromt.github.io
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:今日一卦：震為雷・上六
+DESCRIPTION:別人的事件給了你警告，趁早準備。這時先不要
+ 做大決定。\n\n今日變爻 上六：雷聲使人發抖，眼神慌亂
+ ，前進凶險。雷沒有打到自己，只打到鄰居，沒有過錯
+ 。親戚間會有閒話。\n震為雷：突然一聲雷。先害怕、再
+ 反省，手上重要的東西別掉。\n卦辭：震亨，震來虩虩，
+ 笑言啞啞。震驚百里，不喪匕鬯。\n之卦：火雷噬嗑\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270102@fortunebytepromt.github.io
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:今日一卦：風火家人・初九
+DESCRIPTION:規矩趁早說清楚，之後可以少掉很多爭執。\n\n
+ 今日變爻 初九：一開始就在家裡立好規矩，後悔消失。\
+ n風火家人：先把家裡安頓好。說話有內容，做事有恆心
+ ，家就穩了。\n卦辭：家人，利女貞。\n之卦：風山漸\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270103@fortunebytepromt.github.io
+DTSTAMP:20270103T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:今日一卦：天火同人・九四
+DESCRIPTION:本來想開戰，想通了就停手。這是明智的決定。
+ \n\n今日變爻 九四：登上了城牆，卻不去攻打，吉利。\n
+ 天火同人：和人同心，範圍越開放越好。理念相同，比
+ 關係親近更重要。\n卦辭：同人于野，亨。利涉大川，利
+ 君子貞。\n之卦：風火家人\n\n完整解讀：https://fortunebytep
+ romt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270104@fortunebytepromt.github.io
+DTSTAMP:20270104T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:今日一卦：山澤損・上九
+DESCRIPTION:成功後能照顧大家，會得到全心投入的夥伴。\n\
+ n今日變爻 上九：不減損別人，反而使人受益，沒有過錯
+ ，守正吉利，適合前往。得到人心，不分你我的家。\n山
+ 澤損：先減少，再得到。減掉多餘的欲望和開銷，心意
+ 要足夠。\n卦辭：損，有孚，元吉，无咎，可貞，利有攸
+ 往。曷之用？二簋可用享。\n之卦：地澤臨\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270105@fortunebytepromt.github.io
+DTSTAMP:20270105T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:今日一卦：火地晉・初六
+DESCRIPTION:剛開始沒人認識你，不必急著證明，繼續做就好
+ 。\n\n今日變爻 初六：想前進卻被阻擋，守正吉利。還沒
+ 有得到信任，寬裕以對，沒有過錯。\n火地晉：太陽升上
+ 地面，能力被看見，適合往前走。\n卦辭：晉，康侯用錫
+ 馬蕃庶，晝日三接。\n之卦：火雷噬嗑\n\n完整解讀：https
+ ://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270106@fortunebytepromt.github.io
+DTSTAMP:20270106T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:今日一卦：地山謙・上六
+DESCRIPTION:力量先用來整理自己內部的問題，不必向外爭。
+ \n\n今日變爻 上六：謙虛的名聲遠播，適合出兵，征討自
+ 己的城邑。\n地山謙：有實力而不張揚。謙卦六爻沒有一
+ 個凶字，能有好的結尾。\n卦辭：謙，亨，君子有終。\n
+ 之卦：艮為山\n\n完整解讀：https://fortunebytepromt.github.io/da
+ ily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270107@fortunebytepromt.github.io
+DTSTAMP:20270107T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:今日一卦：火天大有・初九
+DESCRIPTION:剛開始富足，還沒遇到麻煩。記住沒錢沒資源時
+ 的日子，別太早鬆懈。\n\n今日變爻 初九：還沒有牽涉到
+ 禍害，沒有過錯；記得艱難，就能一直沒有過錯。\n火天
+ 大有：豐收的時候。擁有得多，更要守分寸、懂得分享
+ 。\n卦辭：大有，元亨。\n之卦：火風鼎\n\n完整解讀：htt
+ ps://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270108@fortunebytepromt.github.io
+DTSTAMP:20270108T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:今日一卦：火天大有・上九
+DESCRIPTION:做對了事情，自然有人幫。這是非常好的一爻。
+ \n\n今日變爻 上九：得到上天的保佑，吉利，沒有不順利
+ 的。\n火天大有：豐收的時候。擁有得多，更要守分寸、
+ 懂得分享。\n卦辭：大有，元亨。\n之卦：雷天大壯\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270109@fortunebytepromt.github.io
+DTSTAMP:20270109T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:今日一卦：兌為澤・上六
+DESCRIPTION:用快樂吸引別人，短期有效，不容易長久。\n\n
+ 今日變爻 上六：引誘別人一起喜悅。\n兌為澤：讓人開
+ 心，也讓自己開心。真誠的喜悅會長久，討好的不會。\n
+ 卦辭：兌，亨利貞。\n之卦：天澤履\n\n完整解讀：https://
+ fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270110@fortunebytepromt.github.io
+DTSTAMP:20270110T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:今日一卦：水山蹇・初六
+DESCRIPTION:看到困難就先回頭，是聰明的做法。\n\n今日變
+ 爻 初六：前往會艱難，回來會得到稱譽。\n水山蹇：前
+ 面有水，後面有山。先停下來檢查自己，再找人幫忙。\n
+ 卦辭：蹇，利西南，不利東北。利見大人，貞吉。\n之卦
+ ：水火既濟\n\n完整解讀：https://fortunebytepromt.github.io/daily
+ .html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270111@fortunebytepromt.github.io
+DTSTAMP:20270111T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:今日一卦：雷地豫・九四
+DESCRIPTION:你是凝聚眾人的中心。放心帶頭，信任同伴。\n\
+ n今日變爻 九四：大家因為你而快樂，大有收穫。不要懷
+ 疑，朋友會像頭髮束在簪子上一樣聚過來。\n雷地豫：氣
+ 氛正好，適合動員大家。快樂可以，別沉迷，也別忘了
+ 準備。\n卦辭：豫，利建侯、行師。\n之卦：坤為地\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270112@fortunebytepromt.github.io
+DTSTAMP:20270112T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:今日一卦：火澤睽・九四
+DESCRIPTION:找到一個能互相信任的人，就不怕了。\n\n今日
+ 變爻 九四：在乖離中感到孤單，遇見好人。彼此信任，
+ 雖危險但沒有過錯。\n火澤睽：方向不同，看法不合。先
+ 從小事合作，誤會會慢慢解開。\n卦辭：睽，小事吉。\n
+ 之卦：山澤損\n\n完整解讀：https://fortunebytepromt.github.io/da
+ ily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270113@fortunebytepromt.github.io
+DTSTAMP:20270113T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:今日一卦：乾為天・九二
+DESCRIPTION:能力開始被看見。主動找前輩或有見識的人談，
+ 會比自己悶著做更有進展。\n\n今日變爻 九二：龍出現在
+ 田野上，適合去見有德行的人。\n乾為天：六爻全陽，力
+ 量充足。真正要看的是你現在站在哪個位置，該藏、該
+ 做，還是該收。\n卦辭：乾，元亨利貞。\n之卦：天火同
+ 人\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270114@fortunebytepromt.github.io
+DTSTAMP:20270114T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:今日一卦：震為雷・上六
+DESCRIPTION:別人的事件給了你警告，趁早準備。這時先不要
+ 做大決定。\n\n今日變爻 上六：雷聲使人發抖，眼神慌亂
+ ，前進凶險。雷沒有打到自己，只打到鄰居，沒有過錯
+ 。親戚間會有閒話。\n震為雷：突然一聲雷。先害怕、再
+ 反省，手上重要的東西別掉。\n卦辭：震亨，震來虩虩，
+ 笑言啞啞。震驚百里，不喪匕鬯。\n之卦：火雷噬嗑\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270115@fortunebytepromt.github.io
+DTSTAMP:20270115T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:今日一卦：天風姤・上九
+DESCRIPTION:姿態太高，不容易與人相遇，但也不會惹禍。\n\
+ n今日變爻 上九：碰到了角，有遺憾，沒有過錯。\n天風
+ 姤：沒有預期的相遇。先看清楚，不要急著定下來。\n卦
+ 辭：姤，女壯，勿用取女。\n之卦：澤風大過\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270116@fortunebytepromt.github.io
+DTSTAMP:20270116T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:今日一卦：地水師・六四
+DESCRIPTION:情勢不利時先撤，保留實力。撤退也是正常的戰
+ 術。\n\n今日變爻 六四：軍隊後退駐紮，沒有過錯。\n地
+ 水師：要打一場硬仗，先有紀律，再選對帶隊的人。\n卦
+ 辭：師，貞，丈人吉，无咎。\n之卦：雷水解\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270117@fortunebytepromt.github.io
+DTSTAMP:20270117T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:今日一卦：風澤中孚・初九
+DESCRIPTION:選定了就專心，不要一直看別的選項。\n\n今日
+ 變爻 初九：事先想清楚就吉利，另有心思就不得安寧。\
+ n風澤中孚：心裡真誠，連小豬小魚都感受得到。信任是
+ 過大河的船。\n卦辭：中孚，豚魚吉。利涉大川，利貞。
+ \n之卦：風水渙\n\n完整解讀：https://fortunebytepromt.github.io/
+ daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270118@fortunebytepromt.github.io
+DTSTAMP:20270118T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:今日一卦：天火同人・初九
+DESCRIPTION:走出去和不同的人往來，別只待在熟悉的角落。
+ \n\n今日變爻 初九：出門就與人同心，沒有過錯。\n天火
+ 同人：和人同心，範圍越開放越好。理念相同，比關係
+ 親近更重要。\n卦辭：同人于野，亨。利涉大川，利君子
+ 貞。\n之卦：天山遯\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270119@fortunebytepromt.github.io
+DTSTAMP:20270119T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:今日一卦：山火賁・上九
+DESCRIPTION:回到本色。不用再證明什麼，樸素最耐看。\n\n
+ 今日變爻 上九：用白色來裝飾，沒有過錯。\n山火賁：
+ 適度打扮會加分。外表負責讓人看見，內容才留得住人
+ 。\n卦辭：賁，亨，小利有攸往。\n之卦：地火明夷\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270120@fortunebytepromt.github.io
+DTSTAMP:20270120T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:今日一卦：風地觀・初六
+DESCRIPTION:只看到表面。如果你負責做決定，這樣看是不夠
+ 的。\n\n今日變爻 初六：像孩子一樣觀看，普通人沒有過
+ 錯，君子就會有遺憾。\n風地觀：先看清楚再動。你在觀
+ 察別人，別人也在看你。\n卦辭：觀，盥而不薦，有孚顒
+ 若。\n之卦：風雷益\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270121@fortunebytepromt.github.io
+DTSTAMP:20270121T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:今日一卦：雷火豐・九四
+DESCRIPTION:環境昏暗，仍能遇到合適的夥伴。\n\n今日變爻 
+ 九四：遮光的簾子太大，正午看得見北斗星，遇到相當
+ 的主人，吉利。\n雷火豐：正在最盛大的時候。趁光線最
+ 好把事情做完，也要記得太陽會西斜。\n卦辭：豐，亨，
+ 王假之。勿憂，宜日中。\n之卦：地火明夷\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270122@fortunebytepromt.github.io
+DTSTAMP:20270122T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:今日一卦：水山蹇・初六
+DESCRIPTION:看到困難就先回頭，是聰明的做法。\n\n今日變
+ 爻 初六：前往會艱難，回來會得到稱譽。\n水山蹇：前
+ 面有水，後面有山。先停下來檢查自己，再找人幫忙。\n
+ 卦辭：蹇，利西南，不利東北。利見大人，貞吉。\n之卦
+ ：水火既濟\n\n完整解讀：https://fortunebytepromt.github.io/daily
+ .html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270123@fortunebytepromt.github.io
+DTSTAMP:20270123T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:今日一卦：山雷頤・六四
+DESCRIPTION:為了照顧更多人而向下尋求幫助，目標明確，沒
+ 有問題。\n\n今日變爻 六四：顛倒過來求養，吉利。像老
+ 虎一樣專注地看，欲望持續不斷，沒有過錯。\n山雷頤：
+ 看你用什麼養自己。吃進去的、說出來的，都要挑選。\n
+ 卦辭：頤貞吉，觀頤，自求口實。\n之卦：火雷噬嗑\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270124@fortunebytepromt.github.io
+DTSTAMP:20270124T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:今日一卦：火雷噬嗑・六三
+DESCRIPTION:處理老問題時遇到反彈，不舒服但要撐過去。\n\
+ n今日變爻 六三：咬到乾硬的臘肉，碰到毒，稍微有遺憾
+ ，沒有過錯。\n火雷噬嗑：中間卡了一個東西。咬斷它、
+ 處理掉，事情才會通。\n卦辭：噬嗑，亨，利用獄。\n之
+ 卦：離為火\n\n完整解讀：https://fortunebytepromt.github.io/daily
+ .html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270125@fortunebytepromt.github.io
+DTSTAMP:20270125T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:今日一卦：火天大有・六五
+DESCRIPTION:對人真誠，該堅持的時候也堅持。大家親近你，
+ 也尊重你。\n\n今日變爻 六五：用誠信與人交往，又有威
+ 嚴，吉利。\n火天大有：豐收的時候。擁有得多，更要守
+ 分寸、懂得分享。\n卦辭：大有，元亨。\n之卦：乾為天\
+ n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270126@fortunebytepromt.github.io
+DTSTAMP:20270126T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:今日一卦：雷山小過・九四
+DESCRIPTION:維持現況、保持彈性，不必主動出擊。\n\n今日
+ 變爻 九四：沒有過錯，不過分，而能遇合。前往有危險
+ ，必須警戒，不要一直固執。\n雷山小過：稍微超過一點
+ 沒關係。適合做小事、放低姿態，不適合往高處飛。\n卦
+ 辭：小過，亨，利貞。可小事，不可大事。飛鳥遺之音
+ ，不宜上，宜下，大吉。\n之卦：地山謙\n\n完整解讀：ht
+ tps://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270127@fortunebytepromt.github.io
+DTSTAMP:20270127T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:今日一卦：澤風大過・上六
+DESCRIPTION:明知危險還是去做，結果不好，但動機值得尊敬
+ 。先評估自己能不能承受。\n\n今日變爻 上六：涉水過深
+ 淹過頭頂，凶險，沒有過錯。\n澤風大過：屋樑已經壓彎
+ 了。撐著不動會垮，要用非常的方法減輕負擔。\n卦辭：
+ 大過，棟橈。利有攸往，亨。\n之卦：天風姤\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270128@fortunebytepromt.github.io
+DTSTAMP:20270128T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:今日一卦：艮為山・六四
+DESCRIPTION:能夠管住自己，就很好了。\n\n今日變爻 六四：
+ 停住身體，沒有過錯。\n艮為山：該停的時候好好停下來
+ 。心靜了，才看得清楚下一步。\n卦辭：艮其背，不獲其
+ 身。行其庭，不見其人，无咎。\n之卦：火山旅\n\n完整
+ 解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270129@fortunebytepromt.github.io
+DTSTAMP:20270129T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:今日一卦：山火賁・九三
+DESCRIPTION:正在最好看的時候，別沉醉在外表裡。\n\n今日
+ 變爻 九三：裝飾得光澤潤澤，永遠守正就吉利。\n山火
+ 賁：適度打扮會加分。外表負責讓人看見，內容才留得
+ 住人。\n卦辭：賁，亨，小利有攸往。\n之卦：山雷頤\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270130@fortunebytepromt.github.io
+DTSTAMP:20270130T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:今日一卦：兌為澤・六三
+DESCRIPTION:為了利益去取悅別人，很快會被看穿。\n\n今日
+ 變爻 六三：主動來討好求歡，凶險。\n兌為澤：讓人開
+ 心，也讓自己開心。真誠的喜悅會長久，討好的不會。\n
+ 卦辭：兌，亨利貞。\n之卦：澤天夬\n\n完整解讀：https://
+ fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270131@fortunebytepromt.github.io
+DTSTAMP:20270131T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:今日一卦：天風姤・九四
+DESCRIPTION:失去了人心或資源，因為你疏遠了他們。\n\n今
+ 日變爻 九四：廚房裡沒有魚，引起凶險。\n天風姤：沒
+ 有預期的相遇。先看清楚，不要急著定下來。\n卦辭：姤
+ ，女壯，勿用取女。\n之卦：巽為風\n\n完整解讀：https://
+ fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270201@fortunebytepromt.github.io
+DTSTAMP:20270201T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:今日一卦：山雷頤・六四
+DESCRIPTION:為了照顧更多人而向下尋求幫助，目標明確，沒
+ 有問題。\n\n今日變爻 六四：顛倒過來求養，吉利。像老
+ 虎一樣專注地看，欲望持續不斷，沒有過錯。\n山雷頤：
+ 看你用什麼養自己。吃進去的、說出來的，都要挑選。\n
+ 卦辭：頤貞吉，觀頤，自求口實。\n之卦：火雷噬嗑\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270202@fortunebytepromt.github.io
+DTSTAMP:20270202T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:今日一卦：火澤睽・九二
+DESCRIPTION:正式管道談不攏，私下偶然見面反而能談開。\n\
+ n今日變爻 九二：在小巷裡遇見主人，沒有過錯。\n火澤
+ 睽：方向不同，看法不合。先從小事合作，誤會會慢慢
+ 解開。\n卦辭：睽，小事吉。\n之卦：火雷噬嗑\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270203@fortunebytepromt.github.io
+DTSTAMP:20270203T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:今日一卦：澤雷隨・初九
+DESCRIPTION:情況變了就跟著調整。多出去聽不同的意見，別
+ 只聽身邊人的話。\n\n今日變爻 初九：職務或主張有了改
+ 變，守正吉利。走出門與人往來會有功績。\n澤雷隨：順
+ 著時機走。跟隨之前先選對人，也要接受有得就有失。\n
+ 卦辭：隨，元亨利貞，无咎。\n之卦：澤地萃\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270204@fortunebytepromt.github.io
+DTSTAMP:20270204T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:今日一卦：火雷噬嗑・六五
+DESCRIPTION:有權力裁決，要公正也要小心，結果會不錯。\n\
+ n今日變爻 六五：咬乾肉，得到黃金。守正而心懷危懼，
+ 沒有過錯。\n火雷噬嗑：中間卡了一個東西。咬斷它、處
+ 理掉，事情才會通。\n卦辭：噬嗑，亨，利用獄。\n之卦
+ ：天雷无妄\n\n完整解讀：https://fortunebytepromt.github.io/daily
+ .html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270205@fortunebytepromt.github.io
+DTSTAMP:20270205T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:今日一卦：風水渙・九五
+DESCRIPTION:公開說清楚，並且願意拿出資源。\n\n今日變爻 
+ 九五：像出汗一樣發布重大的命令，君王散發自己的積
+ 蓄，沒有過錯。\n風水渙：把凍住的東西吹散。放下小圈
+ 子和私心，人心會重新聚起來。\n卦辭：渙，亨。王假有
+ 廟，利涉大川，利貞。\n之卦：山水蒙\n\n完整解讀：https
+ ://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270206@fortunebytepromt.github.io
+DTSTAMP:20270206T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:今日一卦：火天大有・初九
+DESCRIPTION:剛開始富足，還沒遇到麻煩。記住沒錢沒資源時
+ 的日子，別太早鬆懈。\n\n今日變爻 初九：還沒有牽涉到
+ 禍害，沒有過錯；記得艱難，就能一直沒有過錯。\n火天
+ 大有：豐收的時候。擁有得多，更要守分寸、懂得分享
+ 。\n卦辭：大有，元亨。\n之卦：火風鼎\n\n完整解讀：htt
+ ps://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270207@fortunebytepromt.github.io
+DTSTAMP:20270207T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:今日一卦：風天小畜・九二
+DESCRIPTION:有人跟你有同樣的想法，互相提醒著回到正軌，
+ 會比一個人容易。\n\n今日變爻 九二：和同伴牽著一起回
+ 來，吉利。\n風天小畜：雲已經很厚，雨還沒下。力量累
+ 積到一半，先做小事、修養自己。\n卦辭：小畜，亨。密
+ 雲不雨，自我西郊。\n之卦：風火家人\n\n完整解讀：https
+ ://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270208@fortunebytepromt.github.io
+DTSTAMP:20270208T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:今日一卦：風火家人・九五
+DESCRIPTION:以身作則，讓家人願意跟著做，不靠威嚇。\n\n
+ 今日變爻 九五：君王用感化的方式治理家，不必憂慮，
+ 吉利。\n風火家人：先把家裡安頓好。說話有內容，做事
+ 有恆心，家就穩了。\n卦辭：家人，利女貞。\n之卦：山
+ 火賁\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270209@fortunebytepromt.github.io
+DTSTAMP:20270209T000000Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:今日一卦：地雷復・六五
+DESCRIPTION:自己反省、踏實地改，不需要別人催。\n\n今日
+ 變爻 六五：敦厚篤實地回復，沒有後悔。\n地雷復：陽
+ 氣從底下重新生出來。回到正軌就好，力量還小，慢慢
+ 養。\n卦辭：復，亨。出入无疾，朋來无咎。反復其道，
+ 七日來復，利有攸往。\n之卦：水雷屯\n\n完整解讀：https
+ ://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270210@fortunebytepromt.github.io
+DTSTAMP:20270210T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:今日一卦：坤為地・六三
+DESCRIPTION:功勞先讓給別人，事情自己做好。現在不是搶鋒
+ 頭的時候，做完的成果會說話。\n\n今日變爻 六三：把才
+ 華含藏起來，可以守正。跟著上位的人做事，不居功，
+ 但能把事情做完。\n坤為地：坤是承載與配合。跟著對的
+ 方向一步步做，會比自己搶在前面走得更遠。\n卦辭：坤
+ ，元亨，利牝馬之貞。君子有攸往，先迷後得主利。西
+ 南得朋，東北喪朋，安貞吉。\n之卦：地山謙\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270211@fortunebytepromt.github.io
+DTSTAMP:20270211T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:今日一卦：水澤節・上六
+DESCRIPTION:標準訂得太嚴，已經在消耗自己或身邊的人。放
+ 寬一點不算失敗，繼續硬撐才會出問題。\n\n今日變爻 上
+ 六：節制到讓人受苦，固守下去有凶險；懂得悔改，悔
+ 恨就會消失。\n水澤節：節是有限度。限度定得剛好，事
+ 情走得長久；定得太苦，自己先撐不下去。\n卦辭：節，
+ 亨。苦節不可貞。\n之卦：風澤中孚\n\n完整解讀：https://
+ fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270212@fortunebytepromt.github.io
+DTSTAMP:20270212T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:今日一卦：水雷屯・六四
+DESCRIPTION:自己走不動，就主動去找能幫忙的人。這時開口
+ 求助不丟臉，而且會成。\n\n今日變爻 六四：騎著馬繞圈
+ 子，去向合適的人求婚，前往吉利，沒有不順利的。\n水
+ 雷屯：萬事起頭難。先把根基和幫手安排好，不急著往
+ 外衝。\n卦辭：屯，元亨，利貞。勿用有攸往，利建侯。
+ \n之卦：澤雷隨\n\n完整解讀：https://fortunebytepromt.github.io/
+ daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270213@fortunebytepromt.github.io
+DTSTAMP:20270213T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:今日一卦：坎為水・初六
+DESCRIPTION:在困難裡又走錯一步。先停住，不要再往深處走
+ 。\n\n今日變爻 初六：在重重險陷中，又落入更深的坑洞
+ ，凶險。\n坎為水：一關接著一關。守住信念，照平常的
+ 節奏走，水終究會流出去。\n卦辭：習坎，有孚，維心亨
+ ，行有尚。\n之卦：水澤節\n\n完整解讀：https://fortunebytep
+ romt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270214@fortunebytepromt.github.io
+DTSTAMP:20270214T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:今日一卦：巽為風・初六
+DESCRIPTION:猶豫太久了，需要一點果斷。\n\n今日變爻 初六
+ ：進進退退，適合像武人那樣堅定守正。\n巽為風：像風
+ 一樣慢慢滲透。可以柔軟，但是方向要清楚。\n卦辭：巽
+ ，小亨，利有攸往，利見大人。\n之卦：風天小畜\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270215@fortunebytepromt.github.io
+DTSTAMP:20270215T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:今日一卦：山火賁・九三
+DESCRIPTION:正在最好看的時候，別沉醉在外表裡。\n\n今日
+ 變爻 九三：裝飾得光澤潤澤，永遠守正就吉利。\n山火
+ 賁：適度打扮會加分。外表負責讓人看見，內容才留得
+ 住人。\n卦辭：賁，亨，小利有攸往。\n之卦：山雷頤\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270216@fortunebytepromt.github.io
+DTSTAMP:20270216T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:今日一卦：風澤中孚・六四
+DESCRIPTION:為了更重要的方向，離開原本的夥伴，是可以的
+ 。\n\n今日變爻 六四：月亮快要圓了，馬失去了同伴，沒
+ 有過錯。\n風澤中孚：心裡真誠，連小豬小魚都感受得到
+ 。信任是過大河的船。\n卦辭：中孚，豚魚吉。利涉大川
+ ，利貞。\n之卦：天澤履\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270217@fortunebytepromt.github.io
+DTSTAMP:20270217T000000Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:今日一卦：澤風大過・九二
+DESCRIPTION:老的和新的互相幫忙，舊的局面有了生機。\n\n
+ 今日變爻 九二：枯萎的楊樹長出新芽，老先生娶到年輕
+ 妻子，沒有不順利的。\n澤風大過：屋樑已經壓彎了。撐
+ 著不動會垮，要用非常的方法減輕負擔。\n卦辭：大過，
+ 棟橈。利有攸往，亨。\n之卦：澤山咸\n\n完整解讀：https
+ ://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270218@fortunebytepromt.github.io
+DTSTAMP:20270218T000000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:今日一卦：火風鼎・上九
+DESCRIPTION:剛柔並濟，成果圓滿。\n\n今日變爻 上九：鼎有
+ 玉做的槓，大吉，沒有不順利的。\n火風鼎：鼎立起來了
+ ，可以煮出新的東西。先看自己撐不撐得住。\n卦辭：鼎
+ ，元吉亨。\n之卦：雷風恆\n\n完整解讀：https://fortunebytep
+ romt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270219@fortunebytepromt.github.io
+DTSTAMP:20270219T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:今日一卦：天風姤・初六
+DESCRIPTION:小問題在剛出現時就要煞住，放任會越來越大。
+ \n\n今日變爻 初六：繫在堅固的煞車上，守正吉利。若有
+ 所前往會看見凶險，像瘦弱的豬躁動不安。\n天風姤：沒
+ 有預期的相遇。先看清楚，不要急著定下來。\n卦辭：姤
+ ，女壯，勿用取女。\n之卦：乾為天\n\n完整解讀：https://
+ fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270220@fortunebytepromt.github.io
+DTSTAMP:20270220T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:今日一卦：澤雷隨・九五
+DESCRIPTION:相信值得相信的人，彼此都好。\n\n今日變爻 九
+ 五：對美善的人事抱持誠信，吉利。\n澤雷隨：順著時機
+ 走。跟隨之前先選對人，也要接受有得就有失。\n卦辭：
+ 隨，元亨利貞，无咎。\n之卦：震為雷\n\n完整解讀：https
+ ://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270221@fortunebytepromt.github.io
+DTSTAMP:20270221T000000Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:今日一卦：風山漸・九五
+DESCRIPTION:被阻隔一段時間，最後還是會達成。\n\n今日變
+ 爻 九五：鴻雁飛到山陵，妻子三年沒有懷孕，最後沒有
+ 人能阻擋，吉利。\n風山漸：一步一步來。照順序走，慢
+ ，但是站得穩。\n卦辭：漸，女歸吉，利貞。\n之卦：艮
+ 為山\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270222@fortunebytepromt.github.io
+DTSTAMP:20270222T000000Z
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:今日一卦：雷地豫・六三
+DESCRIPTION:靠討好別人換取好處，早點停下來。\n\n今日變
+ 爻 六三：張大眼睛仰望別人取樂，會後悔；醒悟太慢，
+ 還會更後悔。\n雷地豫：氣氛正好，適合動員大家。快樂
+ 可以，別沉迷，也別忘了準備。\n卦辭：豫，利建侯、行
+ 師。\n之卦：雷山小過\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270223@fortunebytepromt.github.io
+DTSTAMP:20270223T000000Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:今日一卦：巽為風・六四
+DESCRIPTION:順著正確的人做事，收穫豐富。\n\n今日變爻 六
+ 四：後悔消失，打獵得到三種獵物。\n巽為風：像風一樣
+ 慢慢滲透。可以柔軟，但是方向要清楚。\n卦辭：巽，小
+ 亨，利有攸往，利見大人。\n之卦：天風姤\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270224@fortunebytepromt.github.io
+DTSTAMP:20270224T000000Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:今日一卦：天山遯・九五
+DESCRIPTION:時機、理由、態度都剛好，大家好聚好散。\n\n
+ 今日變爻 九五：美好的退避，守正吉利。\n天山遯：該
+ 退的時候就退，退得早、退得有風度，是一種能力。\n卦
+ 辭：遯亨，小利貞。\n之卦：火山旅\n\n完整解讀：https://
+ fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270225@fortunebytepromt.github.io
+DTSTAMP:20270225T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:今日一卦：火山旅・上九
+DESCRIPTION:在別人的地方太高調，樂極生悲。\n\n今日變爻 
+ 上九：鳥的巢被燒掉，旅人先笑，後來大哭，在邊界丟
+ 了牛，凶險。\n火山旅：人在旅途，暫時落腳。態度謙和
+ ，保管好錢和朋友。\n卦辭：旅，小亨，旅貞吉。\n之卦
+ ：雷山小過\n\n完整解讀：https://fortunebytepromt.github.io/daily
+ .html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270226@fortunebytepromt.github.io
+DTSTAMP:20270226T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:今日一卦：坎為水・六四
+DESCRIPTION:不需要排場，簡單真誠的溝通最能打動人。\n\n
+ 今日變爻 六四：一樽酒、兩碗飯，用瓦器盛著，從窗口
+ 遞進去，最後沒有過錯。\n坎為水：一關接著一關。守住
+ 信念，照平常的節奏走，水終究會流出去。\n卦辭：習坎
+ ，有孚，維心亨，行有尚。\n之卦：澤水困\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270227@fortunebytepromt.github.io
+DTSTAMP:20270227T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:今日一卦：離為火・六二
+DESCRIPTION:不過分、不偏激，溫和的亮度最長久。\n\n今日
+ 變爻 六二：黃色的光明，大吉。\n離為火：火要有東西
+ 可燒才會亮。找對依附的對象，熱情才能持久。\n卦辭：
+ 離，利貞，亨，畜牝牛吉。\n之卦：火天大有\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270228@fortunebytepromt.github.io
+DTSTAMP:20270228T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:今日一卦：風火家人・六四
+DESCRIPTION:善於持家理財，全家受益。\n\n今日變爻 六四：
+ 讓家裡富足，大吉。\n風火家人：先把家裡安頓好。說話
+ 有內容，做事有恆心，家就穩了。\n卦辭：家人，利女貞
+ 。\n之卦：天火同人\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270301@fortunebytepromt.github.io
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:今日一卦：地澤臨・六四
+DESCRIPTION:人到比話到重要。去現場、當面談。\n\n今日變
+ 爻 六四：親自到場去親近，沒有過錯。\n地澤臨：好時
+ 機正在靠近，主動去做。同時記得好景有期限。\n卦辭：
+ 臨，元亨利貞，至于八月有凶。\n之卦：雷澤歸妹\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270302@fortunebytepromt.github.io
+DTSTAMP:20270302T000000Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+SUMMARY:今日一卦：雷澤歸妹・六三
+DESCRIPTION:期待太高或方法不對，要重新調整位置。\n\n今
+ 日變爻 六三：等著出嫁，結果回去以陪嫁的身分出嫁。\
+ n雷澤歸妹：衝動走在順序前面。先停一下，想清楚這樣
+ 能不能長久。\n卦辭：歸妹，征凶，无攸利。\n之卦：雷
+ 天大壯\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270303@fortunebytepromt.github.io
+DTSTAMP:20270303T000000Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270304
+SUMMARY:今日一卦：兌為澤・六三
+DESCRIPTION:為了利益去取悅別人，很快會被看穿。\n\n今日
+ 變爻 六三：主動來討好求歡，凶險。\n兌為澤：讓人開
+ 心，也讓自己開心。真誠的喜悅會長久，討好的不會。\n
+ 卦辭：兌，亨利貞。\n之卦：澤天夬\n\n完整解讀：https://
+ fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270304@fortunebytepromt.github.io
+DTSTAMP:20270304T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:今日一卦：山風蠱・六四
+DESCRIPTION:睜一隻眼閉一隻眼，問題會更大。現在不處理，
+ 以後更難。\n\n今日變爻 六四：寬容父親留下的弊病，繼
+ 續下去會有遺憾。\n山風蠱：問題放太久已經壞了。現在
+ 動手整頓，反而是新的開始。\n卦辭：蠱，元亨，利涉大
+ 川。先甲三日，後甲三日。\n之卦：火風鼎\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270305@fortunebytepromt.github.io
+DTSTAMP:20270305T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:今日一卦：水山蹇・初六
+DESCRIPTION:看到困難就先回頭，是聰明的做法。\n\n今日變
+ 爻 初六：前往會艱難，回來會得到稱譽。\n水山蹇：前
+ 面有水，後面有山。先停下來檢查自己，再找人幫忙。\n
+ 卦辭：蹇，利西南，不利東北。利見大人，貞吉。\n之卦
+ ：水火既濟\n\n完整解讀：https://fortunebytepromt.github.io/daily
+ .html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270306@fortunebytepromt.github.io
+DTSTAMP:20270306T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:今日一卦：火雷噬嗑・九四
+DESCRIPTION:最難啃的一關。剛直加上耐心，會找到關鍵證據
+ 或突破口。\n\n今日變爻 九四：咬帶骨的乾肉，得到金屬
+ 箭頭。利於在艱難中守正，吉利。\n火雷噬嗑：中間卡了
+ 一個東西。咬斷它、處理掉，事情才會通。\n卦辭：噬嗑
+ ，亨，利用獄。\n之卦：山雷頤\n\n完整解讀：https://fortun
+ ebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270307@fortunebytepromt.github.io
+DTSTAMP:20270307T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:今日一卦：澤雷隨・六二
+DESCRIPTION:貪圖眼前方便，錯過真正可靠的人。先想清楚你
+ 要的是哪一種。\n\n今日變爻 六二：抓住了年輕小子，失
+ 去了成熟的丈夫。\n澤雷隨：順著時機走。跟隨之前先選
+ 對人，也要接受有得就有失。\n卦辭：隨，元亨利貞，无
+ 咎。\n之卦：兌為澤\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270308@fortunebytepromt.github.io
+DTSTAMP:20270308T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:今日一卦：水風井・九五
+DESCRIPTION:最好的狀態，拿出真本事，大家受益。\n\n今日
+ 變爻 九五：井水清涼，可以喝了。\n水風井：井就在那
+ 裡，水要自己打上來。把井修好，差一步也不要放棄。\n
+ 卦辭：井，改邑不改井，无喪无得，往來井井。汔至，
+ 亦未繘井，羸其瓶，凶。\n之卦：地風升\n\n完整解讀：ht
+ tps://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270309@fortunebytepromt.github.io
+DTSTAMP:20270309T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:今日一卦：山澤損・九二
+DESCRIPTION:堅守原則就是最好的幫助，不必犧牲自己。\n\n
+ 今日變爻 九二：利於守正，出行有凶險。不減損自己，
+ 也能讓別人受益。\n山澤損：先減少，再得到。減掉多餘
+ 的欲望和開銷，心意要足夠。\n卦辭：損，有孚，元吉，
+ 无咎，可貞，利有攸往。曷之用？二簋可用享。\n之卦：
+ 山雷頤\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270310@fortunebytepromt.github.io
+DTSTAMP:20270310T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:今日一卦：水地比・六二
+DESCRIPTION:親近對方是出於真心，不是討好。保持自己的樣
+ 子，關係會更穩。\n\n今日變爻 六二：從內心去親近，守
+ 正吉利。\n水地比：人與人互相靠近是好事。看清楚對象
+ ，然後早一點表態。\n卦辭：比，吉。原筮元永貞，无咎
+ 。不寧方來，後夫凶。\n之卦：坎為水\n\n完整解讀：https
+ ://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270311@fortunebytepromt.github.io
+DTSTAMP:20270311T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:今日一卦：水地比・六三
+DESCRIPTION:交往對象不對。看對方怎麼對待別人，就知道該
+ 不該保持距離。\n\n今日變爻 六三：親近了不該親近的人
+ 。\n水地比：人與人互相靠近是好事。看清楚對象，然後
+ 早一點表態。\n卦辭：比，吉。原筮元永貞，无咎。不寧
+ 方來，後夫凶。\n之卦：水山蹇\n\n完整解讀：https://fortun
+ ebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270312@fortunebytepromt.github.io
+DTSTAMP:20270312T000000Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:今日一卦：水山蹇・六四
+DESCRIPTION:一個人過不去，先把力量連在一起。\n\n今日變
+ 爻 六四：前往會艱難，回來聯合眾人。\n水山蹇：前面
+ 有水，後面有山。先停下來檢查自己，再找人幫忙。\n卦
+ 辭：蹇，利西南，不利東北。利見大人，貞吉。\n之卦：
+ 澤山咸\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270313@fortunebytepromt.github.io
+DTSTAMP:20270313T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:今日一卦：風天小畜・初九
+DESCRIPTION:差點被帶偏，及時回到原本的方向。不用覺得丟
+ 臉，回來就好。\n\n今日變爻 初九：回到自己的道路上，
+ 哪裡會有過錯？吉利。\n風天小畜：雲已經很厚，雨還沒
+ 下。力量累積到一半，先做小事、修養自己。\n卦辭：小
+ 畜，亨。密雲不雨，自我西郊。\n之卦：巽為風\n\n完整
+ 解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270314@fortunebytepromt.github.io
+DTSTAMP:20270314T000000Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:今日一卦：地山謙・上六
+DESCRIPTION:力量先用來整理自己內部的問題，不必向外爭。
+ \n\n今日變爻 上六：謙虛的名聲遠播，適合出兵，征討自
+ 己的城邑。\n地山謙：有實力而不張揚。謙卦六爻沒有一
+ 個凶字，能有好的結尾。\n卦辭：謙，亨，君子有終。\n
+ 之卦：艮為山\n\n完整解讀：https://fortunebytepromt.github.io/da
+ ily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270315@fortunebytepromt.github.io
+DTSTAMP:20270315T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:今日一卦：風天小畜・六四
+DESCRIPTION:用誠意面對強勢的人，把實情說清楚，緊張的氣
+ 氛會緩下來。\n\n今日變爻 六四：有誠信，憂慮就會散去
+ ，走出驚恐，沒有過錯。\n風天小畜：雲已經很厚，雨還
+ 沒下。力量累積到一半，先做小事、修養自己。\n卦辭：
+ 小畜，亨。密雲不雨，自我西郊。\n之卦：乾為天\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270316@fortunebytepromt.github.io
+DTSTAMP:20270316T000000Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
+SUMMARY:今日一卦：水雷屯・九五
+DESCRIPTION:資源有限，先做小範圍的事。這時推動大計畫，
+ 力量會跟不上。\n\n今日變爻 九五：把恩澤囤積起來。小
+ 事守正吉利，大事守正會有凶險。\n水雷屯：萬事起頭難
+ 。先把根基和幫手安排好，不急著往外衝。\n卦辭：屯，
+ 元亨，利貞。勿用有攸往，利建侯。\n之卦：地雷復\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270317@fortunebytepromt.github.io
+DTSTAMP:20270317T000000Z
+DTSTART;VALUE=DATE:20270317
+DTEND;VALUE=DATE:20270318
+SUMMARY:今日一卦：天地否・六三
+DESCRIPTION:做了心裡過不去的事，或明知不對還忍著。早點
+ 停下來。\n\n今日變爻 六三：包藏著羞恥。\n天地否：上
+ 下不通，努力暫時傳不出去。先保護自己、減少消耗，
+ 等情況鬆動。\n卦辭：否之匪人，不利君子貞，大往小來
+ 。\n之卦：天山遯\n\n完整解讀：https://fortunebytepromt.github.
+ io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270318@fortunebytepromt.github.io
+DTSTAMP:20270318T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:今日一卦：火水未濟・六五
+DESCRIPTION:誠信和才德都被看見，前途明亮。\n\n今日變爻 
+ 六五：守正吉利，沒有後悔。君子的光輝，有誠信，吉
+ 利。\n火水未濟：還沒過完河，也就是還有機會。最後一
+ 段要更小心。\n卦辭：未濟，亨。小狐汔濟，濡其尾，无
+ 攸利。\n之卦：天水訟\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270319@fortunebytepromt.github.io
+DTSTAMP:20270319T000000Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:今日一卦：火風鼎・初六
+DESCRIPTION:看起來是失誤，其實是清理舊東西的好機會。\n\
+ n今日變爻 初六：鼎翻倒了腳，方便倒出裡面的壞東西。
+ 娶妾得到了兒子，沒有過錯。\n火風鼎：鼎立起來了，可
+ 以煮出新的東西。先看自己撐不撐得住。\n卦辭：鼎，元
+ 吉亨。\n之卦：火天大有\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270320@fortunebytepromt.github.io
+DTSTAMP:20270320T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:今日一卦：山風蠱・六四
+DESCRIPTION:睜一隻眼閉一隻眼，問題會更大。現在不處理，
+ 以後更難。\n\n今日變爻 六四：寬容父親留下的弊病，繼
+ 續下去會有遺憾。\n山風蠱：問題放太久已經壞了。現在
+ 動手整頓，反而是新的開始。\n卦辭：蠱，元亨，利涉大
+ 川。先甲三日，後甲三日。\n之卦：火風鼎\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270321@fortunebytepromt.github.io
+DTSTAMP:20270321T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:今日一卦：坎為水・六四
+DESCRIPTION:不需要排場，簡單真誠的溝通最能打動人。\n\n
+ 今日變爻 六四：一樽酒、兩碗飯，用瓦器盛著，從窗口
+ 遞進去，最後沒有過錯。\n坎為水：一關接著一關。守住
+ 信念，照平常的節奏走，水終究會流出去。\n卦辭：習坎
+ ，有孚，維心亨，行有尚。\n之卦：澤水困\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270322@fortunebytepromt.github.io
+DTSTAMP:20270322T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:今日一卦：地雷復・六四
+DESCRIPTION:身邊的人都往另一邊走，你選擇做對的事，會有
+ 點孤單。\n\n今日變爻 六四：走在人群中間，獨自回頭。
+ \n地雷復：陽氣從底下重新生出來。回到正軌就好，力量
+ 還小，慢慢養。\n卦辭：復，亨。出入无疾，朋來无咎。
+ 反復其道，七日來復，利有攸往。\n之卦：震為雷\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270323@fortunebytepromt.github.io
+DTSTAMP:20270323T000000Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270324
+SUMMARY:今日一卦：山天大畜・九三
+DESCRIPTION:可以出發了，但是要持續練習，並且準備好安全
+ 措施。\n\n今日變爻 九三：駕著良馬追逐，利於在艱難中
+ 守正。每天練習駕車和防衛，適合前往。\n山天大畜：大
+ 量累積實力，懂得踩煞車。存得夠深，出門就能做大事
+ 。\n卦辭：大畜，利貞，不家食吉，利涉大川。\n之卦：
+ 山澤損\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270324@fortunebytepromt.github.io
+DTSTAMP:20270324T000000Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270325
+SUMMARY:今日一卦：火天大有・六五
+DESCRIPTION:對人真誠，該堅持的時候也堅持。大家親近你，
+ 也尊重你。\n\n今日變爻 六五：用誠信與人交往，又有威
+ 嚴，吉利。\n火天大有：豐收的時候。擁有得多，更要守
+ 分寸、懂得分享。\n卦辭：大有，元亨。\n之卦：乾為天\
+ n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270325@fortunebytepromt.github.io
+DTSTAMP:20270325T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:今日一卦：雷澤歸妹・初九
+DESCRIPTION:位置不高，但知道自己的角色，盡力就會順。\n\
+ n今日變爻 初九：以陪嫁的身分出嫁，像跛腳卻還能走，
+ 前往吉利。\n雷澤歸妹：衝動走在順序前面。先停一下，
+ 想清楚這樣能不能長久。\n卦辭：歸妹，征凶，无攸利。
+ \n之卦：雷水解\n\n完整解讀：https://fortunebytepromt.github.io/
+ daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270326@fortunebytepromt.github.io
+DTSTAMP:20270326T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:今日一卦：水山蹇・上六
+DESCRIPTION:回過頭來幫忙身邊的人，成果比往外闖更大。\n\
+ n今日變爻 上六：前往會艱難，回來有大收穫，吉利，適
+ 合見有德行的人。\n水山蹇：前面有水，後面有山。先停
+ 下來檢查自己，再找人幫忙。\n卦辭：蹇，利西南，不利
+ 東北。利見大人，貞吉。\n之卦：風山漸\n\n完整解讀：ht
+ tps://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270327@fortunebytepromt.github.io
+DTSTAMP:20270327T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:今日一卦：火地晉・九四
+DESCRIPTION:貪心又害怕被發現，位置坐不穩。檢查自己有沒
+ 有拿了不該拿的。\n\n今日變爻 九四：像大老鼠一樣前進
+ ，守正也危險。\n火地晉：太陽升上地面，能力被看見，
+ 適合往前走。\n卦辭：晉，康侯用錫馬蕃庶，晝日三接。
+ \n之卦：山地剝\n\n完整解讀：https://fortunebytepromt.github.io/
+ daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270328@fortunebytepromt.github.io
+DTSTAMP:20270328T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:今日一卦：澤天夬・九四
+DESCRIPTION:坐也不是、走也不是。跟著可靠的人走，不要固
+ 執。\n\n今日變爻 九四：臀部沒有皮膚，走路困難。像牽
+ 著羊一樣順著走，後悔會消失，但聽到這話卻不相信。\n
+ 澤天夬：該做決定了。公開說明、保持警覺，不要靠武
+ 力解決。\n卦辭：夬，揚于王庭，孚號有厲。告自邑，不
+ 利即戎，利有攸往。\n之卦：水天需\n\n完整解讀：https://
+ fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270329@fortunebytepromt.github.io
+DTSTAMP:20270329T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:今日一卦：風火家人・上九
+DESCRIPTION:對自己要求也一樣嚴格，家人自然服氣。\n\n今
+ 日變爻 上九：有誠信又有威嚴，最後吉利。\n風火家人
+ ：先把家裡安頓好。說話有內容，做事有恆心，家就穩
+ 了。\n卦辭：家人，利女貞。\n之卦：水火既濟\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270330@fortunebytepromt.github.io
+DTSTAMP:20270330T000000Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+SUMMARY:今日一卦：地水師・六四
+DESCRIPTION:情勢不利時先撤，保留實力。撤退也是正常的戰
+ 術。\n\n今日變爻 六四：軍隊後退駐紮，沒有過錯。\n地
+ 水師：要打一場硬仗，先有紀律，再選對帶隊的人。\n卦
+ 辭：師，貞，丈人吉，无咎。\n之卦：雷水解\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270331@fortunebytepromt.github.io
+DTSTAMP:20270331T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:今日一卦：地澤臨・六四
+DESCRIPTION:人到比話到重要。去現場、當面談。\n\n今日變
+ 爻 六四：親自到場去親近，沒有過錯。\n地澤臨：好時
+ 機正在靠近，主動去做。同時記得好景有期限。\n卦辭：
+ 臨，元亨利貞，至于八月有凶。\n之卦：雷澤歸妹\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270401@fortunebytepromt.github.io
+DTSTAMP:20270401T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:今日一卦：雷火豐・九四
+DESCRIPTION:環境昏暗，仍能遇到合適的夥伴。\n\n今日變爻 
+ 九四：遮光的簾子太大，正午看得見北斗星，遇到相當
+ 的主人，吉利。\n雷火豐：正在最盛大的時候。趁光線最
+ 好把事情做完，也要記得太陽會西斜。\n卦辭：豐，亨，
+ 王假之。勿憂，宜日中。\n之卦：地火明夷\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270402@fortunebytepromt.github.io
+DTSTAMP:20270402T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:今日一卦：水風井・初六
+DESCRIPTION:太久沒有更新，已經沒人需要。先清理。\n\n今
+ 日變爻 初六：井裡都是泥，沒人喝；舊井連鳥都不來。\
+ n水風井：井就在那裡，水要自己打上來。把井修好，差
+ 一步也不要放棄。\n卦辭：井，改邑不改井，无喪无得，
+ 往來井井。汔至，亦未繘井，羸其瓶，凶。\n之卦：水天
+ 需\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270403@fortunebytepromt.github.io
+DTSTAMP:20270403T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:今日一卦：雷天大壯・九三
+DESCRIPTION:用蠻力只會把自己卡住，先停下來想方法。\n\n
+ 今日變爻 九三：小人仗著強壯逞強，君子不這樣做，守
+ 正也危險。公羊撞籬笆，角被纏住。\n雷天大壯：力氣很
+ 大，正需要收著用。有理也不要硬撞。\n卦辭：大壯，利
+ 貞。\n之卦：雷澤歸妹\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270404@fortunebytepromt.github.io
+DTSTAMP:20270404T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:今日一卦：澤火革・六二
+DESCRIPTION:準備夠了，條件也齊了，可以開始。\n\n今日變
+ 爻 六二：到了適當的日子才進行改革，前往吉利，沒有
+ 過錯。\n澤火革：該改變了。時機成熟、大家信服，再動
+ 手，後悔就會消失。\n卦辭：革，已日乃孚，元亨利貞，
+ 悔亡。\n之卦：澤天夬\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270405@fortunebytepromt.github.io
+DTSTAMP:20270405T000000Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270406
+SUMMARY:今日一卦：水天需・九三
+DESCRIPTION:靠得太近又走不快，容易招來麻煩。先退半步，
+ 提高警覺。\n\n今日變爻 九三：在泥濘中等待，會把強盜
+ 引來。\n水天需：條件還差一點，等得有信心、有準備，
+ 比急著過河更安全。\n卦辭：需，有孚，光亨，貞吉，利
+ 涉大川。\n之卦：水澤節\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270406@fortunebytepromt.github.io
+DTSTAMP:20270406T000000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:今日一卦：澤風大過・九四
+DESCRIPTION:撐住了。這時候專心做好一件事，不要分心。\n\
+ n今日變爻 九四：屋樑隆起，吉利；若有別的牽掛，會有
+ 遺憾。\n澤風大過：屋樑已經壓彎了。撐著不動會垮，要
+ 用非常的方法減輕負擔。\n卦辭：大過，棟橈。利有攸往
+ ，亨。\n之卦：水風井\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270407@fortunebytepromt.github.io
+DTSTAMP:20270407T000000Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+SUMMARY:今日一卦：山雷頤・六二
+DESCRIPTION:依賴的對象不對，越求越糟。\n\n今日變爻 六二
+ ：顛倒過來求人供養，違背常理；向高處求供養，前往
+ 凶險。\n山雷頤：看你用什麼養自己。吃進去的、說出來
+ 的，都要挑選。\n卦辭：頤貞吉，觀頤，自求口實。\n之
+ 卦：山澤損\n\n完整解讀：https://fortunebytepromt.github.io/daily
+ .html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270408@fortunebytepromt.github.io
+DTSTAMP:20270408T000000Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270409
+SUMMARY:今日一卦：火風鼎・九四
+DESCRIPTION:承擔超過能力的責任，會連累別人。\n\n今日變
+ 爻 九四：鼎折斷了腳，把王公的食物打翻，弄得到處都
+ 是，凶險。\n火風鼎：鼎立起來了，可以煮出新的東西。
+ 先看自己撐不撐得住。\n卦辭：鼎，元吉亨。\n之卦：山
+ 風蠱\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270409@fortunebytepromt.github.io
+DTSTAMP:20270409T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270410
+SUMMARY:今日一卦：天山遯・九三
+DESCRIPTION:放不下人情和利益，拖著很累。大的事先放手，
+ 只留下照顧得來的部分。\n\n今日變爻 九三：被牽絆著無
+ 法退避，有疾病危險；畜養僕役則吉利。\n天山遯：該退
+ 的時候就退，退得早、退得有風度，是一種能力。\n卦辭
+ ：遯亨，小利貞。\n之卦：天地否\n\n完整解讀：https://for
+ tunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270410@fortunebytepromt.github.io
+DTSTAMP:20270410T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:今日一卦：山雷頤・六三
+DESCRIPTION:長期用錯誤的方式過日子，要花很久才能恢復。
+ \n\n今日變爻 六三：違背養生的正道，守正也凶險，十年
+ 都不能有所作為，沒有好處。\n山雷頤：看你用什麼養自
+ 己。吃進去的、說出來的，都要挑選。\n卦辭：頤貞吉，
+ 觀頤，自求口實。\n之卦：山火賁\n\n完整解讀：https://for
+ tunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270411@fortunebytepromt.github.io
+DTSTAMP:20270411T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:今日一卦：地澤臨・六三
+DESCRIPTION:只靠嘴甜撐不久。發現了就改成實際行動。\n\n
+ 今日變爻 六三：用甜言蜜語去親近，沒有好處；已經知
+ 道擔憂，就沒有過錯。\n地澤臨：好時機正在靠近，主動
+ 去做。同時記得好景有期限。\n卦辭：臨，元亨利貞，至
+ 于八月有凶。\n之卦：地天泰\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270412@fortunebytepromt.github.io
+DTSTAMP:20270412T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:今日一卦：風火家人・六二
+DESCRIPTION:把日常照顧好就是最大的貢獻，這份工作值得被
+ 看見。\n\n今日變爻 六二：不自作主張成就大事，在家中
+ 主持飲食，守正吉利。\n風火家人：先把家裡安頓好。說
+ 話有內容，做事有恆心，家就穩了。\n卦辭：家人，利女
+ 貞。\n之卦：風天小畜\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270413@fortunebytepromt.github.io
+DTSTAMP:20270413T000000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
+SUMMARY:今日一卦：天風姤・九五
+DESCRIPTION:不張揚、好好保護，好的結果會自己到來。\n\n
+ 今日變爻 九五：用杞樹葉包住瓜，含藏美德，有好事從
+ 天而降。\n天風姤：沒有預期的相遇。先看清楚，不要急
+ 著定下來。\n卦辭：姤，女壯，勿用取女。\n之卦：火風
+ 鼎\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270414@fortunebytepromt.github.io
+DTSTAMP:20270414T000000Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:今日一卦：水火既濟・上六
+DESCRIPTION:過河的最後一段，太得意就會滅頂。\n\n今日變
+ 爻 上六：沾濕了頭，危險。\n水火既濟：事情已經完成
+ 了。最容易出錯的，就是覺得沒事的時候。\n卦辭：既濟
+ ，亨小，利貞，初吉終亂。\n之卦：風火家人\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270415@fortunebytepromt.github.io
+DTSTAMP:20270415T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:今日一卦：澤火革・九四
+DESCRIPTION:大家相信你，現在動手最好。\n\n今日變爻 九四
+ ：後悔消失，有誠信，改變命運吉利。\n澤火革：該改變
+ 了。時機成熟、大家信服，再動手，後悔就會消失。\n卦
+ 辭：革，已日乃孚，元亨利貞，悔亡。\n之卦：水火既濟
+ \n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270416@fortunebytepromt.github.io
+DTSTAMP:20270416T000000Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:今日一卦：水山蹇・初六
+DESCRIPTION:看到困難就先回頭，是聰明的做法。\n\n今日變
+ 爻 初六：前往會艱難，回來會得到稱譽。\n水山蹇：前
+ 面有水，後面有山。先停下來檢查自己，再找人幫忙。\n
+ 卦辭：蹇，利西南，不利東北。利見大人，貞吉。\n之卦
+ ：水火既濟\n\n完整解讀：https://fortunebytepromt.github.io/daily
+ .html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270417@fortunebytepromt.github.io
+DTSTAMP:20270417T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:今日一卦：澤風大過・初六
+DESCRIPTION:多一層小心不會吃虧。重要的事多做一次保護。
+ \n\n今日變爻 初六：用白茅墊在祭品底下，沒有過錯。\n
+ 澤風大過：屋樑已經壓彎了。撐著不動會垮，要用非常
+ 的方法減輕負擔。\n卦辭：大過，棟橈。利有攸往，亨。
+ \n之卦：澤天夬\n\n完整解讀：https://fortunebytepromt.github.io/
+ daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270418@fortunebytepromt.github.io
+DTSTAMP:20270418T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:今日一卦：雷水解・上六
+DESCRIPTION:準備好了，時機一到就出手，一次解決最後的禍
+ 根。\n\n今日變爻 上六：王公在高牆上射中鷹隼，得到它
+ ，沒有不順利的。\n雷水解：結打開了。沒事就早點休息
+ ，有事就趕快處理完。\n卦辭：解，利西南。无所往，其
+ 來復吉；有攸往，夙吉。\n之卦：火水未濟\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270419@fortunebytepromt.github.io
+DTSTAMP:20270419T000000Z
+DTSTART;VALUE=DATE:20270419
+DTEND;VALUE=DATE:20270420
+SUMMARY:今日一卦：水天需・九二
+DESCRIPTION:離目標近了一點，開始有人議論或催促。不用辯
+ 解，穩住就會過去。\n\n今日變爻 九二：在沙灘上等待，
+ 會有一些閒話，最後吉利。\n水天需：條件還差一點，等
+ 得有信心、有準備，比急著過河更安全。\n卦辭：需，有
+ 孚，光亨，貞吉，利涉大川。\n之卦：水火既濟\n\n完整
+ 解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270420@fortunebytepromt.github.io
+DTSTAMP:20270420T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:今日一卦：山地剝・六二
+DESCRIPTION:損失往上蔓延，身邊也缺少幫手。\n\n今日變爻 
+ 六二：剝蝕床板的邊框，毀掉了正道，凶險。\n山地剝：
+ 根基正在一層層流失。先停下來固本，留住最後那顆果
+ 子。\n卦辭：剝，不利有攸往。\n之卦：山水蒙\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270421@fortunebytepromt.github.io
+DTSTAMP:20270421T000000Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+SUMMARY:今日一卦：水山蹇・九五
+DESCRIPTION:你守住位置，幫手就會出現。\n\n今日變爻 九五
+ ：在最艱難的時候，朋友前來相助。\n水山蹇：前面有水
+ ，後面有山。先停下來檢查自己，再找人幫忙。\n卦辭：
+ 蹇，利西南，不利東北。利見大人，貞吉。\n之卦：地山
+ 謙\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270422@fortunebytepromt.github.io
+DTSTAMP:20270422T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:今日一卦：澤雷隨・上六
+DESCRIPTION:關係已經非常緊密。用誠意維繫，不要用控制的
+ 方式。\n\n今日變爻 上六：緊緊拘住，又用繩子綁牢，君
+ 王在西山祭祀。\n澤雷隨：順著時機走。跟隨之前先選對
+ 人，也要接受有得就有失。\n卦辭：隨，元亨利貞，无咎
+ 。\n之卦：天雷无妄\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270423@fortunebytepromt.github.io
+DTSTAMP:20270423T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:今日一卦：山雷頤・六四
+DESCRIPTION:為了照顧更多人而向下尋求幫助，目標明確，沒
+ 有問題。\n\n今日變爻 六四：顛倒過來求養，吉利。像老
+ 虎一樣專注地看，欲望持續不斷，沒有過錯。\n山雷頤：
+ 看你用什麼養自己。吃進去的、說出來的，都要挑選。\n
+ 卦辭：頤貞吉，觀頤，自求口實。\n之卦：火雷噬嗑\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270424@fortunebytepromt.github.io
+DTSTAMP:20270424T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:今日一卦：山風蠱・九二
+DESCRIPTION:涉及感情和長輩時，慢慢來，用商量的語氣。\n\
+ n今日變爻 九二：整治母親留下的弊病，不可以太強硬。
+ \n山風蠱：問題放太久已經壞了。現在動手整頓，反而是
+ 新的開始。\n卦辭：蠱，元亨，利涉大川。先甲三日，後
+ 甲三日。\n之卦：艮為山\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270425@fortunebytepromt.github.io
+DTSTAMP:20270425T000000Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:今日一卦：天火同人・九四
+DESCRIPTION:本來想開戰，想通了就停手。這是明智的決定。
+ \n\n今日變爻 九四：登上了城牆，卻不去攻打，吉利。\n
+ 天火同人：和人同心，範圍越開放越好。理念相同，比
+ 關係親近更重要。\n卦辭：同人于野，亨。利涉大川，利
+ 君子貞。\n之卦：風火家人\n\n完整解讀：https://fortunebytep
+ romt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270426@fortunebytepromt.github.io
+DTSTAMP:20270426T000000Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:今日一卦：火澤睽・九四
+DESCRIPTION:找到一個能互相信任的人，就不怕了。\n\n今日
+ 變爻 九四：在乖離中感到孤單，遇見好人。彼此信任，
+ 雖危險但沒有過錯。\n火澤睽：方向不同，看法不合。先
+ 從小事合作，誤會會慢慢解開。\n卦辭：睽，小事吉。\n
+ 之卦：山澤損\n\n完整解讀：https://fortunebytepromt.github.io/da
+ ily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270427@fortunebytepromt.github.io
+DTSTAMP:20270427T000000Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
+SUMMARY:今日一卦：澤火革・九四
+DESCRIPTION:大家相信你，現在動手最好。\n\n今日變爻 九四
+ ：後悔消失，有誠信，改變命運吉利。\n澤火革：該改變
+ 了。時機成熟、大家信服，再動手，後悔就會消失。\n卦
+ 辭：革，已日乃孚，元亨利貞，悔亡。\n之卦：水火既濟
+ \n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270428@fortunebytepromt.github.io
+DTSTAMP:20270428T000000Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:今日一卦：乾為天・九三
+DESCRIPTION:事情多、壓力大，又還沒站穩。白天做事，晚上
+ 檢查有沒有疏漏，謹慎可以保你過關。\n\n今日變爻 九三
+ ：君子整天努力不懈，到晚上仍保持警惕。處境危險，
+ 但沒有過錯。\n乾為天：六爻全陽，力量充足。真正要看
+ 的是你現在站在哪個位置，該藏、該做，還是該收。\n卦
+ 辭：乾，元亨利貞。\n之卦：天澤履\n\n完整解讀：https://
+ fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270429@fortunebytepromt.github.io
+DTSTAMP:20270429T000000Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:今日一卦：天雷无妄・九四
+DESCRIPTION:守住本來就有的原則，不要跟著別人改來改去。
+ \n\n今日變爻 九四：可以守正，沒有過錯。\n天雷无妄：
+ 照實做，不耍心機、不預設結果。動機不正，路就會出
+ 問題。\n卦辭：无妄，元亨利貞。其匪正有眚，不利有攸
+ 往。\n之卦：風雷益\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270430@fortunebytepromt.github.io
+DTSTAMP:20270430T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:今日一卦：地火明夷・上六
+DESCRIPTION:靠壓迫別人而得意的，最後會跌落。不要成為這
+ 樣的人。\n\n今日變爻 上六：不明亮，反而昏暗。起初升
+ 到天上，後來掉進地裡。\n地火明夷：太陽落到地底。先
+ 把光收起來，保護自己，等天亮。\n卦辭：明夷，利艱貞
+ 。\n之卦：山火賁\n\n完整解讀：https://fortunebytepromt.github.
+ io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270501@fortunebytepromt.github.io
+DTSTAMP:20270501T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:今日一卦：乾為天・九二
+DESCRIPTION:能力開始被看見。主動找前輩或有見識的人談，
+ 會比自己悶著做更有進展。\n\n今日變爻 九二：龍出現在
+ 田野上，適合去見有德行的人。\n乾為天：六爻全陽，力
+ 量充足。真正要看的是你現在站在哪個位置，該藏、該
+ 做，還是該收。\n卦辭：乾，元亨利貞。\n之卦：天火同
+ 人\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270502@fortunebytepromt.github.io
+DTSTAMP:20270502T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:今日一卦：艮為山・六二
+DESCRIPTION:想阻止別人卻沒辦法，先顧好自己。\n\n今日變
+ 爻 六二：停住小腿，不能救回他所跟隨的人，心裡不愉
+ 快。\n艮為山：該停的時候好好停下來。心靜了，才看得
+ 清楚下一步。\n卦辭：艮其背，不獲其身。行其庭，不見
+ 其人，无咎。\n之卦：山風蠱\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270503@fortunebytepromt.github.io
+DTSTAMP:20270503T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:今日一卦：離為火・六五
+DESCRIPTION:知道擔心、願意流淚反省，反而會轉好。\n\n今
+ 日變爻 六五：眼淚像下雨，憂傷嘆息，吉利。\n離為火
+ ：火要有東西可燒才會亮。找對依附的對象，熱情才能
+ 持久。\n卦辭：離，利貞，亨，畜牝牛吉。\n之卦：天火
+ 同人\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270504@fortunebytepromt.github.io
+DTSTAMP:20270504T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:今日一卦：火雷噬嗑・六二
+DESCRIPTION:處理得有點過重，但事情因此解決。\n\n今日變
+ 爻 六二：咬嫩肉，連鼻子都陷進去，沒有過錯。\n火雷
+ 噬嗑：中間卡了一個東西。咬斷它、處理掉，事情才會
+ 通。\n卦辭：噬嗑，亨，利用獄。\n之卦：火澤睽\n\n完整
+ 解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270505@fortunebytepromt.github.io
+DTSTAMP:20270505T000000Z
+DTSTART;VALUE=DATE:20270505
+DTEND;VALUE=DATE:20270506
+SUMMARY:今日一卦：水火既濟・六二
+DESCRIPTION:小損失不必著急，會自己回來。\n\n今日變爻 六
+ 二：婦人丟了車上的簾子，不要追，七天會得回來。\n水
+ 火既濟：事情已經完成了。最容易出錯的，就是覺得沒
+ 事的時候。\n卦辭：既濟，亨小，利貞，初吉終亂。\n之
+ 卦：水天需\n\n完整解讀：https://fortunebytepromt.github.io/daily
+ .html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270506@fortunebytepromt.github.io
+DTSTAMP:20270506T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:今日一卦：山澤損・上九
+DESCRIPTION:成功後能照顧大家，會得到全心投入的夥伴。\n\
+ n今日變爻 上九：不減損別人，反而使人受益，沒有過錯
+ ，守正吉利，適合前往。得到人心，不分你我的家。\n山
+ 澤損：先減少，再得到。減掉多餘的欲望和開銷，心意
+ 要足夠。\n卦辭：損，有孚，元吉，无咎，可貞，利有攸
+ 往。曷之用？二簋可用享。\n之卦：地澤臨\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270507@fortunebytepromt.github.io
+DTSTAMP:20270507T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:今日一卦：雷火豐・九三
+DESCRIPTION:失去得力的幫手，暫時不能做大事。\n\n今日變
+ 爻 九三：遮光的布幔更大，正午看得見小星星。折斷了
+ 右手臂，沒有過錯。\n雷火豐：正在最盛大的時候。趁光
+ 線最好把事情做完，也要記得太陽會西斜。\n卦辭：豐，
+ 亨，王假之。勿憂，宜日中。\n之卦：震為雷\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270508@fortunebytepromt.github.io
+DTSTAMP:20270508T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:今日一卦：山水蒙・六五
+DESCRIPTION:承認自己不懂，虛心去學，這是全卦最好的學習
+ 態度。\n\n今日變爻 六五：像孩子一樣蒙昧，吉利。\n山
+ 水蒙：現在看不清楚很正常。誠心請教、一次問清楚，
+ 比反覆猜測有用。\n卦辭：蒙，亨。匪我求童蒙，童蒙求
+ 我。初筮告，再三瀆，瀆則不告，利貞。\n之卦：風水渙
+ \n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270509@fortunebytepromt.github.io
+DTSTAMP:20270509T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:今日一卦：坤為地・初六
+DESCRIPTION:小徵兆已經出現。帳款拖延、態度變冷、身體不
+ 舒服，趁還輕微時處理，不要等到變成大問題。\n\n今日
+ 變爻 初六：腳踩到霜，就知道結冰的日子快到了。\n坤
+ 為地：坤是承載與配合。跟著對的方向一步步做，會比
+ 自己搶在前面走得更遠。\n卦辭：坤，元亨，利牝馬之貞
+ 。君子有攸往，先迷後得主利。西南得朋，東北喪朋，
+ 安貞吉。\n之卦：地雷復\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270510@fortunebytepromt.github.io
+DTSTAMP:20270510T000000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:今日一卦：水澤節・九五
+DESCRIPTION:全卦最好的一爻。自己先做到，別人也願意跟著
+ 做。適合提計畫、訂約定、把規則講清楚。\n\n今日變爻 
+ 九五：節制得恰到好處，甘美而吉利，往前走會受人推
+ 崇。\n水澤節：節是有限度。限度定得剛好，事情走得長
+ 久；定得太苦，自己先撐不下去。\n卦辭：節，亨。苦節
+ 不可貞。\n之卦：地澤臨\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270511@fortunebytepromt.github.io
+DTSTAMP:20270511T000000Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270512
+SUMMARY:今日一卦：風火家人・九五
+DESCRIPTION:以身作則，讓家人願意跟著做，不靠威嚇。\n\n
+ 今日變爻 九五：君王用感化的方式治理家，不必憂慮，
+ 吉利。\n風火家人：先把家裡安頓好。說話有內容，做事
+ 有恆心，家就穩了。\n卦辭：家人，利女貞。\n之卦：山
+ 火賁\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270512@fortunebytepromt.github.io
+DTSTAMP:20270512T000000Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+SUMMARY:今日一卦：山地剝・六四
+DESCRIPTION:已經直接傷害到自己，不能再拖。\n\n今日變爻 
+ 六四：剝蝕到床面，傷到了皮膚，凶險。\n山地剝：根基
+ 正在一層層流失。先停下來固本，留住最後那顆果子。\n
+ 卦辭：剝，不利有攸往。\n之卦：火地晉\n\n完整解讀：ht
+ tps://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270513@fortunebytepromt.github.io
+DTSTAMP:20270513T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:今日一卦：山雷頤・初九
+DESCRIPTION:自己明明有寶貴的東西，卻羨慕別人碗裡的。回
+ 頭看自己的長處。\n\n今日變爻 初九：捨棄你的靈龜，只
+ 看著我鼓動的腮幫子，凶險。\n山雷頤：看你用什麼養自
+ 己。吃進去的、說出來的，都要挑選。\n卦辭：頤貞吉，
+ 觀頤，自求口實。\n之卦：山地剝\n\n完整解讀：https://for
+ tunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270514@fortunebytepromt.github.io
+DTSTAMP:20270514T000000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
+SUMMARY:今日一卦：震為雷・六五
+DESCRIPTION:風波不斷，把手上該做的事守好。\n\n今日變爻 
+ 六五：雷來來去去，都很危險，好在沒有大損失，還有
+ 事要做。\n震為雷：突然一聲雷。先害怕、再反省，手上
+ 重要的東西別掉。\n卦辭：震亨，震來虩虩，笑言啞啞。
+ 震驚百里，不喪匕鬯。\n之卦：澤雷隨\n\n完整解讀：https
+ ://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270515@fortunebytepromt.github.io
+DTSTAMP:20270515T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:今日一卦：艮為山・初六
+DESCRIPTION:在還沒踏出去之前就停，最不費力。\n\n今日變
+ 爻 初六：停住腳趾，沒有過錯，利於長久守正。\n艮為
+ 山：該停的時候好好停下來。心靜了，才看得清楚下一
+ 步。\n卦辭：艮其背，不獲其身。行其庭，不見其人，无
+ 咎。\n之卦：山火賁\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270516@fortunebytepromt.github.io
+DTSTAMP:20270516T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:今日一卦：火雷噬嗑・六三
+DESCRIPTION:處理老問題時遇到反彈，不舒服但要撐過去。\n\
+ n今日變爻 六三：咬到乾硬的臘肉，碰到毒，稍微有遺憾
+ ，沒有過錯。\n火雷噬嗑：中間卡了一個東西。咬斷它、
+ 處理掉，事情才會通。\n卦辭：噬嗑，亨，利用獄。\n之
+ 卦：離為火\n\n完整解讀：https://fortunebytepromt.github.io/daily
+ .html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270517@fortunebytepromt.github.io
+DTSTAMP:20270517T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:今日一卦：震為雷・上六
+DESCRIPTION:別人的事件給了你警告，趁早準備。這時先不要
+ 做大決定。\n\n今日變爻 上六：雷聲使人發抖，眼神慌亂
+ ，前進凶險。雷沒有打到自己，只打到鄰居，沒有過錯
+ 。親戚間會有閒話。\n震為雷：突然一聲雷。先害怕、再
+ 反省，手上重要的東西別掉。\n卦辭：震亨，震來虩虩，
+ 笑言啞啞。震驚百里，不喪匕鬯。\n之卦：火雷噬嗑\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270518@fortunebytepromt.github.io
+DTSTAMP:20270518T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:今日一卦：艮為山・六五
+DESCRIPTION:少說，說的話要有順序。\n\n今日變爻 六五：停
+ 住嘴巴，說話有條理，後悔消失。\n艮為山：該停的時候
+ 好好停下來。心靜了，才看得清楚下一步。\n卦辭：艮其
+ 背，不獲其身。行其庭，不見其人，无咎。\n之卦：風山
+ 漸\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270519@fortunebytepromt.github.io
+DTSTAMP:20270519T000000Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:今日一卦：澤風大過・九五
+DESCRIPTION:表面漂亮，但撐不了多久。開花耗掉的是最後的
+ 力氣。\n\n今日變爻 九五：枯萎的楊樹開了花，老婦人嫁
+ 給年輕丈夫，沒有過錯，也沒有稱譽。\n澤風大過：屋樑
+ 已經壓彎了。撐著不動會垮，要用非常的方法減輕負擔
+ 。\n卦辭：大過，棟橈。利有攸往，亨。\n之卦：雷風恆\
+ n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270520@fortunebytepromt.github.io
+DTSTAMP:20270520T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:今日一卦：地風升・初六
+DESCRIPTION:上面的人願意帶你，跟著一起成長。\n\n今日變
+ 爻 初六：得到信任而上升，大吉。\n地風升：像樹苗從
+ 土裡往上長。每天一點，不必擔心，會越來越高。\n卦辭
+ ：升，元亨。用見大人，勿恤，南征吉。\n之卦：地天泰
+ \n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270521@fortunebytepromt.github.io
+DTSTAMP:20270521T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+SUMMARY:今日一卦：地雷復・六二
+DESCRIPTION:跟著品格好的人，回到正軌會很自然。\n\n今日
+ 變爻 六二：美好地回復，吉利。\n地雷復：陽氣從底下
+ 重新生出來。回到正軌就好，力量還小，慢慢養。\n卦辭
+ ：復，亨。出入无疾，朋來无咎。反復其道，七日來復
+ ，利有攸往。\n之卦：地澤臨\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270522@fortunebytepromt.github.io
+DTSTAMP:20270522T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:今日一卦：天火同人・六二
+DESCRIPTION:圈子太小，容易排擠外人。合作時不要只用自己
+ 人。\n\n今日變爻 六二：只和同宗族的人同心，會有遺憾
+ 。\n天火同人：和人同心，範圍越開放越好。理念相同，
+ 比關係親近更重要。\n卦辭：同人于野，亨。利涉大川，
+ 利君子貞。\n之卦：乾為天\n\n完整解讀：https://fortunebytep
+ romt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270523@fortunebytepromt.github.io
+DTSTAMP:20270523T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:今日一卦：天水訟・九四
+DESCRIPTION:發現自己立場有問題，願意改就是贏。早點和解
+ 比較划算。\n\n今日變爻 九四：打不贏官司，回頭順從正
+ 理，改變態度，安於守正就吉利。\n天水訟：道理就算站
+ 在你這邊，爭到底也會受傷。見好就收，找公正的人評
+ 理。\n卦辭：訟，有孚，窒惕，中吉，終凶。利見大人，
+ 不利涉大川。\n之卦：風水渙\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270524@fortunebytepromt.github.io
+DTSTAMP:20270524T000000Z
+DTSTART;VALUE=DATE:20270524
+DTEND;VALUE=DATE:20270525
+SUMMARY:今日一卦：澤風大過・初六
+DESCRIPTION:多一層小心不會吃虧。重要的事多做一次保護。
+ \n\n今日變爻 初六：用白茅墊在祭品底下，沒有過錯。\n
+ 澤風大過：屋樑已經壓彎了。撐著不動會垮，要用非常
+ 的方法減輕負擔。\n卦辭：大過，棟橈。利有攸往，亨。
+ \n之卦：澤天夬\n\n完整解讀：https://fortunebytepromt.github.io/
+ daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270525@fortunebytepromt.github.io
+DTSTAMP:20270525T000000Z
+DTSTART;VALUE=DATE:20270525
+DTEND;VALUE=DATE:20270526
+SUMMARY:今日一卦：地山謙・六五
+DESCRIPTION:謙虛不代表沒有原則。有人破壞規則，還是要出
+ 手處理。\n\n今日變爻 六五：不靠財富就能帶動鄰居，適
+ 合出兵討伐，沒有不順利的。\n地山謙：有實力而不張揚
+ 。謙卦六爻沒有一個凶字，能有好的結尾。\n卦辭：謙，
+ 亨，君子有終。\n之卦：水山蹇\n\n完整解讀：https://fortun
+ ebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270526@fortunebytepromt.github.io
+DTSTAMP:20270526T000000Z
+DTSTART;VALUE=DATE:20270526
+DTEND;VALUE=DATE:20270527
+SUMMARY:今日一卦：山水蒙・上九
+DESCRIPTION:需要嚴格一點，但目的是保護對方，不是發洩情
+ 緒。說重話之前先想清楚。\n\n今日變爻 上九：敲醒蒙昧
+ 的人，不適合用侵犯的方式，適合用來防止禍害。\n山水
+ 蒙：現在看不清楚很正常。誠心請教、一次問清楚，比
+ 反覆猜測有用。\n卦辭：蒙，亨。匪我求童蒙，童蒙求我
+ 。初筮告，再三瀆，瀆則不告，利貞。\n之卦：地水師\n\
+ n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270527@fortunebytepromt.github.io
+DTSTAMP:20270527T000000Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270528
+SUMMARY:今日一卦：山雷頤・六四
+DESCRIPTION:為了照顧更多人而向下尋求幫助，目標明確，沒
+ 有問題。\n\n今日變爻 六四：顛倒過來求養，吉利。像老
+ 虎一樣專注地看，欲望持續不斷，沒有過錯。\n山雷頤：
+ 看你用什麼養自己。吃進去的、說出來的，都要挑選。\n
+ 卦辭：頤貞吉，觀頤，自求口實。\n之卦：火雷噬嗑\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270528@fortunebytepromt.github.io
+DTSTAMP:20270528T000000Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270529
+SUMMARY:今日一卦：火澤睽・九二
+DESCRIPTION:正式管道談不攏，私下偶然見面反而能談開。\n\
+ n今日變爻 九二：在小巷裡遇見主人，沒有過錯。\n火澤
+ 睽：方向不同，看法不合。先從小事合作，誤會會慢慢
+ 解開。\n卦辭：睽，小事吉。\n之卦：火雷噬嗑\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270529@fortunebytepromt.github.io
+DTSTAMP:20270529T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
+SUMMARY:今日一卦：澤風大過・九三
+DESCRIPTION:自己太剛硬，不肯讓人幫忙，結果撐不住。\n\n
+ 今日變爻 九三：屋樑彎曲，凶險。\n澤風大過：屋樑已
+ 經壓彎了。撐著不動會垮，要用非常的方法減輕負擔。\n
+ 卦辭：大過，棟橈。利有攸往，亨。\n之卦：澤水困\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270530@fortunebytepromt.github.io
+DTSTAMP:20270530T000000Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:今日一卦：天水訟・初六
+DESCRIPTION:小事就讓它過去。現在收手，損失只有幾句閒話
+ 。\n\n今日變爻 初六：不把爭執拖下去，會有一點閒話，
+ 最後吉利。\n天水訟：道理就算站在你這邊，爭到底也會
+ 受傷。見好就收，找公正的人評理。\n卦辭：訟，有孚，
+ 窒惕，中吉，終凶。利見大人，不利涉大川。\n之卦：天
+ 澤履\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270531@fortunebytepromt.github.io
+DTSTAMP:20270531T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:今日一卦：山水蒙・六五
+DESCRIPTION:承認自己不懂，虛心去學，這是全卦最好的學習
+ 態度。\n\n今日變爻 六五：像孩子一樣蒙昧，吉利。\n山
+ 水蒙：現在看不清楚很正常。誠心請教、一次問清楚，
+ 比反覆猜測有用。\n卦辭：蒙，亨。匪我求童蒙，童蒙求
+ 我。初筮告，再三瀆，瀆則不告，利貞。\n之卦：風水渙
+ \n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270601@fortunebytepromt.github.io
+DTSTAMP:20270601T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:今日一卦：澤地萃・六三
+DESCRIPTION:融不進現在的圈子，換一個方向去試。\n\n今日
+ 變爻 六三：想聚卻嘆氣，沒有好處。前往沒有過錯，小
+ 有遺憾。\n澤地萃：人和資源聚在一起。有共同的信念和
+ 好的帶頭者，才聚得久。\n卦辭：萃，亨。王假有廟，利
+ 見大人。亨利貞，用大牲吉，利有攸往。\n之卦：澤山咸
+ \n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270602@fortunebytepromt.github.io
+DTSTAMP:20270602T000000Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270603
+SUMMARY:今日一卦：風天小畜・九二
+DESCRIPTION:有人跟你有同樣的想法，互相提醒著回到正軌，
+ 會比一個人容易。\n\n今日變爻 九二：和同伴牽著一起回
+ 來，吉利。\n風天小畜：雲已經很厚，雨還沒下。力量累
+ 積到一半，先做小事、修養自己。\n卦辭：小畜，亨。密
+ 雲不雨，自我西郊。\n之卦：風火家人\n\n完整解讀：https
+ ://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270603@fortunebytepromt.github.io
+DTSTAMP:20270603T000000Z
+DTSTART;VALUE=DATE:20270603
+DTEND;VALUE=DATE:20270604
+SUMMARY:今日一卦：天山遯・九四
+DESCRIPTION:心裡還喜歡，但知道該走。做得到的人會得到尊
+ 重。\n\n今日變爻 九四：喜歡卻能捨得退開，君子吉利，
+ 小人做不到。\n天山遯：該退的時候就退，退得早、退得
+ 有風度，是一種能力。\n卦辭：遯亨，小利貞。\n之卦：
+ 風山漸\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270604@fortunebytepromt.github.io
+DTSTAMP:20270604T000000Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270605
+SUMMARY:今日一卦：艮為山・六二
+DESCRIPTION:想阻止別人卻沒辦法，先顧好自己。\n\n今日變
+ 爻 六二：停住小腿，不能救回他所跟隨的人，心裡不愉
+ 快。\n艮為山：該停的時候好好停下來。心靜了，才看得
+ 清楚下一步。\n卦辭：艮其背，不獲其身。行其庭，不見
+ 其人，无咎。\n之卦：山風蠱\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270605@fortunebytepromt.github.io
+DTSTAMP:20270605T000000Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
+SUMMARY:今日一卦：地雷復・六三
+DESCRIPTION:反反覆覆很累，但願意回來就好。找出讓你一直
+ 偏離的原因。\n\n今日變爻 六三：一再犯錯又一再回頭，
+ 有危險，沒有過錯。\n地雷復：陽氣從底下重新生出來。
+ 回到正軌就好，力量還小，慢慢養。\n卦辭：復，亨。出
+ 入无疾，朋來无咎。反復其道，七日來復，利有攸往。\n
+ 之卦：地火明夷\n\n完整解讀：https://fortunebytepromt.github.io
+ /daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270606@fortunebytepromt.github.io
+DTSTAMP:20270606T000000Z
+DTSTART;VALUE=DATE:20270606
+DTEND;VALUE=DATE:20270607
+SUMMARY:今日一卦：地風升・初六
+DESCRIPTION:上面的人願意帶你，跟著一起成長。\n\n今日變
+ 爻 初六：得到信任而上升，大吉。\n地風升：像樹苗從
+ 土裡往上長。每天一點，不必擔心，會越來越高。\n卦辭
+ ：升，元亨。用見大人，勿恤，南征吉。\n之卦：地天泰
+ \n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270607@fortunebytepromt.github.io
+DTSTAMP:20270607T000000Z
+DTSTART;VALUE=DATE:20270607
+DTEND;VALUE=DATE:20270608
+SUMMARY:今日一卦：山水蒙・六五
+DESCRIPTION:承認自己不懂，虛心去學，這是全卦最好的學習
+ 態度。\n\n今日變爻 六五：像孩子一樣蒙昧，吉利。\n山
+ 水蒙：現在看不清楚很正常。誠心請教、一次問清楚，
+ 比反覆猜測有用。\n卦辭：蒙，亨。匪我求童蒙，童蒙求
+ 我。初筮告，再三瀆，瀆則不告，利貞。\n之卦：風水渙
+ \n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270608@fortunebytepromt.github.io
+DTSTAMP:20270608T000000Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270609
+SUMMARY:今日一卦：山雷頤・六五
+DESCRIPTION:能力還不夠，要靠別人協助。先不冒險。\n\n今
+ 日變爻 六五：違背常理，安居守正吉利，不可以渡過大
+ 河。\n山雷頤：看你用什麼養自己。吃進去的、說出來的
+ ，都要挑選。\n卦辭：頤貞吉，觀頤，自求口實。\n之卦
+ ：風雷益\n\n完整解讀：https://fortunebytepromt.github.io/daily.ht
+ ml
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270609@fortunebytepromt.github.io
+DTSTAMP:20270609T000000Z
+DTSTART;VALUE=DATE:20270609
+DTEND;VALUE=DATE:20270610
+SUMMARY:今日一卦：地山謙・上六
+DESCRIPTION:力量先用來整理自己內部的問題，不必向外爭。
+ \n\n今日變爻 上六：謙虛的名聲遠播，適合出兵，征討自
+ 己的城邑。\n地山謙：有實力而不張揚。謙卦六爻沒有一
+ 個凶字，能有好的結尾。\n卦辭：謙，亨，君子有終。\n
+ 之卦：艮為山\n\n完整解讀：https://fortunebytepromt.github.io/da
+ ily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270610@fortunebytepromt.github.io
+DTSTAMP:20270610T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+SUMMARY:今日一卦：地山謙・上六
+DESCRIPTION:力量先用來整理自己內部的問題，不必向外爭。
+ \n\n今日變爻 上六：謙虛的名聲遠播，適合出兵，征討自
+ 己的城邑。\n地山謙：有實力而不張揚。謙卦六爻沒有一
+ 個凶字，能有好的結尾。\n卦辭：謙，亨，君子有終。\n
+ 之卦：艮為山\n\n完整解讀：https://fortunebytepromt.github.io/da
+ ily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270611@fortunebytepromt.github.io
+DTSTAMP:20270611T000000Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270612
+SUMMARY:今日一卦：艮為山・九三
+DESCRIPTION:硬生生地停，上下脫節，會很痛苦。需要緩一點
+ 。\n\n今日變爻 九三：停住腰部，撕裂了背脊的肉，危險
+ 得像火燒著心。\n艮為山：該停的時候好好停下來。心靜
+ 了，才看得清楚下一步。\n卦辭：艮其背，不獲其身。行
+ 其庭，不見其人，无咎。\n之卦：山地剝\n\n完整解讀：ht
+ tps://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270612@fortunebytepromt.github.io
+DTSTAMP:20270612T000000Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+SUMMARY:今日一卦：天水訟・九四
+DESCRIPTION:發現自己立場有問題，願意改就是贏。早點和解
+ 比較划算。\n\n今日變爻 九四：打不贏官司，回頭順從正
+ 理，改變態度，安於守正就吉利。\n天水訟：道理就算站
+ 在你這邊，爭到底也會受傷。見好就收，找公正的人評
+ 理。\n卦辭：訟，有孚，窒惕，中吉，終凶。利見大人，
+ 不利涉大川。\n之卦：風水渙\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270613@fortunebytepromt.github.io
+DTSTAMP:20270613T000000Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+SUMMARY:今日一卦：水澤節・六四
+DESCRIPTION:規矩和你的步調合得來，不覺得勉強。維持現在
+ 的做法，配合可靠的人或制度走就好。\n\n今日變爻 六四
+ ：安於節制，自然通達。\n水澤節：節是有限度。限度定
+ 得剛好，事情走得長久；定得太苦，自己先撐不下去。\n
+ 卦辭：節，亨。苦節不可貞。\n之卦：兌為澤\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270614@fortunebytepromt.github.io
+DTSTAMP:20270614T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+SUMMARY:今日一卦：天水訟・九四
+DESCRIPTION:發現自己立場有問題，願意改就是贏。早點和解
+ 比較划算。\n\n今日變爻 九四：打不贏官司，回頭順從正
+ 理，改變態度，安於守正就吉利。\n天水訟：道理就算站
+ 在你這邊，爭到底也會受傷。見好就收，找公正的人評
+ 理。\n卦辭：訟，有孚，窒惕，中吉，終凶。利見大人，
+ 不利涉大川。\n之卦：風水渙\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270615@fortunebytepromt.github.io
+DTSTAMP:20270615T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:今日一卦：山風蠱・六五
+DESCRIPTION:用對的人和方法改革，得到大家的肯定。\n\n今
+ 日變爻 六五：整治父親留下的弊病，得到稱譽。\n山風
+ 蠱：問題放太久已經壞了。現在動手整頓，反而是新的
+ 開始。\n卦辭：蠱，元亨，利涉大川。先甲三日，後甲三
+ 日。\n之卦：巽為風\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270616@fortunebytepromt.github.io
+DTSTAMP:20270616T000000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:今日一卦：雷山小過・初六
+DESCRIPTION:能力還不夠就想飛高，會受傷。\n\n今日變爻 初
+ 六：飛鳥往上飛，會有凶險。\n雷山小過：稍微超過一點
+ 沒關係。適合做小事、放低姿態，不適合往高處飛。\n卦
+ 辭：小過，亨，利貞。可小事，不可大事。飛鳥遺之音
+ ，不宜上，宜下，大吉。\n之卦：雷火豐\n\n完整解讀：ht
+ tps://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270617@fortunebytepromt.github.io
+DTSTAMP:20270617T000000Z
+DTSTART;VALUE=DATE:20270617
+DTEND;VALUE=DATE:20270618
+SUMMARY:今日一卦：火雷噬嗑・上九
+DESCRIPTION:一直不聽勸，小錯累積成大禍。\n\n今日變爻 上
+ 九：肩上扛著刑具，遮住了耳朵，凶險。\n火雷噬嗑：中
+ 間卡了一個東西。咬斷它、處理掉，事情才會通。\n卦辭
+ ：噬嗑，亨，利用獄。\n之卦：震為雷\n\n完整解讀：https
+ ://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270618@fortunebytepromt.github.io
+DTSTAMP:20270618T000000Z
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270619
+SUMMARY:今日一卦：地天泰・六五
+DESCRIPTION:身分高的人願意放低姿態，關係或合作就圓滿。
+ \n\n今日變爻 六五：帝乙把妹妹嫁出去，因此得福，大吉
+ 。\n地天泰：上下相通，事情順利。順的時候就要想好怎
+ 麼維持。\n卦辭：泰，小往大來，吉亨。\n之卦：水天需\
+ n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270619@fortunebytepromt.github.io
+DTSTAMP:20270619T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:今日一卦：艮為山・六二
+DESCRIPTION:想阻止別人卻沒辦法，先顧好自己。\n\n今日變
+ 爻 六二：停住小腿，不能救回他所跟隨的人，心裡不愉
+ 快。\n艮為山：該停的時候好好停下來。心靜了，才看得
+ 清楚下一步。\n卦辭：艮其背，不獲其身。行其庭，不見
+ 其人，无咎。\n之卦：山風蠱\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270620@fortunebytepromt.github.io
+DTSTAMP:20270620T000000Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:今日一卦：雷澤歸妹・九二
+DESCRIPTION:對方不如期待，你仍然保持自己的品格。\n\n今
+ 日變爻 九二：一隻眼睛看不清卻還能看，利於安靜守正
+ 的人。\n雷澤歸妹：衝動走在順序前面。先停一下，想清
+ 楚這樣能不能長久。\n卦辭：歸妹，征凶，无攸利。\n之
+ 卦：震為雷\n\n完整解讀：https://fortunebytepromt.github.io/daily
+ .html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270621@fortunebytepromt.github.io
+DTSTAMP:20270621T000000Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270622
+SUMMARY:今日一卦：地澤臨・六三
+DESCRIPTION:只靠嘴甜撐不久。發現了就改成實際行動。\n\n
+ 今日變爻 六三：用甜言蜜語去親近，沒有好處；已經知
+ 道擔憂，就沒有過錯。\n地澤臨：好時機正在靠近，主動
+ 去做。同時記得好景有期限。\n卦辭：臨，元亨利貞，至
+ 于八月有凶。\n之卦：地天泰\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270622@fortunebytepromt.github.io
+DTSTAMP:20270622T000000Z
+DTSTART;VALUE=DATE:20270622
+DTEND;VALUE=DATE:20270623
+SUMMARY:今日一卦：坤為地・六三
+DESCRIPTION:功勞先讓給別人，事情自己做好。現在不是搶鋒
+ 頭的時候，做完的成果會說話。\n\n今日變爻 六三：把才
+ 華含藏起來，可以守正。跟著上位的人做事，不居功，
+ 但能把事情做完。\n坤為地：坤是承載與配合。跟著對的
+ 方向一步步做，會比自己搶在前面走得更遠。\n卦辭：坤
+ ，元亨，利牝馬之貞。君子有攸往，先迷後得主利。西
+ 南得朋，東北喪朋，安貞吉。\n之卦：地山謙\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270623@fortunebytepromt.github.io
+DTSTAMP:20270623T000000Z
+DTSTART;VALUE=DATE:20270623
+DTEND;VALUE=DATE:20270624
+SUMMARY:今日一卦：地天泰・上六
+DESCRIPTION:好運走到尾聲。不要再擴張，先穩住內部，縮小
+ 範圍。\n\n今日變爻 上六：城牆倒塌，變回護城河的土。
+ 不要出兵，只在自己的城裡發布命令，守正也有遺憾。\n
+ 地天泰：上下相通，事情順利。順的時候就要想好怎麼
+ 維持。\n卦辭：泰，小往大來，吉亨。\n之卦：山天大畜\
+ n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270624@fortunebytepromt.github.io
+DTSTAMP:20270624T000000Z
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270625
+SUMMARY:今日一卦：風山漸・六四
+DESCRIPTION:環境不完全適合，但找到了能站穩的地方。\n\n
+ 今日變爻 六四：鴻雁飛到樹上，也許找到平直的樹枝，
+ 沒有過錯。\n風山漸：一步一步來。照順序走，慢，但是
+ 站得穩。\n卦辭：漸，女歸吉，利貞。\n之卦：天山遯\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270625@fortunebytepromt.github.io
+DTSTAMP:20270625T000000Z
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270626
+SUMMARY:今日一卦：地山謙・初六
+DESCRIPTION:從低姿態開始，再難的事也過得去。\n\n今日變
+ 爻 初六：謙虛再謙虛的君子，可以渡過大河，吉利。\n
+ 地山謙：有實力而不張揚。謙卦六爻沒有一個凶字，能
+ 有好的結尾。\n卦辭：謙，亨，君子有終。\n之卦：地火
+ 明夷\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270626@fortunebytepromt.github.io
+DTSTAMP:20270626T000000Z
+DTSTART;VALUE=DATE:20270626
+DTEND;VALUE=DATE:20270627
+SUMMARY:今日一卦：水雷屯・六二
+DESCRIPTION:眼前有人伸手，但不是你真正要的對象。可以拒
+ 絕，也要有等很久的心理準備。\n\n今日變爻 六二：前進
+ 困難，騎著馬繞圈子。來的人不是強盜，是來求婚的。
+ 女子守正不答應，十年後才答應。\n水雷屯：萬事起頭難
+ 。先把根基和幫手安排好，不急著往外衝。\n卦辭：屯，
+ 元亨，利貞。勿用有攸往，利建侯。\n之卦：水澤節\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270627@fortunebytepromt.github.io
+DTSTAMP:20270627T000000Z
+DTSTART;VALUE=DATE:20270627
+DTEND;VALUE=DATE:20270628
+SUMMARY:今日一卦：天澤履・九二
+DESCRIPTION:保持單純，不捲入是非，路自然好走。\n\n今日
+ 變爻 九二：走在平坦的路上，安靜守正的人吉利。\n天
+ 澤履：走在老虎尾巴後面。守禮、謹慎、認清自己的位
+ 置，就能平安走過去。\n卦辭：履虎尾，不咥人，亨。\n
+ 之卦：天雷无妄\n\n完整解讀：https://fortunebytepromt.github.io
+ /daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270628@fortunebytepromt.github.io
+DTSTAMP:20270628T000000Z
+DTSTART;VALUE=DATE:20270628
+DTEND;VALUE=DATE:20270629
+SUMMARY:今日一卦：艮為山・六二
+DESCRIPTION:想阻止別人卻沒辦法，先顧好自己。\n\n今日變
+ 爻 六二：停住小腿，不能救回他所跟隨的人，心裡不愉
+ 快。\n艮為山：該停的時候好好停下來。心靜了，才看得
+ 清楚下一步。\n卦辭：艮其背，不獲其身。行其庭，不見
+ 其人，无咎。\n之卦：山風蠱\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270629@fortunebytepromt.github.io
+DTSTAMP:20270629T000000Z
+DTSTART;VALUE=DATE:20270629
+DTEND;VALUE=DATE:20270630
+SUMMARY:今日一卦：火山旅・初六
+DESCRIPTION:出門在外別斤斤計較，因小失大。\n\n今日變爻 
+ 初六：旅途上計較瑣碎的小事，自己招來災禍。\n火山旅
+ ：人在旅途，暫時落腳。態度謙和，保管好錢和朋友。\n
+ 卦辭：旅，小亨，旅貞吉。\n之卦：離為火\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270630@fortunebytepromt.github.io
+DTSTAMP:20270630T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:今日一卦：兌為澤・九二
+DESCRIPTION:真心對人，別人也會信任你。\n\n今日變爻 九二
+ ：誠信的喜悅，吉利，後悔消失。\n兌為澤：讓人開心，
+ 也讓自己開心。真誠的喜悅會長久，討好的不會。\n卦辭
+ ：兌，亨利貞。\n之卦：澤雷隨\n\n完整解讀：https://fortun
+ ebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270701@fortunebytepromt.github.io
+DTSTAMP:20270701T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:今日一卦：天水訟・初六
+DESCRIPTION:小事就讓它過去。現在收手，損失只有幾句閒話
+ 。\n\n今日變爻 初六：不把爭執拖下去，會有一點閒話，
+ 最後吉利。\n天水訟：道理就算站在你這邊，爭到底也會
+ 受傷。見好就收，找公正的人評理。\n卦辭：訟，有孚，
+ 窒惕，中吉，終凶。利見大人，不利涉大川。\n之卦：天
+ 澤履\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270702@fortunebytepromt.github.io
+DTSTAMP:20270702T000000Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270703
+SUMMARY:今日一卦：雷山小過・上六
+DESCRIPTION:飛得太高又不肯停，自己撞進網裡。\n\n今日變
+ 爻 上六：不遇合反而超過，飛鳥陷入羅網，凶險，這就
+ 是災禍。\n雷山小過：稍微超過一點沒關係。適合做小事
+ 、放低姿態，不適合往高處飛。\n卦辭：小過，亨，利貞
+ 。可小事，不可大事。飛鳥遺之音，不宜上，宜下，大
+ 吉。\n之卦：火山旅\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270703@fortunebytepromt.github.io
+DTSTAMP:20270703T000000Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270704
+SUMMARY:今日一卦：水地比・六二
+DESCRIPTION:親近對方是出於真心，不是討好。保持自己的樣
+ 子，關係會更穩。\n\n今日變爻 六二：從內心去親近，守
+ 正吉利。\n水地比：人與人互相靠近是好事。看清楚對象
+ ，然後早一點表態。\n卦辭：比，吉。原筮元永貞，无咎
+ 。不寧方來，後夫凶。\n之卦：坎為水\n\n完整解讀：https
+ ://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270704@fortunebytepromt.github.io
+DTSTAMP:20270704T000000Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+SUMMARY:今日一卦：水雷屯・初九
+DESCRIPTION:想走卻走不動，不是壞事。先把基本的準備做好
+ ，再往前走。\n\n今日變爻 初九：在原地徘徊，利於守正
+ 安居，也利於建立根基。\n水雷屯：萬事起頭難。先把根
+ 基和幫手安排好，不急著往外衝。\n卦辭：屯，元亨，利
+ 貞。勿用有攸往，利建侯。\n之卦：水地比\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270705@fortunebytepromt.github.io
+DTSTAMP:20270705T000000Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+SUMMARY:今日一卦：山火賁・六四
+DESCRIPTION:對方看起來令人起疑，其實是真心的。先了解，
+ 再決定。\n\n今日變爻 六四：裝飾得素白，白馬奔馳而來
+ ，不是強盜，是來求婚的。\n山火賁：適度打扮會加分。
+ 外表負責讓人看見，內容才留得住人。\n卦辭：賁，亨，
+ 小利有攸往。\n之卦：離為火\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270706@fortunebytepromt.github.io
+DTSTAMP:20270706T000000Z
+DTSTART;VALUE=DATE:20270706
+DTEND;VALUE=DATE:20270707
+SUMMARY:今日一卦：火澤睽・六五
+DESCRIPTION:自己人其實很好說話，主動走過去就能和好。\n\
+ n今日變爻 六五：後悔消失。同宗的人咬食嫩肉，前往有
+ 什麼過錯？\n火澤睽：方向不同，看法不合。先從小事合
+ 作，誤會會慢慢解開。\n卦辭：睽，小事吉。\n之卦：天
+ 澤履\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270707@fortunebytepromt.github.io
+DTSTAMP:20270707T000000Z
+DTSTART;VALUE=DATE:20270707
+DTEND;VALUE=DATE:20270708
+SUMMARY:今日一卦：水雷屯・六三
+DESCRIPTION:不熟的領域又沒有人帶路，越追越迷路。現在停
+ 損，損失最小。\n\n今日變爻 六三：追鹿卻沒有嚮導，只
+ 會走進樹林深處。君子看出徵兆，不如放棄，硬要前去
+ 會有遺憾。\n水雷屯：萬事起頭難。先把根基和幫手安排
+ 好，不急著往外衝。\n卦辭：屯，元亨，利貞。勿用有攸
+ 往，利建侯。\n之卦：水火既濟\n\n完整解讀：https://fortun
+ ebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270708@fortunebytepromt.github.io
+DTSTAMP:20270708T000000Z
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270709
+SUMMARY:今日一卦：雷火豐・六五
+DESCRIPTION:願意請教賢能的人，成就會更大。\n\n今日變爻 
+ 六五：招來有才華的人，有喜慶和名譽，吉利。\n雷火豐
+ ：正在最盛大的時候。趁光線最好把事情做完，也要記
+ 得太陽會西斜。\n卦辭：豐，亨，王假之。勿憂，宜日中
+ 。\n之卦：澤火革\n\n完整解讀：https://fortunebytepromt.github.
+ io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270709@fortunebytepromt.github.io
+DTSTAMP:20270709T000000Z
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270710
+SUMMARY:今日一卦：坎為水・初六
+DESCRIPTION:在困難裡又走錯一步。先停住，不要再往深處走
+ 。\n\n今日變爻 初六：在重重險陷中，又落入更深的坑洞
+ ，凶險。\n坎為水：一關接著一關。守住信念，照平常的
+ 節奏走，水終究會流出去。\n卦辭：習坎，有孚，維心亨
+ ，行有尚。\n之卦：水澤節\n\n完整解讀：https://fortunebytep
+ romt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270710@fortunebytepromt.github.io
+DTSTAMP:20270710T000000Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270711
+SUMMARY:今日一卦：火天大有・六五
+DESCRIPTION:對人真誠，該堅持的時候也堅持。大家親近你，
+ 也尊重你。\n\n今日變爻 六五：用誠信與人交往，又有威
+ 嚴，吉利。\n火天大有：豐收的時候。擁有得多，更要守
+ 分寸、懂得分享。\n卦辭：大有，元亨。\n之卦：乾為天\
+ n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270711@fortunebytepromt.github.io
+DTSTAMP:20270711T000000Z
+DTSTART;VALUE=DATE:20270711
+DTEND;VALUE=DATE:20270712
+SUMMARY:今日一卦：水火既濟・上六
+DESCRIPTION:過河的最後一段，太得意就會滅頂。\n\n今日變
+ 爻 上六：沾濕了頭，危險。\n水火既濟：事情已經完成
+ 了。最容易出錯的，就是覺得沒事的時候。\n卦辭：既濟
+ ，亨小，利貞，初吉終亂。\n之卦：風火家人\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270712@fortunebytepromt.github.io
+DTSTAMP:20270712T000000Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+SUMMARY:今日一卦：水澤節・九五
+DESCRIPTION:全卦最好的一爻。自己先做到，別人也願意跟著
+ 做。適合提計畫、訂約定、把規則講清楚。\n\n今日變爻 
+ 九五：節制得恰到好處，甘美而吉利，往前走會受人推
+ 崇。\n水澤節：節是有限度。限度定得剛好，事情走得長
+ 久；定得太苦，自己先撐不下去。\n卦辭：節，亨。苦節
+ 不可貞。\n之卦：地澤臨\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270713@fortunebytepromt.github.io
+DTSTAMP:20270713T000000Z
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270714
+SUMMARY:今日一卦：澤山咸・初六
+DESCRIPTION:剛開始有一點感覺，還不到行動的程度。\n\n今
+ 日變爻 初六：感應到了腳的大拇趾。\n澤山咸：兩個人
+ 有了感應。用真心去碰觸，不要急，也不要只靠嘴巴。\n
+ 卦辭：咸，亨利貞，取女吉。\n之卦：澤火革\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270714@fortunebytepromt.github.io
+DTSTAMP:20270714T000000Z
+DTSTART;VALUE=DATE:20270714
+DTEND;VALUE=DATE:20270715
+SUMMARY:今日一卦：雷地豫・六三
+DESCRIPTION:靠討好別人換取好處，早點停下來。\n\n今日變
+ 爻 六三：張大眼睛仰望別人取樂，會後悔；醒悟太慢，
+ 還會更後悔。\n雷地豫：氣氛正好，適合動員大家。快樂
+ 可以，別沉迷，也別忘了準備。\n卦辭：豫，利建侯、行
+ 師。\n之卦：雷山小過\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270715@fortunebytepromt.github.io
+DTSTAMP:20270715T000000Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
+SUMMARY:今日一卦：坎為水・初六
+DESCRIPTION:在困難裡又走錯一步。先停住，不要再往深處走
+ 。\n\n今日變爻 初六：在重重險陷中，又落入更深的坑洞
+ ，凶險。\n坎為水：一關接著一關。守住信念，照平常的
+ 節奏走，水終究會流出去。\n卦辭：習坎，有孚，維心亨
+ ，行有尚。\n之卦：水澤節\n\n完整解讀：https://fortunebytep
+ romt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270716@fortunebytepromt.github.io
+DTSTAMP:20270716T000000Z
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270717
+SUMMARY:今日一卦：山天大畜・上九
+DESCRIPTION:累積到了頂點，道路完全打開，可以放手去做。
+ \n\n今日變爻 上九：扛起天上的大路，通達。\n山天大畜
+ ：大量累積實力，懂得踩煞車。存得夠深，出門就能做
+ 大事。\n卦辭：大畜，利貞，不家食吉，利涉大川。\n之
+ 卦：地天泰\n\n完整解讀：https://fortunebytepromt.github.io/daily
+ .html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270717@fortunebytepromt.github.io
+DTSTAMP:20270717T000000Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:今日一卦：艮為山・上九
+DESCRIPTION:停得安穩、踏實，是全卦最好的境界。\n\n今日
+ 變爻 上九：敦厚地停止，吉利。\n艮為山：該停的時候
+ 好好停下來。心靜了，才看得清楚下一步。\n卦辭：艮其
+ 背，不獲其身。行其庭，不見其人，无咎。\n之卦：地山
+ 謙\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270718@fortunebytepromt.github.io
+DTSTAMP:20270718T000000Z
+DTSTART;VALUE=DATE:20270718
+DTEND;VALUE=DATE:20270719
+SUMMARY:今日一卦：地火明夷・六二
+DESCRIPTION:受了傷還能動，趕快找得力的人幫忙。\n\n今日
+ 變爻 六二：光明受傷，傷到左大腿，用強壯的馬來救助
+ ，吉利。\n地火明夷：太陽落到地底。先把光收起來，保
+ 護自己，等天亮。\n卦辭：明夷，利艱貞。\n之卦：地天
+ 泰\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270719@fortunebytepromt.github.io
+DTSTAMP:20270719T000000Z
+DTSTART;VALUE=DATE:20270719
+DTEND;VALUE=DATE:20270720
+SUMMARY:今日一卦：風天小畜・九二
+DESCRIPTION:有人跟你有同樣的想法，互相提醒著回到正軌，
+ 會比一個人容易。\n\n今日變爻 九二：和同伴牽著一起回
+ 來，吉利。\n風天小畜：雲已經很厚，雨還沒下。力量累
+ 積到一半，先做小事、修養自己。\n卦辭：小畜，亨。密
+ 雲不雨，自我西郊。\n之卦：風火家人\n\n完整解讀：https
+ ://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270720@fortunebytepromt.github.io
+DTSTAMP:20270720T000000Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:今日一卦：地天泰・九三
+DESCRIPTION:高點快要到了。先存一點、備一份方案，心裡踏
+ 實就不會慌。\n\n今日變爻 九三：沒有只平不斜的路，沒
+ 有只去不回的事。在艱難中守正，沒有過錯。不必擔心
+ ，誠信會讓你保有福氣。\n地天泰：上下相通，事情順利
+ 。順的時候就要想好怎麼維持。\n卦辭：泰，小往大來，
+ 吉亨。\n之卦：地澤臨\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270721@fortunebytepromt.github.io
+DTSTAMP:20270721T000000Z
+DTSTART;VALUE=DATE:20270721
+DTEND;VALUE=DATE:20270722
+SUMMARY:今日一卦：震為雷・九四
+DESCRIPTION:受到驚嚇後反應遲鈍，提不起勁。先休息，恢復
+ 體力。\n\n今日變爻 九四：雷震落入泥中。\n震為雷：突
+ 然一聲雷。先害怕、再反省，手上重要的東西別掉。\n卦
+ 辭：震亨，震來虩虩，笑言啞啞。震驚百里，不喪匕鬯
+ 。\n之卦：地雷復\n\n完整解讀：https://fortunebytepromt.github.
+ io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270722@fortunebytepromt.github.io
+DTSTAMP:20270722T000000Z
+DTSTART;VALUE=DATE:20270722
+DTEND;VALUE=DATE:20270723
+SUMMARY:今日一卦：風火家人・上九
+DESCRIPTION:對自己要求也一樣嚴格，家人自然服氣。\n\n今
+ 日變爻 上九：有誠信又有威嚴，最後吉利。\n風火家人
+ ：先把家裡安頓好。說話有內容，做事有恆心，家就穩
+ 了。\n卦辭：家人，利女貞。\n之卦：水火既濟\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270723@fortunebytepromt.github.io
+DTSTAMP:20270723T000000Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270724
+SUMMARY:今日一卦：風火家人・上九
+DESCRIPTION:對自己要求也一樣嚴格，家人自然服氣。\n\n今
+ 日變爻 上九：有誠信又有威嚴，最後吉利。\n風火家人
+ ：先把家裡安頓好。說話有內容，做事有恆心，家就穩
+ 了。\n卦辭：家人，利女貞。\n之卦：水火既濟\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270724@fortunebytepromt.github.io
+DTSTAMP:20270724T000000Z
+DTSTART;VALUE=DATE:20270724
+DTEND;VALUE=DATE:20270725
+SUMMARY:今日一卦：火風鼎・九四
+DESCRIPTION:承擔超過能力的責任，會連累別人。\n\n今日變
+ 爻 九四：鼎折斷了腳，把王公的食物打翻，弄得到處都
+ 是，凶險。\n火風鼎：鼎立起來了，可以煮出新的東西。
+ 先看自己撐不撐得住。\n卦辭：鼎，元吉亨。\n之卦：山
+ 風蠱\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270725@fortunebytepromt.github.io
+DTSTAMP:20270725T000000Z
+DTSTART;VALUE=DATE:20270725
+DTEND;VALUE=DATE:20270726
+SUMMARY:今日一卦：風山漸・九五
+DESCRIPTION:被阻隔一段時間，最後還是會達成。\n\n今日變
+ 爻 九五：鴻雁飛到山陵，妻子三年沒有懷孕，最後沒有
+ 人能阻擋，吉利。\n風山漸：一步一步來。照順序走，慢
+ ，但是站得穩。\n卦辭：漸，女歸吉，利貞。\n之卦：艮
+ 為山\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270726@fortunebytepromt.github.io
+DTSTAMP:20270726T000000Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270727
+SUMMARY:今日一卦：山地剝・六二
+DESCRIPTION:損失往上蔓延，身邊也缺少幫手。\n\n今日變爻 
+ 六二：剝蝕床板的邊框，毀掉了正道，凶險。\n山地剝：
+ 根基正在一層層流失。先停下來固本，留住最後那顆果
+ 子。\n卦辭：剝，不利有攸往。\n之卦：山水蒙\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270727@fortunebytepromt.github.io
+DTSTAMP:20270727T000000Z
+DTSTART;VALUE=DATE:20270727
+DTEND;VALUE=DATE:20270728
+SUMMARY:今日一卦：澤風大過・九五
+DESCRIPTION:表面漂亮，但撐不了多久。開花耗掉的是最後的
+ 力氣。\n\n今日變爻 九五：枯萎的楊樹開了花，老婦人嫁
+ 給年輕丈夫，沒有過錯，也沒有稱譽。\n澤風大過：屋樑
+ 已經壓彎了。撐著不動會垮，要用非常的方法減輕負擔
+ 。\n卦辭：大過，棟橈。利有攸往，亨。\n之卦：雷風恆\
+ n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270728@fortunebytepromt.github.io
+DTSTAMP:20270728T000000Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270729
+SUMMARY:今日一卦：地水師・九二
+DESCRIPTION:你是真正帶隊的人，上面信任你，下面也服你。
+ 照自己的判斷穩穩帶下去。\n\n今日變爻 九二：主帥在軍
+ 中，持守中道，吉利，沒有過錯，君王多次嘉獎。\n地水
+ 師：要打一場硬仗，先有紀律，再選對帶隊的人。\n卦辭
+ ：師，貞，丈人吉，无咎。\n之卦：坤為地\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270729@fortunebytepromt.github.io
+DTSTAMP:20270729T000000Z
+DTSTART;VALUE=DATE:20270729
+DTEND;VALUE=DATE:20270730
+SUMMARY:今日一卦：地雷復・初九
+DESCRIPTION:發現不對馬上修正，損失最小，這是最好的情況
+ 。\n\n今日變爻 初九：走不遠就回頭，不至於後悔，大吉
+ 。\n地雷復：陽氣從底下重新生出來。回到正軌就好，力
+ 量還小，慢慢養。\n卦辭：復，亨。出入无疾，朋來无咎
+ 。反復其道，七日來復，利有攸往。\n之卦：坤為地\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270730@fortunebytepromt.github.io
+DTSTAMP:20270730T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:今日一卦：雷澤歸妹・六五
+DESCRIPTION:不靠外表競爭，內在的品德最珍貴。\n\n今日變
+ 爻 六五：帝乙嫁妹，正室的衣袖不如陪嫁的華麗，月亮
+ 快要圓了，吉利。\n雷澤歸妹：衝動走在順序前面。先停
+ 一下，想清楚這樣能不能長久。\n卦辭：歸妹，征凶，无
+ 攸利。\n之卦：兌為澤\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270731@fortunebytepromt.github.io
+DTSTAMP:20270731T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:今日一卦：地火明夷・六二
+DESCRIPTION:受了傷還能動，趕快找得力的人幫忙。\n\n今日
+ 變爻 六二：光明受傷，傷到左大腿，用強壯的馬來救助
+ ，吉利。\n地火明夷：太陽落到地底。先把光收起來，保
+ 護自己，等天亮。\n卦辭：明夷，利艱貞。\n之卦：地天
+ 泰\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270801@fortunebytepromt.github.io
+DTSTAMP:20270801T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:今日一卦：雷風恆・六五
+DESCRIPTION:傳統的角色分工，今天可以理解成：負責決策的
+ 人不能只會順從，要懂得隨情況判斷。\n\n今日變爻 六五
+ ：長久保持順從的德行，守正，婦人吉利，男子凶險。\n
+ 雷風恆：長久靠的是持續調整，方向不變，做法可以變
+ 。\n卦辭：恆，亨，无咎，利貞，利有攸往。\n之卦：澤
+ 風大過\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270802@fortunebytepromt.github.io
+DTSTAMP:20270802T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:今日一卦：山澤損・上九
+DESCRIPTION:成功後能照顧大家，會得到全心投入的夥伴。\n\
+ n今日變爻 上九：不減損別人，反而使人受益，沒有過錯
+ ，守正吉利，適合前往。得到人心，不分你我的家。\n山
+ 澤損：先減少，再得到。減掉多餘的欲望和開銷，心意
+ 要足夠。\n卦辭：損，有孚，元吉，无咎，可貞，利有攸
+ 往。曷之用？二簋可用享。\n之卦：地澤臨\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270803@fortunebytepromt.github.io
+DTSTAMP:20270803T000000Z
+DTSTART;VALUE=DATE:20270803
+DTEND;VALUE=DATE:20270804
+SUMMARY:今日一卦：天水訟・初六
+DESCRIPTION:小事就讓它過去。現在收手，損失只有幾句閒話
+ 。\n\n今日變爻 初六：不把爭執拖下去，會有一點閒話，
+ 最後吉利。\n天水訟：道理就算站在你這邊，爭到底也會
+ 受傷。見好就收，找公正的人評理。\n卦辭：訟，有孚，
+ 窒惕，中吉，終凶。利見大人，不利涉大川。\n之卦：天
+ 澤履\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270804@fortunebytepromt.github.io
+DTSTAMP:20270804T000000Z
+DTSTART;VALUE=DATE:20270804
+DTEND;VALUE=DATE:20270805
+SUMMARY:今日一卦：火雷噬嗑・六二
+DESCRIPTION:處理得有點過重，但事情因此解決。\n\n今日變
+ 爻 六二：咬嫩肉，連鼻子都陷進去，沒有過錯。\n火雷
+ 噬嗑：中間卡了一個東西。咬斷它、處理掉，事情才會
+ 通。\n卦辭：噬嗑，亨，利用獄。\n之卦：火澤睽\n\n完整
+ 解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270805@fortunebytepromt.github.io
+DTSTAMP:20270805T000000Z
+DTSTART;VALUE=DATE:20270805
+DTEND;VALUE=DATE:20270806
+SUMMARY:今日一卦：地風升・六四
+DESCRIPTION:升上來之後，不忘記根本，尊重原來的支持者。
+ \n\n今日變爻 六四：君王在岐山祭祀，吉利，沒有過錯。
+ \n地風升：像樹苗從土裡往上長。每天一點，不必擔心，
+ 會越來越高。\n卦辭：升，元亨。用見大人，勿恤，南征
+ 吉。\n之卦：雷風恆\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270806@fortunebytepromt.github.io
+DTSTAMP:20270806T000000Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270807
+SUMMARY:今日一卦：風雷益・九五
+DESCRIPTION:真心對人好，好處自然會回來。\n\n今日變爻 九
+ 五：有誠信而且有施惠的心，不必問就知道大吉，別人
+ 也會感念我的恩德。\n風雷益：助力正在進來，適合行動
+ 。得到好處也要分出去。\n卦辭：益，利有攸往，利涉大
+ 川。\n之卦：山雷頤\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270807@fortunebytepromt.github.io
+DTSTAMP:20270807T000000Z
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270808
+SUMMARY:今日一卦：離為火・六五
+DESCRIPTION:知道擔心、願意流淚反省，反而會轉好。\n\n今
+ 日變爻 六五：眼淚像下雨，憂傷嘆息，吉利。\n離為火
+ ：火要有東西可燒才會亮。找對依附的對象，熱情才能
+ 持久。\n卦辭：離，利貞，亨，畜牝牛吉。\n之卦：天火
+ 同人\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270808@fortunebytepromt.github.io
+DTSTAMP:20270808T000000Z
+DTSTART;VALUE=DATE:20270808
+DTEND;VALUE=DATE:20270809
+SUMMARY:今日一卦：山水蒙・六三
+DESCRIPTION:對方或自己被外在條件吸引，失了分寸。先看清
+ 動機，不要急著定下來。\n\n今日變爻 六三：不要娶這樣
+ 的女子，她見到有錢的人就失去自己，沒有好處。\n山水
+ 蒙：現在看不清楚很正常。誠心請教、一次問清楚，比
+ 反覆猜測有用。\n卦辭：蒙，亨。匪我求童蒙，童蒙求我
+ 。初筮告，再三瀆，瀆則不告，利貞。\n之卦：山風蠱\n\
+ n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270809@fortunebytepromt.github.io
+DTSTAMP:20270809T000000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+SUMMARY:今日一卦：水地比・初六
+DESCRIPTION:從真誠開始，不必送大禮或說漂亮話。時間久了
+ 會有預料之外的好處。\n\n今日變爻 初六：用誠信去親近
+ ，沒有過錯。誠信像裝滿的瓦缶，最後會有意外的吉利
+ 。\n水地比：人與人互相靠近是好事。看清楚對象，然後
+ 早一點表態。\n卦辭：比，吉。原筮元永貞，无咎。不寧
+ 方來，後夫凶。\n之卦：水雷屯\n\n完整解讀：https://fortun
+ ebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270810@fortunebytepromt.github.io
+DTSTAMP:20270810T000000Z
+DTSTART;VALUE=DATE:20270810
+DTEND;VALUE=DATE:20270811
+SUMMARY:今日一卦：澤山咸・九三
+DESCRIPTION:跟著衝動或別人的意見走，失去自己的判斷。\n\
+ n今日變爻 九三：感應到了大腿，執意跟著別人走，前往
+ 會有遺憾。\n澤山咸：兩個人有了感應。用真心去碰觸，
+ 不要急，也不要只靠嘴巴。\n卦辭：咸，亨利貞，取女吉
+ 。\n之卦：澤地萃\n\n完整解讀：https://fortunebytepromt.github.
+ io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270811@fortunebytepromt.github.io
+DTSTAMP:20270811T000000Z
+DTSTART;VALUE=DATE:20270811
+DTEND;VALUE=DATE:20270812
+SUMMARY:今日一卦：雷天大壯・上六
+DESCRIPTION:已經卡住了。承認困難、慢慢解開，不要再用力
+ 。\n\n今日變爻 上六：公羊撞上籬笆，退不得也進不得，
+ 沒有好處；知道艱難就會吉利。\n雷天大壯：力氣很大，
+ 正需要收著用。有理也不要硬撞。\n卦辭：大壯，利貞。
+ \n之卦：火天大有\n\n完整解讀：https://fortunebytepromt.github.
+ io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270812@fortunebytepromt.github.io
+DTSTAMP:20270812T000000Z
+DTSTART;VALUE=DATE:20270812
+DTEND;VALUE=DATE:20270813
+SUMMARY:今日一卦：山水蒙・初六
+DESCRIPTION:剛開始學，先把規矩立好。規矩是幫你脫離混亂
+ ，管得太過頭也不行。\n\n今日變爻 初六：啟發蒙昧，適
+ 合用規矩來約束，解開束縛；一味往前會有遺憾。\n山水
+ 蒙：現在看不清楚很正常。誠心請教、一次問清楚，比
+ 反覆猜測有用。\n卦辭：蒙，亨。匪我求童蒙，童蒙求我
+ 。初筮告，再三瀆，瀆則不告，利貞。\n之卦：山澤損\n\
+ n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270813@fortunebytepromt.github.io
+DTSTAMP:20270813T000000Z
+DTSTART;VALUE=DATE:20270813
+DTEND;VALUE=DATE:20270814
+SUMMARY:今日一卦：火天大有・九二
+DESCRIPTION:能力和資源都夠，可以承擔重任，出發吧。\n\n
+ 今日變爻 九二：用大車載運東西，有前往的目標，沒有
+ 過錯。\n火天大有：豐收的時候。擁有得多，更要守分寸
+ 、懂得分享。\n卦辭：大有，元亨。\n之卦：離為火\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270814@fortunebytepromt.github.io
+DTSTAMP:20270814T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+SUMMARY:今日一卦：雷地豫・上六
+DESCRIPTION:已經玩過頭，現在改還來得及。\n\n今日變爻 上
+ 六：沉迷在享樂裡，事情成了之後若能改變，沒有過錯
+ 。\n雷地豫：氣氛正好，適合動員大家。快樂可以，別沉
+ 迷，也別忘了準備。\n卦辭：豫，利建侯、行師。\n之卦
+ ：火地晉\n\n完整解讀：https://fortunebytepromt.github.io/daily.ht
+ ml
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270815@fortunebytepromt.github.io
+DTSTAMP:20270815T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:今日一卦：山火賁・上九
+DESCRIPTION:回到本色。不用再證明什麼，樸素最耐看。\n\n
+ 今日變爻 上九：用白色來裝飾，沒有過錯。\n山火賁：
+ 適度打扮會加分。外表負責讓人看見，內容才留得住人
+ 。\n卦辭：賁，亨，小利有攸往。\n之卦：地火明夷\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270816@fortunebytepromt.github.io
+DTSTAMP:20270816T000000Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:今日一卦：地水師・六三
+DESCRIPTION:能力不足或多頭指揮，結果很難看。沒有把握就
+ 不要出手。\n\n今日變爻 六三：軍隊可能載著屍體回來，
+ 凶險。\n地水師：要打一場硬仗，先有紀律，再選對帶隊
+ 的人。\n卦辭：師，貞，丈人吉，无咎。\n之卦：地風升\
+ n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270817@fortunebytepromt.github.io
+DTSTAMP:20270817T000000Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:今日一卦：艮為山・初六
+DESCRIPTION:在還沒踏出去之前就停，最不費力。\n\n今日變
+ 爻 初六：停住腳趾，沒有過錯，利於長久守正。\n艮為
+ 山：該停的時候好好停下來。心靜了，才看得清楚下一
+ 步。\n卦辭：艮其背，不獲其身。行其庭，不見其人，无
+ 咎。\n之卦：山火賁\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270818@fortunebytepromt.github.io
+DTSTAMP:20270818T000000Z
+DTSTART;VALUE=DATE:20270818
+DTEND;VALUE=DATE:20270819
+SUMMARY:今日一卦：山澤損・九二
+DESCRIPTION:堅守原則就是最好的幫助，不必犧牲自己。\n\n
+ 今日變爻 九二：利於守正，出行有凶險。不減損自己，
+ 也能讓別人受益。\n山澤損：先減少，再得到。減掉多餘
+ 的欲望和開銷，心意要足夠。\n卦辭：損，有孚，元吉，
+ 无咎，可貞，利有攸往。曷之用？二簋可用享。\n之卦：
+ 山雷頤\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270819@fortunebytepromt.github.io
+DTSTAMP:20270819T000000Z
+DTSTART;VALUE=DATE:20270819
+DTEND;VALUE=DATE:20270820
+SUMMARY:今日一卦：山天大畜・六四
+DESCRIPTION:在問題還小時先預防，花最少的力氣得到最好的
+ 效果。\n\n今日變爻 六四：在小牛頭上裝上橫木，大吉。
+ \n山天大畜：大量累積實力，懂得踩煞車。存得夠深，出
+ 門就能做大事。\n卦辭：大畜，利貞，不家食吉，利涉大
+ 川。\n之卦：火天大有\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270820@fortunebytepromt.github.io
+DTSTAMP:20270820T000000Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270821
+SUMMARY:今日一卦：地風升・六四
+DESCRIPTION:升上來之後，不忘記根本，尊重原來的支持者。
+ \n\n今日變爻 六四：君王在岐山祭祀，吉利，沒有過錯。
+ \n地風升：像樹苗從土裡往上長。每天一點，不必擔心，
+ 會越來越高。\n卦辭：升，元亨。用見大人，勿恤，南征
+ 吉。\n之卦：雷風恆\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270821@fortunebytepromt.github.io
+DTSTAMP:20270821T000000Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270822
+SUMMARY:今日一卦：雷火豐・上六
+DESCRIPTION:用成功把自己關起來，最後只剩下孤單。\n\n今
+ 日變爻 上六：把房子蓋得很大，把家遮起來。從門縫看
+ 進去，安靜沒有人，三年都看不到人，凶險。\n雷火豐：
+ 正在最盛大的時候。趁光線最好把事情做完，也要記得
+ 太陽會西斜。\n卦辭：豐，亨，王假之。勿憂，宜日中。
+ \n之卦：離為火\n\n完整解讀：https://fortunebytepromt.github.io/
+ daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270822@fortunebytepromt.github.io
+DTSTAMP:20270822T000000Z
+DTSTART;VALUE=DATE:20270822
+DTEND;VALUE=DATE:20270823
+SUMMARY:今日一卦：雷火豐・六二
+DESCRIPTION:好意被誤解，不要辯解太多，用長期的誠信化解
+ 。\n\n今日變爻 六二：遮光的簾子太大，正午看得見北斗
+ 星。前往會受到猜疑，用誠信去啟發對方，吉利。\n雷火
+ 豐：正在最盛大的時候。趁光線最好把事情做完，也要
+ 記得太陽會西斜。\n卦辭：豐，亨，王假之。勿憂，宜日
+ 中。\n之卦：雷天大壯\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270823@fortunebytepromt.github.io
+DTSTAMP:20270823T000000Z
+DTSTART;VALUE=DATE:20270823
+DTEND;VALUE=DATE:20270824
+SUMMARY:今日一卦：天火同人・六二
+DESCRIPTION:圈子太小，容易排擠外人。合作時不要只用自己
+ 人。\n\n今日變爻 六二：只和同宗族的人同心，會有遺憾
+ 。\n天火同人：和人同心，範圍越開放越好。理念相同，
+ 比關係親近更重要。\n卦辭：同人于野，亨。利涉大川，
+ 利君子貞。\n之卦：乾為天\n\n完整解讀：https://fortunebytep
+ romt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270824@fortunebytepromt.github.io
+DTSTAMP:20270824T000000Z
+DTSTART;VALUE=DATE:20270824
+DTEND;VALUE=DATE:20270825
+SUMMARY:今日一卦：風澤中孚・上九
+DESCRIPTION:名聲很響，實際做不到，最後會失去信用。\n\n
+ 今日變爻 上九：雞的叫聲飛上了天，守正也凶險。\n風
+ 澤中孚：心裡真誠，連小豬小魚都感受得到。信任是過
+ 大河的船。\n卦辭：中孚，豚魚吉。利涉大川，利貞。\n
+ 之卦：水澤節\n\n完整解讀：https://fortunebytepromt.github.io/da
+ ily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270825@fortunebytepromt.github.io
+DTSTAMP:20270825T000000Z
+DTSTART;VALUE=DATE:20270825
+DTEND;VALUE=DATE:20270826
+SUMMARY:今日一卦：震為雷・初九
+DESCRIPTION:一開始就知道害怕、有準備，後面就輕鬆。\n\n
+ 今日變爻 初九：雷聲來時驚恐，後來談笑自若，吉利。\
+ n震為雷：突然一聲雷。先害怕、再反省，手上重要的東
+ 西別掉。\n卦辭：震亨，震來虩虩，笑言啞啞。震驚百里
+ ，不喪匕鬯。\n之卦：雷地豫\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270826@fortunebytepromt.github.io
+DTSTAMP:20270826T000000Z
+DTSTART;VALUE=DATE:20270826
+DTEND;VALUE=DATE:20270827
+SUMMARY:今日一卦：澤地萃・六二
+DESCRIPTION:透過介紹加入，不用送大禮，真心就好。\n\n今
+ 日變爻 六二：受人引薦而來，吉利，沒有過錯，有誠信
+ ，簡單的祭祀也可以。\n澤地萃：人和資源聚在一起。有
+ 共同的信念和好的帶頭者，才聚得久。\n卦辭：萃，亨。
+ 王假有廟，利見大人。亨利貞，用大牲吉，利有攸往。\n
+ 之卦：澤水困\n\n完整解讀：https://fortunebytepromt.github.io/da
+ ily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270827@fortunebytepromt.github.io
+DTSTAMP:20270827T000000Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270828
+SUMMARY:今日一卦：地天泰・六四
+DESCRIPTION:放下身段和大家相處，用信任取代條件交換。\n\
+ n今日變爻 六四：輕飄飄地往下走，不靠財富就能和鄰居
+ 在一起，彼此不必戒備。\n地天泰：上下相通，事情順利
+ 。順的時候就要想好怎麼維持。\n卦辭：泰，小往大來，
+ 吉亨。\n之卦：雷天大壯\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270828@fortunebytepromt.github.io
+DTSTAMP:20270828T000000Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270829
+SUMMARY:今日一卦：水澤節・九五
+DESCRIPTION:全卦最好的一爻。自己先做到，別人也願意跟著
+ 做。適合提計畫、訂約定、把規則講清楚。\n\n今日變爻 
+ 九五：節制得恰到好處，甘美而吉利，往前走會受人推
+ 崇。\n水澤節：節是有限度。限度定得剛好，事情走得長
+ 久；定得太苦，自己先撐不下去。\n卦辭：節，亨。苦節
+ 不可貞。\n之卦：地澤臨\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270829@fortunebytepromt.github.io
+DTSTAMP:20270829T000000Z
+DTSTART;VALUE=DATE:20270829
+DTEND;VALUE=DATE:20270830
+SUMMARY:今日一卦：澤雷隨・初九
+DESCRIPTION:情況變了就跟著調整。多出去聽不同的意見，別
+ 只聽身邊人的話。\n\n今日變爻 初九：職務或主張有了改
+ 變，守正吉利。走出門與人往來會有功績。\n澤雷隨：順
+ 著時機走。跟隨之前先選對人，也要接受有得就有失。\n
+ 卦辭：隨，元亨利貞，无咎。\n之卦：澤地萃\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270830@fortunebytepromt.github.io
+DTSTAMP:20270830T000000Z
+DTSTART;VALUE=DATE:20270830
+DTEND;VALUE=DATE:20270831
+SUMMARY:今日一卦：天火同人・九三
+DESCRIPTION:彼此猜疑，都在防對方。沒有證據的懷疑會浪費
+ 很多時間。\n\n今日變爻 九三：在草叢裡埋伏軍隊，登上
+ 高處觀望，三年都不敢出兵。\n天火同人：和人同心，範
+ 圍越開放越好。理念相同，比關係親近更重要。\n卦辭：
+ 同人于野，亨。利涉大川，利君子貞。\n之卦：天雷无妄
+ \n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270831@fortunebytepromt.github.io
+DTSTAMP:20270831T000000Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:今日一卦：風雷益・九五
+DESCRIPTION:真心對人好，好處自然會回來。\n\n今日變爻 九
+ 五：有誠信而且有施惠的心，不必問就知道大吉，別人
+ 也會感念我的恩德。\n風雷益：助力正在進來，適合行動
+ 。得到好處也要分出去。\n卦辭：益，利有攸往，利涉大
+ 川。\n之卦：山雷頤\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270901@fortunebytepromt.github.io
+DTSTAMP:20270901T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:今日一卦：澤天夬・九二
+DESCRIPTION:事先有防備，心裡就踏實。\n\n今日變爻 九二：
+ 警惕地呼喊，夜裡就算有敵人，也不必擔心。\n澤天夬：
+ 該做決定了。公開說明、保持警覺，不要靠武力解決。\n
+ 卦辭：夬，揚于王庭，孚號有厲。告自邑，不利即戎，
+ 利有攸往。\n之卦：澤火革\n\n完整解讀：https://fortunebytep
+ romt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270902@fortunebytepromt.github.io
+DTSTAMP:20270902T000000Z
+DTSTART;VALUE=DATE:20270902
+DTEND;VALUE=DATE:20270903
+SUMMARY:今日一卦：山風蠱・六五
+DESCRIPTION:用對的人和方法改革，得到大家的肯定。\n\n今
+ 日變爻 六五：整治父親留下的弊病，得到稱譽。\n山風
+ 蠱：問題放太久已經壞了。現在動手整頓，反而是新的
+ 開始。\n卦辭：蠱，元亨，利涉大川。先甲三日，後甲三
+ 日。\n之卦：巽為風\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270903@fortunebytepromt.github.io
+DTSTAMP:20270903T000000Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270904
+SUMMARY:今日一卦：坎為水・九五
+DESCRIPTION:危機快要過去，再撐一下，不要自滿。\n\n今日
+ 變爻 九五：坑還沒有填滿，水面已經平了，沒有過錯。\
+ n坎為水：一關接著一關。守住信念，照平常的節奏走，
+ 水終究會流出去。\n卦辭：習坎，有孚，維心亨，行有尚
+ 。\n之卦：地水師\n\n完整解讀：https://fortunebytepromt.github.
+ io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270904@fortunebytepromt.github.io
+DTSTAMP:20270904T000000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270905
+SUMMARY:今日一卦：離為火・上九
+DESCRIPTION:處理問題要抓核心，不必為難所有人。\n\n今日
+ 變爻 上九：君王出征，有功勞，斬了首領，抓到的不是
+ 一般的隨從，沒有過錯。\n離為火：火要有東西可燒才會
+ 亮。找對依附的對象，熱情才能持久。\n卦辭：離，利貞
+ ，亨，畜牝牛吉。\n之卦：雷火豐\n\n完整解讀：https://for
+ tunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270905@fortunebytepromt.github.io
+DTSTAMP:20270905T000000Z
+DTSTART;VALUE=DATE:20270905
+DTEND;VALUE=DATE:20270906
+SUMMARY:今日一卦：天山遯・六二
+DESCRIPTION:決心很堅定，或是有責任綁著走不開。先把答應
+ 的事做完。\n\n今日變爻 六二：用黃牛皮繩綁住，沒有人
+ 能解開。\n天山遯：該退的時候就退，退得早、退得有風
+ 度，是一種能力。\n卦辭：遯亨，小利貞。\n之卦：天風
+ 姤\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270906@fortunebytepromt.github.io
+DTSTAMP:20270906T000000Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+SUMMARY:今日一卦：雷水解・六五
+DESCRIPTION:真的下定決心改變，旁人看得出來。\n\n今日變
+ 爻 六五：君子能夠解開，吉利。有沒有真的解開，看小
+ 人退了沒有就知道。\n雷水解：結打開了。沒事就早點休
+ 息，有事就趕快處理完。\n卦辭：解，利西南。无所往，
+ 其來復吉；有攸往，夙吉。\n之卦：澤水困\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270907@fortunebytepromt.github.io
+DTSTAMP:20270907T000000Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270908
+SUMMARY:今日一卦：火天大有・九二
+DESCRIPTION:能力和資源都夠，可以承擔重任，出發吧。\n\n
+ 今日變爻 九二：用大車載運東西，有前往的目標，沒有
+ 過錯。\n火天大有：豐收的時候。擁有得多，更要守分寸
+ 、懂得分享。\n卦辭：大有，元亨。\n之卦：離為火\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270908@fortunebytepromt.github.io
+DTSTAMP:20270908T000000Z
+DTSTART;VALUE=DATE:20270908
+DTEND;VALUE=DATE:20270909
+SUMMARY:今日一卦：地水師・六五
+DESCRIPTION:出手的理由正當，但要選對人。一件事只交給一
+ 個有能力的人負責，不要好幾個人同時指揮。\n\n今日變
+ 爻 六五：田裡有禽獸，適合捕捉，沒有過錯。讓長子帶
+ 兵，若讓一群晚輩參與，就會載屍而歸，守正也凶險。\n
+ 地水師：要打一場硬仗，先有紀律，再選對帶隊的人。\n
+ 卦辭：師，貞，丈人吉，无咎。\n之卦：坎為水\n\n完整
+ 解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270909@fortunebytepromt.github.io
+DTSTAMP:20270909T000000Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270910
+SUMMARY:今日一卦：風雷益・九五
+DESCRIPTION:真心對人好，好處自然會回來。\n\n今日變爻 九
+ 五：有誠信而且有施惠的心，不必問就知道大吉，別人
+ 也會感念我的恩德。\n風雷益：助力正在進來，適合行動
+ 。得到好處也要分出去。\n卦辭：益，利有攸往，利涉大
+ 川。\n之卦：山雷頤\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270910@fortunebytepromt.github.io
+DTSTAMP:20270910T000000Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270911
+SUMMARY:今日一卦：風山漸・初六
+DESCRIPTION:剛起步不熟練，被說幾句很正常。\n\n今日變爻 
+ 初六：鴻雁飛到水邊，年輕人有危險，會有閒話，沒有
+ 過錯。\n風山漸：一步一步來。照順序走，慢，但是站得
+ 穩。\n卦辭：漸，女歸吉，利貞。\n之卦：風火家人\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270911@fortunebytepromt.github.io
+DTSTAMP:20270911T000000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:今日一卦：風雷益・九五
+DESCRIPTION:真心對人好，好處自然會回來。\n\n今日變爻 九
+ 五：有誠信而且有施惠的心，不必問就知道大吉，別人
+ 也會感念我的恩德。\n風雷益：助力正在進來，適合行動
+ 。得到好處也要分出去。\n卦辭：益，利有攸往，利涉大
+ 川。\n之卦：山雷頤\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270912@fortunebytepromt.github.io
+DTSTAMP:20270912T000000Z
+DTSTART;VALUE=DATE:20270912
+DTEND;VALUE=DATE:20270913
+SUMMARY:今日一卦：地水師・六四
+DESCRIPTION:情勢不利時先撤，保留實力。撤退也是正常的戰
+ 術。\n\n今日變爻 六四：軍隊後退駐紮，沒有過錯。\n地
+ 水師：要打一場硬仗，先有紀律，再選對帶隊的人。\n卦
+ 辭：師，貞，丈人吉，无咎。\n之卦：雷水解\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270913@fortunebytepromt.github.io
+DTSTAMP:20270913T000000Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:今日一卦：地天泰・九二
+DESCRIPTION:胸襟要大，做事要果斷，對人不分親疏。這是順
+ 境裡最好的領導方式。\n\n今日變爻 九二：包容荒遠的人
+ ，有徒步過河的膽量，不遺漏遠方，不結黨營私，合乎
+ 中道。\n地天泰：上下相通，事情順利。順的時候就要想
+ 好怎麼維持。\n卦辭：泰，小往大來，吉亨。\n之卦：地
+ 火明夷\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270914@fortunebytepromt.github.io
+DTSTAMP:20270914T000000Z
+DTSTART;VALUE=DATE:20270914
+DTEND;VALUE=DATE:20270915
+SUMMARY:今日一卦：地山謙・上六
+DESCRIPTION:力量先用來整理自己內部的問題，不必向外爭。
+ \n\n今日變爻 上六：謙虛的名聲遠播，適合出兵，征討自
+ 己的城邑。\n地山謙：有實力而不張揚。謙卦六爻沒有一
+ 個凶字，能有好的結尾。\n卦辭：謙，亨，君子有終。\n
+ 之卦：艮為山\n\n完整解讀：https://fortunebytepromt.github.io/da
+ ily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270915@fortunebytepromt.github.io
+DTSTAMP:20270915T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:今日一卦：澤火革・九五
+DESCRIPTION:改變非常徹底，光彩明顯，旁人都看得出來。\n\
+ n今日變爻 九五：大人像老虎換毛一樣變化，還沒占卜就
+ 有人信服。\n澤火革：該改變了。時機成熟、大家信服，
+ 再動手，後悔就會消失。\n卦辭：革，已日乃孚，元亨利
+ 貞，悔亡。\n之卦：雷火豐\n\n完整解讀：https://fortunebytep
+ romt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270916@fortunebytepromt.github.io
+DTSTAMP:20270916T000000Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:今日一卦：風地觀・六三
+DESCRIPTION:別急著看別人，先檢查自己的準備夠不夠。\n\n
+ 今日變爻 六三：觀察自己的行為，決定進還是退。\n風
+ 地觀：先看清楚再動。你在觀察別人，別人也在看你。\n
+ 卦辭：觀，盥而不薦，有孚顒若。\n之卦：風山漸\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270917@fortunebytepromt.github.io
+DTSTAMP:20270917T000000Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270918
+SUMMARY:今日一卦：天火同人・九五
+DESCRIPTION:中間會有波折和誤會，撐過去就能在一起。\n\n
+ 今日變爻 九五：與人同心，先是大哭，後來歡笑，大軍
+ 取勝後終於相會。\n天火同人：和人同心，範圍越開放越
+ 好。理念相同，比關係親近更重要。\n卦辭：同人于野，
+ 亨。利涉大川，利君子貞。\n之卦：離為火\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270918@fortunebytepromt.github.io
+DTSTAMP:20270918T000000Z
+DTSTART;VALUE=DATE:20270918
+DTEND;VALUE=DATE:20270919
+SUMMARY:今日一卦：澤風大過・九三
+DESCRIPTION:自己太剛硬，不肯讓人幫忙，結果撐不住。\n\n
+ 今日變爻 九三：屋樑彎曲，凶險。\n澤風大過：屋樑已
+ 經壓彎了。撐著不動會垮，要用非常的方法減輕負擔。\n
+ 卦辭：大過，棟橈。利有攸往，亨。\n之卦：澤水困\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270919@fortunebytepromt.github.io
+DTSTAMP:20270919T000000Z
+DTSTART;VALUE=DATE:20270919
+DTEND;VALUE=DATE:20270920
+SUMMARY:今日一卦：火地晉・六二
+DESCRIPTION:過程有擔心，但會得到長輩或女性前輩的支持。
+ \n\n今日變爻 六二：前進時帶著憂愁，守正吉利。從祖母
+ 那裡得到大福氣。\n火地晉：太陽升上地面，能力被看見
+ ，適合往前走。\n卦辭：晉，康侯用錫馬蕃庶，晝日三接
+ 。\n之卦：火水未濟\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270920@fortunebytepromt.github.io
+DTSTAMP:20270920T000000Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:今日一卦：地山謙・九三
+DESCRIPTION:做得最多，卻不拿來說嘴。別人都看在眼裡，會
+ 真心服你。\n\n今日變爻 九三：有功勞仍然謙虛，君子有
+ 好的結果，吉利。\n地山謙：有實力而不張揚。謙卦六爻
+ 沒有一個凶字，能有好的結尾。\n卦辭：謙，亨，君子有
+ 終。\n之卦：坤為地\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270921@fortunebytepromt.github.io
+DTSTAMP:20270921T000000Z
+DTSTART;VALUE=DATE:20270921
+DTEND;VALUE=DATE:20270922
+SUMMARY:今日一卦：雷風恆・九四
+DESCRIPTION:在沒有獵物的地方等很久，努力用錯了地方。換
+ 個位置。\n\n今日變爻 九四：田裡沒有禽獸。\n雷風恆：
+ 長久靠的是持續調整，方向不變，做法可以變。\n卦辭：
+ 恆，亨，无咎，利貞，利有攸往。\n之卦：地風升\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270922@fortunebytepromt.github.io
+DTSTAMP:20270922T000000Z
+DTSTART;VALUE=DATE:20270922
+DTEND;VALUE=DATE:20270923
+SUMMARY:今日一卦：風雷益・六三
+DESCRIPTION:資源拿去救急，過程要透明，向上面交代清楚。
+ \n\n今日變爻 六三：把利益用在救助凶險的事，沒有過錯
+ 。有誠信，行為適中，拿著玉圭向王公報告。\n風雷益：
+ 助力正在進來，適合行動。得到好處也要分出去。\n卦辭
+ ：益，利有攸往，利涉大川。\n之卦：風火家人\n\n完整
+ 解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270923@fortunebytepromt.github.io
+DTSTAMP:20270923T000000Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270924
+SUMMARY:今日一卦：兌為澤・六三
+DESCRIPTION:為了利益去取悅別人，很快會被看穿。\n\n今日
+ 變爻 六三：主動來討好求歡，凶險。\n兌為澤：讓人開
+ 心，也讓自己開心。真誠的喜悅會長久，討好的不會。\n
+ 卦辭：兌，亨利貞。\n之卦：澤天夬\n\n完整解讀：https://
+ fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270924@fortunebytepromt.github.io
+DTSTAMP:20270924T000000Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20270925
+SUMMARY:今日一卦：火地晉・六五
+DESCRIPTION:放下輸贏的計較，專心往前，結果最好。\n\n今
+ 日變爻 六五：後悔消失，得失都不必擔憂，前往吉利，
+ 沒有不順利的。\n火地晉：太陽升上地面，能力被看見，
+ 適合往前走。\n卦辭：晉，康侯用錫馬蕃庶，晝日三接。
+ \n之卦：天地否\n\n完整解讀：https://fortunebytepromt.github.io/
+ daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270925@fortunebytepromt.github.io
+DTSTAMP:20270925T000000Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:今日一卦：巽為風・六四
+DESCRIPTION:順著正確的人做事，收穫豐富。\n\n今日變爻 六
+ 四：後悔消失，打獵得到三種獵物。\n巽為風：像風一樣
+ 慢慢滲透。可以柔軟，但是方向要清楚。\n卦辭：巽，小
+ 亨，利有攸往，利見大人。\n之卦：天風姤\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270926@fortunebytepromt.github.io
+DTSTAMP:20270926T000000Z
+DTSTART;VALUE=DATE:20270926
+DTEND;VALUE=DATE:20270927
+SUMMARY:今日一卦：雷山小過・六五
+DESCRIPTION:大事還成不了，先抓住近處的小成果。\n\n今日
+ 變爻 六五：烏雲密布卻沒有下雨，雲從西郊來。王公用
+ 帶繩的箭，射取穴中的鳥。\n雷山小過：稍微超過一點沒
+ 關係。適合做小事、放低姿態，不適合往高處飛。\n卦辭
+ ：小過，亨，利貞。可小事，不可大事。飛鳥遺之音，
+ 不宜上，宜下，大吉。\n之卦：澤山咸\n\n完整解讀：https
+ ://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270927@fortunebytepromt.github.io
+DTSTAMP:20270927T000000Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+SUMMARY:今日一卦：火山旅・六二
+DESCRIPTION:有地方住、有錢、有人幫忙，是旅途最安穩的狀
+ 態。\n\n今日變爻 六二：旅人住進客舍，帶著盤纏，得到
+ 忠誠的僕人。\n火山旅：人在旅途，暫時落腳。態度謙和
+ ，保管好錢和朋友。\n卦辭：旅，小亨，旅貞吉。\n之卦
+ ：火風鼎\n\n完整解讀：https://fortunebytepromt.github.io/daily.ht
+ ml
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270928@fortunebytepromt.github.io
+DTSTAMP:20270928T000000Z
+DTSTART;VALUE=DATE:20270928
+DTEND;VALUE=DATE:20270929
+SUMMARY:今日一卦：天澤履・九五
+DESCRIPTION:你有權力做決定，但太果斷會聽不到提醒。決定
+ 之前多問一個人。\n\n今日變爻 九五：果斷地走，守正也
+ 有危險。\n天澤履：走在老虎尾巴後面。守禮、謹慎、認
+ 清自己的位置，就能平安走過去。\n卦辭：履虎尾，不咥
+ 人，亨。\n之卦：火澤睽\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270929@fortunebytepromt.github.io
+DTSTAMP:20270929T000000Z
+DTSTART;VALUE=DATE:20270929
+DTEND;VALUE=DATE:20270930
+SUMMARY:今日一卦：雷天大壯・九三
+DESCRIPTION:用蠻力只會把自己卡住，先停下來想方法。\n\n
+ 今日變爻 九三：小人仗著強壯逞強，君子不這樣做，守
+ 正也危險。公羊撞籬笆，角被纏住。\n雷天大壯：力氣很
+ 大，正需要收著用。有理也不要硬撞。\n卦辭：大壯，利
+ 貞。\n之卦：雷澤歸妹\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20270930@fortunebytepromt.github.io
+DTSTAMP:20270930T000000Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:今日一卦：天澤履・九五
+DESCRIPTION:你有權力做決定，但太果斷會聽不到提醒。決定
+ 之前多問一個人。\n\n今日變爻 九五：果斷地走，守正也
+ 有危險。\n天澤履：走在老虎尾巴後面。守禮、謹慎、認
+ 清自己的位置，就能平安走過去。\n卦辭：履虎尾，不咥
+ 人，亨。\n之卦：火澤睽\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271001@fortunebytepromt.github.io
+DTSTAMP:20271001T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:今日一卦：風水渙・九五
+DESCRIPTION:公開說清楚，並且願意拿出資源。\n\n今日變爻 
+ 九五：像出汗一樣發布重大的命令，君王散發自己的積
+ 蓄，沒有過錯。\n風水渙：把凍住的東西吹散。放下小圈
+ 子和私心，人心會重新聚起來。\n卦辭：渙，亨。王假有
+ 廟，利涉大川，利貞。\n之卦：山水蒙\n\n完整解讀：https
+ ://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271002@fortunebytepromt.github.io
+DTSTAMP:20271002T000000Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271003
+SUMMARY:今日一卦：雷火豐・上六
+DESCRIPTION:用成功把自己關起來，最後只剩下孤單。\n\n今
+ 日變爻 上六：把房子蓋得很大，把家遮起來。從門縫看
+ 進去，安靜沒有人，三年都看不到人，凶險。\n雷火豐：
+ 正在最盛大的時候。趁光線最好把事情做完，也要記得
+ 太陽會西斜。\n卦辭：豐，亨，王假之。勿憂，宜日中。
+ \n之卦：離為火\n\n完整解讀：https://fortunebytepromt.github.io/
+ daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271003@fortunebytepromt.github.io
+DTSTAMP:20271003T000000Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+SUMMARY:今日一卦：離為火・九三
+DESCRIPTION:好時光會過去。接受變化，把握當下，不要只剩
+ 抱怨。\n\n今日變爻 九三：夕陽西斜的光，不敲著瓦缶唱
+ 歌，就會有年老的嘆息，凶險。\n離為火：火要有東西可
+ 燒才會亮。找對依附的對象，熱情才能持久。\n卦辭：離
+ ，利貞，亨，畜牝牛吉。\n之卦：火雷噬嗑\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271004@fortunebytepromt.github.io
+DTSTAMP:20271004T000000Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271005
+SUMMARY:今日一卦：雷天大壯・九二
+DESCRIPTION:有實力但懂得節制，剛剛好。\n\n今日變爻 九二
+ ：守正吉利。\n雷天大壯：力氣很大，正需要收著用。有
+ 理也不要硬撞。\n卦辭：大壯，利貞。\n之卦：雷火豐\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271005@fortunebytepromt.github.io
+DTSTAMP:20271005T000000Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271006
+SUMMARY:今日一卦：地火明夷・九三
+DESCRIPTION:找出問題的源頭，但改革要慢慢來。\n\n今日變
+ 爻 九三：光明受傷時到南方狩獵，抓到首領，不可以急
+ 著糾正一切。\n地火明夷：太陽落到地底。先把光收起來
+ ，保護自己，等天亮。\n卦辭：明夷，利艱貞。\n之卦：
+ 地雷復\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271006@fortunebytepromt.github.io
+DTSTAMP:20271006T000000Z
+DTSTART;VALUE=DATE:20271006
+DTEND;VALUE=DATE:20271007
+SUMMARY:今日一卦：雷地豫・六三
+DESCRIPTION:靠討好別人換取好處，早點停下來。\n\n今日變
+ 爻 六三：張大眼睛仰望別人取樂，會後悔；醒悟太慢，
+ 還會更後悔。\n雷地豫：氣氛正好，適合動員大家。快樂
+ 可以，別沉迷，也別忘了準備。\n卦辭：豫，利建侯、行
+ 師。\n之卦：雷山小過\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271007@fortunebytepromt.github.io
+DTSTAMP:20271007T000000Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+SUMMARY:今日一卦：地火明夷・六五
+DESCRIPTION:走不了的時候，把鋒芒藏起來，心裡的原則不變
+ 。\n\n今日變爻 六五：像箕子那樣光明受傷，利於守正。
+ \n地火明夷：太陽落到地底。先把光收起來，保護自己，
+ 等天亮。\n卦辭：明夷，利艱貞。\n之卦：水火既濟\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271008@fortunebytepromt.github.io
+DTSTAMP:20271008T000000Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271009
+SUMMARY:今日一卦：山地剝・六五
+DESCRIPTION:把混亂的人事整理出秩序，帶頭支持正確的方向
+ ，局勢會緩和。\n\n今日變爻 六五：像一串魚一樣，帶領
+ 宮人依序受寵，沒有不順利的。\n山地剝：根基正在一層
+ 層流失。先停下來固本，留住最後那顆果子。\n卦辭：剝
+ ，不利有攸往。\n之卦：風地觀\n\n完整解讀：https://fortun
+ ebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271009@fortunebytepromt.github.io
+DTSTAMP:20271009T000000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+SUMMARY:今日一卦：雷澤歸妹・初九
+DESCRIPTION:位置不高，但知道自己的角色，盡力就會順。\n\
+ n今日變爻 初九：以陪嫁的身分出嫁，像跛腳卻還能走，
+ 前往吉利。\n雷澤歸妹：衝動走在順序前面。先停一下，
+ 想清楚這樣能不能長久。\n卦辭：歸妹，征凶，无攸利。
+ \n之卦：雷水解\n\n完整解讀：https://fortunebytepromt.github.io/
+ daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271010@fortunebytepromt.github.io
+DTSTAMP:20271010T000000Z
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271011
+SUMMARY:今日一卦：水地比・初六
+DESCRIPTION:從真誠開始，不必送大禮或說漂亮話。時間久了
+ 會有預料之外的好處。\n\n今日變爻 初六：用誠信去親近
+ ，沒有過錯。誠信像裝滿的瓦缶，最後會有意外的吉利
+ 。\n水地比：人與人互相靠近是好事。看清楚對象，然後
+ 早一點表態。\n卦辭：比，吉。原筮元永貞，无咎。不寧
+ 方來，後夫凶。\n之卦：水雷屯\n\n完整解讀：https://fortun
+ ebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271011@fortunebytepromt.github.io
+DTSTAMP:20271011T000000Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:今日一卦：風火家人・六四
+DESCRIPTION:善於持家理財，全家受益。\n\n今日變爻 六四：
+ 讓家裡富足，大吉。\n風火家人：先把家裡安頓好。說話
+ 有內容，做事有恆心，家就穩了。\n卦辭：家人，利女貞
+ 。\n之卦：天火同人\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271012@fortunebytepromt.github.io
+DTSTAMP:20271012T000000Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+SUMMARY:今日一卦：水天需・九二
+DESCRIPTION:離目標近了一點，開始有人議論或催促。不用辯
+ 解，穩住就會過去。\n\n今日變爻 九二：在沙灘上等待，
+ 會有一些閒話，最後吉利。\n水天需：條件還差一點，等
+ 得有信心、有準備，比急著過河更安全。\n卦辭：需，有
+ 孚，光亨，貞吉，利涉大川。\n之卦：水火既濟\n\n完整
+ 解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271013@fortunebytepromt.github.io
+DTSTAMP:20271013T000000Z
+DTSTART;VALUE=DATE:20271013
+DTEND;VALUE=DATE:20271014
+SUMMARY:今日一卦：風天小畜・上九
+DESCRIPTION:目標差不多達到，到這裡就好。再往前推，好事
+ 會變成壞事。\n\n今日變爻 上九：雨下了，也停下來了，
+ 德行已經積滿。婦人守正也有危險。月亮快圓時，君子
+ 再出行會有凶險。\n風天小畜：雲已經很厚，雨還沒下。
+ 力量累積到一半，先做小事、修養自己。\n卦辭：小畜，
+ 亨。密雲不雨，自我西郊。\n之卦：水天需\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271014@fortunebytepromt.github.io
+DTSTAMP:20271014T000000Z
+DTSTART;VALUE=DATE:20271014
+DTEND;VALUE=DATE:20271015
+SUMMARY:今日一卦：坤為地・初六
+DESCRIPTION:小徵兆已經出現。帳款拖延、態度變冷、身體不
+ 舒服，趁還輕微時處理，不要等到變成大問題。\n\n今日
+ 變爻 初六：腳踩到霜，就知道結冰的日子快到了。\n坤
+ 為地：坤是承載與配合。跟著對的方向一步步做，會比
+ 自己搶在前面走得更遠。\n卦辭：坤，元亨，利牝馬之貞
+ 。君子有攸往，先迷後得主利。西南得朋，東北喪朋，
+ 安貞吉。\n之卦：地雷復\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271015@fortunebytepromt.github.io
+DTSTAMP:20271015T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:今日一卦：風天小畜・九二
+DESCRIPTION:有人跟你有同樣的想法，互相提醒著回到正軌，
+ 會比一個人容易。\n\n今日變爻 九二：和同伴牽著一起回
+ 來，吉利。\n風天小畜：雲已經很厚，雨還沒下。力量累
+ 積到一半，先做小事、修養自己。\n卦辭：小畜，亨。密
+ 雲不雨，自我西郊。\n之卦：風火家人\n\n完整解讀：https
+ ://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271016@fortunebytepromt.github.io
+DTSTAMP:20271016T000000Z
+DTSTART;VALUE=DATE:20271016
+DTEND;VALUE=DATE:20271017
+SUMMARY:今日一卦：山火賁・六五
+DESCRIPTION:簡單、樸素，雖然有人覺得寒酸，最後還是好的
+ 。\n\n今日變爻 六五：裝飾在山丘園圃，只有一小束絲帛
+ ，會有遺憾，最後吉利。\n山火賁：適度打扮會加分。外
+ 表負責讓人看見，內容才留得住人。\n卦辭：賁，亨，小
+ 利有攸往。\n之卦：風火家人\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271017@fortunebytepromt.github.io
+DTSTAMP:20271017T000000Z
+DTSTART;VALUE=DATE:20271017
+DTEND;VALUE=DATE:20271018
+SUMMARY:今日一卦：地山謙・上六
+DESCRIPTION:力量先用來整理自己內部的問題，不必向外爭。
+ \n\n今日變爻 上六：謙虛的名聲遠播，適合出兵，征討自
+ 己的城邑。\n地山謙：有實力而不張揚。謙卦六爻沒有一
+ 個凶字，能有好的結尾。\n卦辭：謙，亨，君子有終。\n
+ 之卦：艮為山\n\n完整解讀：https://fortunebytepromt.github.io/da
+ ily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271018@fortunebytepromt.github.io
+DTSTAMP:20271018T000000Z
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271019
+SUMMARY:今日一卦：水澤節・六四
+DESCRIPTION:規矩和你的步調合得來，不覺得勉強。維持現在
+ 的做法，配合可靠的人或制度走就好。\n\n今日變爻 六四
+ ：安於節制，自然通達。\n水澤節：節是有限度。限度定
+ 得剛好，事情走得長久；定得太苦，自己先撐不下去。\n
+ 卦辭：節，亨。苦節不可貞。\n之卦：兌為澤\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271019@fortunebytepromt.github.io
+DTSTAMP:20271019T000000Z
+DTSTART;VALUE=DATE:20271019
+DTEND;VALUE=DATE:20271020
+SUMMARY:今日一卦：風澤中孚・六四
+DESCRIPTION:為了更重要的方向，離開原本的夥伴，是可以的
+ 。\n\n今日變爻 六四：月亮快要圓了，馬失去了同伴，沒
+ 有過錯。\n風澤中孚：心裡真誠，連小豬小魚都感受得到
+ 。信任是過大河的船。\n卦辭：中孚，豚魚吉。利涉大川
+ ，利貞。\n之卦：天澤履\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271020@fortunebytepromt.github.io
+DTSTAMP:20271020T000000Z
+DTSTART;VALUE=DATE:20271020
+DTEND;VALUE=DATE:20271021
+SUMMARY:今日一卦：雷澤歸妹・六三
+DESCRIPTION:期待太高或方法不對，要重新調整位置。\n\n今
+ 日變爻 六三：等著出嫁，結果回去以陪嫁的身分出嫁。\
+ n雷澤歸妹：衝動走在順序前面。先停一下，想清楚這樣
+ 能不能長久。\n卦辭：歸妹，征凶，无攸利。\n之卦：雷
+ 天大壯\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271021@fortunebytepromt.github.io
+DTSTAMP:20271021T000000Z
+DTSTART;VALUE=DATE:20271021
+DTEND;VALUE=DATE:20271022
+SUMMARY:今日一卦：風雷益・九五
+DESCRIPTION:真心對人好，好處自然會回來。\n\n今日變爻 九
+ 五：有誠信而且有施惠的心，不必問就知道大吉，別人
+ 也會感念我的恩德。\n風雷益：助力正在進來，適合行動
+ 。得到好處也要分出去。\n卦辭：益，利有攸往，利涉大
+ 川。\n之卦：山雷頤\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271022@fortunebytepromt.github.io
+DTSTAMP:20271022T000000Z
+DTSTART;VALUE=DATE:20271022
+DTEND;VALUE=DATE:20271023
+SUMMARY:今日一卦：山天大畜・六四
+DESCRIPTION:在問題還小時先預防，花最少的力氣得到最好的
+ 效果。\n\n今日變爻 六四：在小牛頭上裝上橫木，大吉。
+ \n山天大畜：大量累積實力，懂得踩煞車。存得夠深，出
+ 門就能做大事。\n卦辭：大畜，利貞，不家食吉，利涉大
+ 川。\n之卦：火天大有\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271023@fortunebytepromt.github.io
+DTSTAMP:20271023T000000Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271024
+SUMMARY:今日一卦：風地觀・六二
+DESCRIPTION:視野太窄，只看到一小角。先不要下結論。這裡
+ 的「女」是古代社會的說法，不必當成性別的評價。\n\n
+ 今日變爻 六二：從門縫裡偷看，利於女子守正。\n風地
+ 觀：先看清楚再動。你在觀察別人，別人也在看你。\n卦
+ 辭：觀，盥而不薦，有孚顒若。\n之卦：風水渙\n\n完整
+ 解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271024@fortunebytepromt.github.io
+DTSTAMP:20271024T000000Z
+DTSTART;VALUE=DATE:20271024
+DTEND;VALUE=DATE:20271025
+SUMMARY:今日一卦：風雷益・九五
+DESCRIPTION:真心對人好，好處自然會回來。\n\n今日變爻 九
+ 五：有誠信而且有施惠的心，不必問就知道大吉，別人
+ 也會感念我的恩德。\n風雷益：助力正在進來，適合行動
+ 。得到好處也要分出去。\n卦辭：益，利有攸往，利涉大
+ 川。\n之卦：山雷頤\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271025@fortunebytepromt.github.io
+DTSTAMP:20271025T000000Z
+DTSTART;VALUE=DATE:20271025
+DTEND;VALUE=DATE:20271026
+SUMMARY:今日一卦：雷地豫・初六
+DESCRIPTION:得意時說太多，容易招嫉妒，也容易輕敵。\n\n
+ 今日變爻 初六：到處宣揚自己的快樂，凶險。\n雷地豫
+ ：氣氛正好，適合動員大家。快樂可以，別沉迷，也別
+ 忘了準備。\n卦辭：豫，利建侯、行師。\n之卦：震為雷\
+ n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271026@fortunebytepromt.github.io
+DTSTAMP:20271026T000000Z
+DTSTART;VALUE=DATE:20271026
+DTEND;VALUE=DATE:20271027
+SUMMARY:今日一卦：雷火豐・九三
+DESCRIPTION:失去得力的幫手，暫時不能做大事。\n\n今日變
+ 爻 九三：遮光的布幔更大，正午看得見小星星。折斷了
+ 右手臂，沒有過錯。\n雷火豐：正在最盛大的時候。趁光
+ 線最好把事情做完，也要記得太陽會西斜。\n卦辭：豐，
+ 亨，王假之。勿憂，宜日中。\n之卦：震為雷\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271027@fortunebytepromt.github.io
+DTSTAMP:20271027T000000Z
+DTSTART;VALUE=DATE:20271027
+DTEND;VALUE=DATE:20271028
+SUMMARY:今日一卦：火風鼎・九四
+DESCRIPTION:承擔超過能力的責任，會連累別人。\n\n今日變
+ 爻 九四：鼎折斷了腳，把王公的食物打翻，弄得到處都
+ 是，凶險。\n火風鼎：鼎立起來了，可以煮出新的東西。
+ 先看自己撐不撐得住。\n卦辭：鼎，元吉亨。\n之卦：山
+ 風蠱\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271028@fortunebytepromt.github.io
+DTSTAMP:20271028T000000Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271029
+SUMMARY:今日一卦：天雷无妄・初九
+DESCRIPTION:憑著單純的初衷去做，會順利。\n\n今日變爻 初
+ 九：真實不虛妄，前往吉利。\n天雷无妄：照實做，不耍
+ 心機、不預設結果。動機不正，路就會出問題。\n卦辭：
+ 无妄，元亨利貞。其匪正有眚，不利有攸往。\n之卦：天
+ 地否\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271029@fortunebytepromt.github.io
+DTSTAMP:20271029T000000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:今日一卦：山水蒙・初六
+DESCRIPTION:剛開始學，先把規矩立好。規矩是幫你脫離混亂
+ ，管得太過頭也不行。\n\n今日變爻 初六：啟發蒙昧，適
+ 合用規矩來約束，解開束縛；一味往前會有遺憾。\n山水
+ 蒙：現在看不清楚很正常。誠心請教、一次問清楚，比
+ 反覆猜測有用。\n卦辭：蒙，亨。匪我求童蒙，童蒙求我
+ 。初筮告，再三瀆，瀆則不告，利貞。\n之卦：山澤損\n\
+ n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271030@fortunebytepromt.github.io
+DTSTAMP:20271030T000000Z
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271031
+SUMMARY:今日一卦：風天小畜・初九
+DESCRIPTION:差點被帶偏，及時回到原本的方向。不用覺得丟
+ 臉，回來就好。\n\n今日變爻 初九：回到自己的道路上，
+ 哪裡會有過錯？吉利。\n風天小畜：雲已經很厚，雨還沒
+ 下。力量累積到一半，先做小事、修養自己。\n卦辭：小
+ 畜，亨。密雲不雨，自我西郊。\n之卦：巽為風\n\n完整
+ 解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271031@fortunebytepromt.github.io
+DTSTAMP:20271031T000000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:今日一卦：離為火・九四
+DESCRIPTION:來得太急的事，去得也快。避免衝動。\n\n今日
+ 變爻 九四：突然來到，燃燒起來，熄滅，被拋棄。\n離
+ 為火：火要有東西可燒才會亮。找對依附的對象，熱情
+ 才能持久。\n卦辭：離，利貞，亨，畜牝牛吉。\n之卦：
+ 山火賁\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271101@fortunebytepromt.github.io
+DTSTAMP:20271101T000000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:今日一卦：澤雷隨・上六
+DESCRIPTION:關係已經非常緊密。用誠意維繫，不要用控制的
+ 方式。\n\n今日變爻 上六：緊緊拘住，又用繩子綁牢，君
+ 王在西山祭祀。\n澤雷隨：順著時機走。跟隨之前先選對
+ 人，也要接受有得就有失。\n卦辭：隨，元亨利貞，无咎
+ 。\n之卦：天雷无妄\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271102@fortunebytepromt.github.io
+DTSTAMP:20271102T000000Z
+DTSTART;VALUE=DATE:20271102
+DTEND;VALUE=DATE:20271103
+SUMMARY:今日一卦：雷水解・六三
+DESCRIPTION:拿了和身分不相稱的東西，容易惹來麻煩。\n\n
+ 今日變爻 六三：背著東西又坐在車上，招來了強盜，守
+ 正也有遺憾。\n雷水解：結打開了。沒事就早點休息，有
+ 事就趕快處理完。\n卦辭：解，利西南。无所往，其來復
+ 吉；有攸往，夙吉。\n之卦：雷風恆\n\n完整解讀：https://
+ fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271103@fortunebytepromt.github.io
+DTSTAMP:20271103T000000Z
+DTSTART;VALUE=DATE:20271103
+DTEND;VALUE=DATE:20271104
+SUMMARY:今日一卦：地山謙・九三
+DESCRIPTION:做得最多，卻不拿來說嘴。別人都看在眼裡，會
+ 真心服你。\n\n今日變爻 九三：有功勞仍然謙虛，君子有
+ 好的結果，吉利。\n地山謙：有實力而不張揚。謙卦六爻
+ 沒有一個凶字，能有好的結尾。\n卦辭：謙，亨，君子有
+ 終。\n之卦：坤為地\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271104@fortunebytepromt.github.io
+DTSTAMP:20271104T000000Z
+DTSTART;VALUE=DATE:20271104
+DTEND;VALUE=DATE:20271105
+SUMMARY:今日一卦：山風蠱・六五
+DESCRIPTION:用對的人和方法改革，得到大家的肯定。\n\n今
+ 日變爻 六五：整治父親留下的弊病，得到稱譽。\n山風
+ 蠱：問題放太久已經壞了。現在動手整頓，反而是新的
+ 開始。\n卦辭：蠱，元亨，利涉大川。先甲三日，後甲三
+ 日。\n之卦：巽為風\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271105@fortunebytepromt.github.io
+DTSTAMP:20271105T000000Z
+DTSTART;VALUE=DATE:20271105
+DTEND;VALUE=DATE:20271106
+SUMMARY:今日一卦：山地剝・初六
+DESCRIPTION:問題從最底層開始，還不明顯。現在補救最便宜
+ 。\n\n今日變爻 初六：剝蝕床腳，毀掉了正道，凶險。\n
+ 山地剝：根基正在一層層流失。先停下來固本，留住最
+ 後那顆果子。\n卦辭：剝，不利有攸往。\n之卦：山雷頤\
+ n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271106@fortunebytepromt.github.io
+DTSTAMP:20271106T000000Z
+DTSTART;VALUE=DATE:20271106
+DTEND;VALUE=DATE:20271107
+SUMMARY:今日一卦：坎為水・六三
+DESCRIPTION:進退都不對，現在先不動，節省體力。\n\n今日
+ 變爻 六三：來去都是險，危險又難以安枕，落入深坑，
+ 不要有作為。\n坎為水：一關接著一關。守住信念，照平
+ 常的節奏走，水終究會流出去。\n卦辭：習坎，有孚，維
+ 心亨，行有尚。\n之卦：水風井\n\n完整解讀：https://fortun
+ ebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271107@fortunebytepromt.github.io
+DTSTAMP:20271107T000000Z
+DTSTART;VALUE=DATE:20271107
+DTEND;VALUE=DATE:20271108
+SUMMARY:今日一卦：雷澤歸妹・六三
+DESCRIPTION:期待太高或方法不對，要重新調整位置。\n\n今
+ 日變爻 六三：等著出嫁，結果回去以陪嫁的身分出嫁。\
+ n雷澤歸妹：衝動走在順序前面。先停一下，想清楚這樣
+ 能不能長久。\n卦辭：歸妹，征凶，无攸利。\n之卦：雷
+ 天大壯\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271108@fortunebytepromt.github.io
+DTSTAMP:20271108T000000Z
+DTSTART;VALUE=DATE:20271108
+DTEND;VALUE=DATE:20271109
+SUMMARY:今日一卦：雷地豫・六三
+DESCRIPTION:靠討好別人換取好處，早點停下來。\n\n今日變
+ 爻 六三：張大眼睛仰望別人取樂，會後悔；醒悟太慢，
+ 還會更後悔。\n雷地豫：氣氛正好，適合動員大家。快樂
+ 可以，別沉迷，也別忘了準備。\n卦辭：豫，利建侯、行
+ 師。\n之卦：雷山小過\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271109@fortunebytepromt.github.io
+DTSTAMP:20271109T000000Z
+DTSTART;VALUE=DATE:20271109
+DTEND;VALUE=DATE:20271110
+SUMMARY:今日一卦：水澤節・上六
+DESCRIPTION:標準訂得太嚴，已經在消耗自己或身邊的人。放
+ 寬一點不算失敗，繼續硬撐才會出問題。\n\n今日變爻 上
+ 六：節制到讓人受苦，固守下去有凶險；懂得悔改，悔
+ 恨就會消失。\n水澤節：節是有限度。限度定得剛好，事
+ 情走得長久；定得太苦，自己先撐不下去。\n卦辭：節，
+ 亨。苦節不可貞。\n之卦：風澤中孚\n\n完整解讀：https://
+ fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271110@fortunebytepromt.github.io
+DTSTAMP:20271110T000000Z
+DTSTART;VALUE=DATE:20271110
+DTEND;VALUE=DATE:20271111
+SUMMARY:今日一卦：雷天大壯・六五
+DESCRIPTION:失去一部分強硬，換來柔軟，不必可惜。\n\n今
+ 日變爻 六五：在邊界丟了羊，沒有後悔。\n雷天大壯：
+ 力氣很大，正需要收著用。有理也不要硬撞。\n卦辭：大
+ 壯，利貞。\n之卦：澤天夬\n\n完整解讀：https://fortunebytep
+ romt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271111@fortunebytepromt.github.io
+DTSTAMP:20271111T000000Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271112
+SUMMARY:今日一卦：水風井・六四
+DESCRIPTION:正在整修內部，暫時沒有產出是正常的。\n\n今
+ 日變爻 六四：用磚修砌井壁，沒有過錯。\n水風井：井
+ 就在那裡，水要自己打上來。把井修好，差一步也不要
+ 放棄。\n卦辭：井，改邑不改井，无喪无得，往來井井。
+ 汔至，亦未繘井，羸其瓶，凶。\n之卦：澤風大過\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271112@fortunebytepromt.github.io
+DTSTAMP:20271112T000000Z
+DTSTART;VALUE=DATE:20271112
+DTEND;VALUE=DATE:20271113
+SUMMARY:今日一卦：天地否・九五
+DESCRIPTION:情況好轉，但不能鬆懈。保持危機感，成果才站
+ 得穩。\n\n今日變爻 九五：閉塞停止了，大人吉利。常常
+ 想著「要亡了、要亡了」，就像綁在桑樹叢上一樣穩固
+ 。\n天地否：上下不通，努力暫時傳不出去。先保護自己
+ 、減少消耗，等情況鬆動。\n卦辭：否之匪人，不利君子
+ 貞，大往小來。\n之卦：火地晉\n\n完整解讀：https://fortun
+ ebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271113@fortunebytepromt.github.io
+DTSTAMP:20271113T000000Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271114
+SUMMARY:今日一卦：澤火革・初九
+DESCRIPTION:時機還沒到，先不要改，把現況穩住。\n\n今日
+ 變爻 初九：用黃牛皮牢牢綁住。\n澤火革：該改變了。
+ 時機成熟、大家信服，再動手，後悔就會消失。\n卦辭：
+ 革，已日乃孚，元亨利貞，悔亡。\n之卦：澤山咸\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271114@fortunebytepromt.github.io
+DTSTAMP:20271114T000000Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:今日一卦：巽為風・六四
+DESCRIPTION:順著正確的人做事，收穫豐富。\n\n今日變爻 六
+ 四：後悔消失，打獵得到三種獵物。\n巽為風：像風一樣
+ 慢慢滲透。可以柔軟，但是方向要清楚。\n卦辭：巽，小
+ 亨，利有攸往，利見大人。\n之卦：天風姤\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271115@fortunebytepromt.github.io
+DTSTAMP:20271115T000000Z
+DTSTART;VALUE=DATE:20271115
+DTEND;VALUE=DATE:20271116
+SUMMARY:今日一卦：地雷復・六四
+DESCRIPTION:身邊的人都往另一邊走，你選擇做對的事，會有
+ 點孤單。\n\n今日變爻 六四：走在人群中間，獨自回頭。
+ \n地雷復：陽氣從底下重新生出來。回到正軌就好，力量
+ 還小，慢慢養。\n卦辭：復，亨。出入无疾，朋來无咎。
+ 反復其道，七日來復，利有攸往。\n之卦：震為雷\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271116@fortunebytepromt.github.io
+DTSTAMP:20271116T000000Z
+DTSTART;VALUE=DATE:20271116
+DTEND;VALUE=DATE:20271117
+SUMMARY:今日一卦：澤水困・九五
+DESCRIPTION:有位子卻處處受制。放慢步調，用誠意重新取得
+ 信任。\n\n今日變爻 九五：受了鼻與腳的刑罰，困在高位
+ 的紅色蔽膝中。慢慢才能脫身，適合祭祀。\n澤水困：水
+ 漏光了，資源不足。少解釋、多堅持，困境不會一直下
+ 去。\n卦辭：困，亨，貞大人吉，无咎。有言不信。\n之
+ 卦：雷水解\n\n完整解讀：https://fortunebytepromt.github.io/daily
+ .html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271117@fortunebytepromt.github.io
+DTSTAMP:20271117T000000Z
+DTSTART;VALUE=DATE:20271117
+DTEND;VALUE=DATE:20271118
+SUMMARY:今日一卦：山火賁・六五
+DESCRIPTION:簡單、樸素，雖然有人覺得寒酸，最後還是好的
+ 。\n\n今日變爻 六五：裝飾在山丘園圃，只有一小束絲帛
+ ，會有遺憾，最後吉利。\n山火賁：適度打扮會加分。外
+ 表負責讓人看見，內容才留得住人。\n卦辭：賁，亨，小
+ 利有攸往。\n之卦：風火家人\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271118@fortunebytepromt.github.io
+DTSTAMP:20271118T000000Z
+DTSTART;VALUE=DATE:20271118
+DTEND;VALUE=DATE:20271119
+SUMMARY:今日一卦：地水師・初六
+DESCRIPTION:開始之前先訂規則。期限、誰負責什麼，沒講清
+ 楚就不要出發。\n\n今日變爻 初六：軍隊出動要靠紀律，
+ 紀律不好就會有凶險。\n地水師：要打一場硬仗，先有紀
+ 律，再選對帶隊的人。\n卦辭：師，貞，丈人吉，无咎。
+ \n之卦：地澤臨\n\n完整解讀：https://fortunebytepromt.github.io/
+ daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271119@fortunebytepromt.github.io
+DTSTAMP:20271119T000000Z
+DTSTART;VALUE=DATE:20271119
+DTEND;VALUE=DATE:20271120
+SUMMARY:今日一卦：雷天大壯・初九
+DESCRIPTION:剛有一點力氣就想衝，太早了。\n\n今日變爻 初
+ 九：強盛在腳趾，前進凶險，這是一定的。\n雷天大壯：
+ 力氣很大，正需要收著用。有理也不要硬撞。\n卦辭：大
+ 壯，利貞。\n之卦：雷風恆\n\n完整解讀：https://fortunebytep
+ romt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271120@fortunebytepromt.github.io
+DTSTAMP:20271120T000000Z
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271121
+SUMMARY:今日一卦：兌為澤・初九
+DESCRIPTION:不巴結、不挑剔，和誰都能自在相處。\n\n今日
+ 變爻 初九：平和的喜悅，吉利。\n兌為澤：讓人開心，
+ 也讓自己開心。真誠的喜悅會長久，討好的不會。\n卦辭
+ ：兌，亨利貞。\n之卦：澤水困\n\n完整解讀：https://fortun
+ ebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271121@fortunebytepromt.github.io
+DTSTAMP:20271121T000000Z
+DTSTART;VALUE=DATE:20271121
+DTEND;VALUE=DATE:20271122
+SUMMARY:今日一卦：火水未濟・初六
+DESCRIPTION:不知道自己的能力有限就急著下水。\n\n今日變
+ 爻 初六：沾濕了尾巴，會有遺憾。\n火水未濟：還沒過
+ 完河，也就是還有機會。最後一段要更小心。\n卦辭：未
+ 濟，亨。小狐汔濟，濡其尾，无攸利。\n之卦：火澤睽\n\
+ n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271122@fortunebytepromt.github.io
+DTSTAMP:20271122T000000Z
+DTSTART;VALUE=DATE:20271122
+DTEND;VALUE=DATE:20271123
+SUMMARY:今日一卦：澤雷隨・上六
+DESCRIPTION:關係已經非常緊密。用誠意維繫，不要用控制的
+ 方式。\n\n今日變爻 上六：緊緊拘住，又用繩子綁牢，君
+ 王在西山祭祀。\n澤雷隨：順著時機走。跟隨之前先選對
+ 人，也要接受有得就有失。\n卦辭：隨，元亨利貞，无咎
+ 。\n之卦：天雷无妄\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271123@fortunebytepromt.github.io
+DTSTAMP:20271123T000000Z
+DTSTART;VALUE=DATE:20271123
+DTEND;VALUE=DATE:20271124
+SUMMARY:今日一卦：乾為天・初九
+DESCRIPTION:實力還在累積，外面也還沒有你的位置。這時候
+ 學習、存錢、練功都好，不適合公開宣布或正面競爭。\n
+ \n今日變爻 初九：龍還潛在水底，先不要有所作為。\n乾
+ 為天：六爻全陽，力量充足。真正要看的是你現在站在
+ 哪個位置，該藏、該做，還是該收。\n卦辭：乾，元亨利
+ 貞。\n之卦：天風姤\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271124@fortunebytepromt.github.io
+DTSTAMP:20271124T000000Z
+DTSTART;VALUE=DATE:20271124
+DTEND;VALUE=DATE:20271125
+SUMMARY:今日一卦：風地觀・六四
+DESCRIPTION:到好的環境開眼界，適合拜訪、出國，或加入優
+ 秀的一群人。\n\n今日變爻 六四：觀看國家的光輝，適合
+ 成為君王的賓客。\n風地觀：先看清楚再動。你在觀察別
+ 人，別人也在看你。\n卦辭：觀，盥而不薦，有孚顒若。
+ \n之卦：天地否\n\n完整解讀：https://fortunebytepromt.github.io/
+ daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271125@fortunebytepromt.github.io
+DTSTAMP:20271125T000000Z
+DTSTART;VALUE=DATE:20271125
+DTEND;VALUE=DATE:20271126
+SUMMARY:今日一卦：雷水解・上六
+DESCRIPTION:準備好了，時機一到就出手，一次解決最後的禍
+ 根。\n\n今日變爻 上六：王公在高牆上射中鷹隼，得到它
+ ，沒有不順利的。\n雷水解：結打開了。沒事就早點休息
+ ，有事就趕快處理完。\n卦辭：解，利西南。无所往，其
+ 來復吉；有攸往，夙吉。\n之卦：火水未濟\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271126@fortunebytepromt.github.io
+DTSTAMP:20271126T000000Z
+DTSTART;VALUE=DATE:20271126
+DTEND;VALUE=DATE:20271127
+SUMMARY:今日一卦：山天大畜・九二
+DESCRIPTION:自己主動停車檢修，不必懊惱。\n\n今日變爻 九
+ 二：車子的輹脫落了，無法前進。\n山天大畜：大量累積
+ 實力，懂得踩煞車。存得夠深，出門就能做大事。\n卦辭
+ ：大畜，利貞，不家食吉，利涉大川。\n之卦：山火賁\n\
+ n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271127@fortunebytepromt.github.io
+DTSTAMP:20271127T000000Z
+DTSTART;VALUE=DATE:20271127
+DTEND;VALUE=DATE:20271128
+SUMMARY:今日一卦：雷山小過・九四
+DESCRIPTION:維持現況、保持彈性，不必主動出擊。\n\n今日
+ 變爻 九四：沒有過錯，不過分，而能遇合。前往有危險
+ ，必須警戒，不要一直固執。\n雷山小過：稍微超過一點
+ 沒關係。適合做小事、放低姿態，不適合往高處飛。\n卦
+ 辭：小過，亨，利貞。可小事，不可大事。飛鳥遺之音
+ ，不宜上，宜下，大吉。\n之卦：地山謙\n\n完整解讀：ht
+ tps://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271128@fortunebytepromt.github.io
+DTSTAMP:20271128T000000Z
+DTSTART;VALUE=DATE:20271128
+DTEND;VALUE=DATE:20271129
+SUMMARY:今日一卦：震為雷・初九
+DESCRIPTION:一開始就知道害怕、有準備，後面就輕鬆。\n\n
+ 今日變爻 初九：雷聲來時驚恐，後來談笑自若，吉利。\
+ n震為雷：突然一聲雷。先害怕、再反省，手上重要的東
+ 西別掉。\n卦辭：震亨，震來虩虩，笑言啞啞。震驚百里
+ ，不喪匕鬯。\n之卦：雷地豫\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271129@fortunebytepromt.github.io
+DTSTAMP:20271129T000000Z
+DTSTART;VALUE=DATE:20271129
+DTEND;VALUE=DATE:20271130
+SUMMARY:今日一卦：火雷噬嗑・六三
+DESCRIPTION:處理老問題時遇到反彈，不舒服但要撐過去。\n\
+ n今日變爻 六三：咬到乾硬的臘肉，碰到毒，稍微有遺憾
+ ，沒有過錯。\n火雷噬嗑：中間卡了一個東西。咬斷它、
+ 處理掉，事情才會通。\n卦辭：噬嗑，亨，利用獄。\n之
+ 卦：離為火\n\n完整解讀：https://fortunebytepromt.github.io/daily
+ .html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271130@fortunebytepromt.github.io
+DTSTAMP:20271130T000000Z
+DTSTART;VALUE=DATE:20271130
+DTEND;VALUE=DATE:20271201
+SUMMARY:今日一卦：山澤損・初九
+DESCRIPTION:可以幫人，但要衡量自己的能力，不要掏空。\n\
+ n今日變爻 初九：放下手邊的事，趕快去幫忙，沒有過錯
+ 。斟酌著減損自己。\n山澤損：先減少，再得到。減掉多
+ 餘的欲望和開銷，心意要足夠。\n卦辭：損，有孚，元吉
+ ，无咎，可貞，利有攸往。曷之用？二簋可用享。\n之卦
+ ：山水蒙\n\n完整解讀：https://fortunebytepromt.github.io/daily.ht
+ ml
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271201@fortunebytepromt.github.io
+DTSTAMP:20271201T000000Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+SUMMARY:今日一卦：澤火革・上六
+DESCRIPTION:大變動完成了，接下來是鞏固，不要再折騰。\n\
+ n今日變爻 上六：君子像豹子換毛一樣變化，小人只改了
+ 表面。出行有凶險，安居守正吉利。\n澤火革：該改變了
+ 。時機成熟、大家信服，再動手，後悔就會消失。\n卦辭
+ ：革，已日乃孚，元亨利貞，悔亡。\n之卦：天火同人\n\
+ n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271202@fortunebytepromt.github.io
+DTSTAMP:20271202T000000Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271203
+SUMMARY:今日一卦：澤地萃・九五
+DESCRIPTION:有位子不等於有人心，信任要靠時間建立。\n\n
+ 今日變爻 九五：聚集時有地位，沒有過錯。如果還沒得
+ 到信任，就長久守正，後悔會消失。\n澤地萃：人和資源
+ 聚在一起。有共同的信念和好的帶頭者，才聚得久。\n卦
+ 辭：萃，亨。王假有廟，利見大人。亨利貞，用大牲吉
+ ，利有攸往。\n之卦：雷地豫\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271203@fortunebytepromt.github.io
+DTSTAMP:20271203T000000Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271204
+SUMMARY:今日一卦：地天泰・六四
+DESCRIPTION:放下身段和大家相處，用信任取代條件交換。\n\
+ n今日變爻 六四：輕飄飄地往下走，不靠財富就能和鄰居
+ 在一起，彼此不必戒備。\n地天泰：上下相通，事情順利
+ 。順的時候就要想好怎麼維持。\n卦辭：泰，小往大來，
+ 吉亨。\n之卦：雷天大壯\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271204@fortunebytepromt.github.io
+DTSTAMP:20271204T000000Z
+DTSTART;VALUE=DATE:20271204
+DTEND;VALUE=DATE:20271205
+SUMMARY:今日一卦：雷火豐・六五
+DESCRIPTION:願意請教賢能的人，成就會更大。\n\n今日變爻 
+ 六五：招來有才華的人，有喜慶和名譽，吉利。\n雷火豐
+ ：正在最盛大的時候。趁光線最好把事情做完，也要記
+ 得太陽會西斜。\n卦辭：豐，亨，王假之。勿憂，宜日中
+ 。\n之卦：澤火革\n\n完整解讀：https://fortunebytepromt.github.
+ io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271205@fortunebytepromt.github.io
+DTSTAMP:20271205T000000Z
+DTSTART;VALUE=DATE:20271205
+DTEND;VALUE=DATE:20271206
+SUMMARY:今日一卦：水火既濟・六二
+DESCRIPTION:小損失不必著急，會自己回來。\n\n今日變爻 六
+ 二：婦人丟了車上的簾子，不要追，七天會得回來。\n水
+ 火既濟：事情已經完成了。最容易出錯的，就是覺得沒
+ 事的時候。\n卦辭：既濟，亨小，利貞，初吉終亂。\n之
+ 卦：水天需\n\n完整解讀：https://fortunebytepromt.github.io/daily
+ .html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271206@fortunebytepromt.github.io
+DTSTAMP:20271206T000000Z
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
+SUMMARY:今日一卦：風火家人・六二
+DESCRIPTION:把日常照顧好就是最大的貢獻，這份工作值得被
+ 看見。\n\n今日變爻 六二：不自作主張成就大事，在家中
+ 主持飲食，守正吉利。\n風火家人：先把家裡安頓好。說
+ 話有內容，做事有恆心，家就穩了。\n卦辭：家人，利女
+ 貞。\n之卦：風天小畜\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271207@fortunebytepromt.github.io
+DTSTAMP:20271207T000000Z
+DTSTART;VALUE=DATE:20271207
+DTEND;VALUE=DATE:20271208
+SUMMARY:今日一卦：火雷噬嗑・九四
+DESCRIPTION:最難啃的一關。剛直加上耐心，會找到關鍵證據
+ 或突破口。\n\n今日變爻 九四：咬帶骨的乾肉，得到金屬
+ 箭頭。利於在艱難中守正，吉利。\n火雷噬嗑：中間卡了
+ 一個東西。咬斷它、處理掉，事情才會通。\n卦辭：噬嗑
+ ，亨，利用獄。\n之卦：山雷頤\n\n完整解讀：https://fortun
+ ebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271208@fortunebytepromt.github.io
+DTSTAMP:20271208T000000Z
+DTSTART;VALUE=DATE:20271208
+DTEND;VALUE=DATE:20271209
+SUMMARY:今日一卦：火水未濟・上九
+DESCRIPTION:可以慶祝，不要喝過頭。\n\n今日變爻 上九：有
+ 誠信地喝酒慶祝，沒有過錯。沾濕了頭，就算有誠信也
+ 會失去正道。\n火水未濟：還沒過完河，也就是還有機會
+ 。最後一段要更小心。\n卦辭：未濟，亨。小狐汔濟，濡
+ 其尾，无攸利。\n之卦：雷水解\n\n完整解讀：https://fortun
+ ebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271209@fortunebytepromt.github.io
+DTSTAMP:20271209T000000Z
+DTSTART;VALUE=DATE:20271209
+DTEND;VALUE=DATE:20271210
+SUMMARY:今日一卦：天水訟・九二
+DESCRIPTION:形勢不如人，先退回自己守得住的範圍。退一步
+ 可以保全身邊的人。\n\n今日變爻 九二：打不贏官司，回
+ 到只有三百戶的小地方躲避，沒有災禍。\n天水訟：道理
+ 就算站在你這邊，爭到底也會受傷。見好就收，找公正
+ 的人評理。\n卦辭：訟，有孚，窒惕，中吉，終凶。利見
+ 大人，不利涉大川。\n之卦：天地否\n\n完整解讀：https://
+ fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271210@fortunebytepromt.github.io
+DTSTAMP:20271210T000000Z
+DTSTART;VALUE=DATE:20271210
+DTEND;VALUE=DATE:20271211
+SUMMARY:今日一卦：地水師・六五
+DESCRIPTION:出手的理由正當，但要選對人。一件事只交給一
+ 個有能力的人負責，不要好幾個人同時指揮。\n\n今日變
+ 爻 六五：田裡有禽獸，適合捕捉，沒有過錯。讓長子帶
+ 兵，若讓一群晚輩參與，就會載屍而歸，守正也凶險。\n
+ 地水師：要打一場硬仗，先有紀律，再選對帶隊的人。\n
+ 卦辭：師，貞，丈人吉，无咎。\n之卦：坎為水\n\n完整
+ 解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271211@fortunebytepromt.github.io
+DTSTAMP:20271211T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+SUMMARY:今日一卦：雷風恆・六五
+DESCRIPTION:傳統的角色分工，今天可以理解成：負責決策的
+ 人不能只會順從，要懂得隨情況判斷。\n\n今日變爻 六五
+ ：長久保持順從的德行，守正，婦人吉利，男子凶險。\n
+ 雷風恆：長久靠的是持續調整，方向不變，做法可以變
+ 。\n卦辭：恆，亨，无咎，利貞，利有攸往。\n之卦：澤
+ 風大過\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271212@fortunebytepromt.github.io
+DTSTAMP:20271212T000000Z
+DTSTART;VALUE=DATE:20271212
+DTEND;VALUE=DATE:20271213
+SUMMARY:今日一卦：離為火・六五
+DESCRIPTION:知道擔心、願意流淚反省，反而會轉好。\n\n今
+ 日變爻 六五：眼淚像下雨，憂傷嘆息，吉利。\n離為火
+ ：火要有東西可燒才會亮。找對依附的對象，熱情才能
+ 持久。\n卦辭：離，利貞，亨，畜牝牛吉。\n之卦：天火
+ 同人\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271213@fortunebytepromt.github.io
+DTSTAMP:20271213T000000Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:今日一卦：雷地豫・六二
+DESCRIPTION:大家都在興頭上，你能看出徵兆並及時抽身，這
+ 是全卦最清醒的一爻。\n\n今日變爻 六二：像石頭一樣堅
+ 定，不等一天過完就醒悟，守正吉利。\n雷地豫：氣氛正
+ 好，適合動員大家。快樂可以，別沉迷，也別忘了準備
+ 。\n卦辭：豫，利建侯、行師。\n之卦：雷水解\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271214@fortunebytepromt.github.io
+DTSTAMP:20271214T000000Z
+DTSTART;VALUE=DATE:20271214
+DTEND;VALUE=DATE:20271215
+SUMMARY:今日一卦：天風姤・九四
+DESCRIPTION:失去了人心或資源，因為你疏遠了他們。\n\n今
+ 日變爻 九四：廚房裡沒有魚，引起凶險。\n天風姤：沒
+ 有預期的相遇。先看清楚，不要急著定下來。\n卦辭：姤
+ ，女壯，勿用取女。\n之卦：巽為風\n\n完整解讀：https://
+ fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271215@fortunebytepromt.github.io
+DTSTAMP:20271215T000000Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:今日一卦：天雷无妄・六三
+DESCRIPTION:無辜受牽連。先保留證據、說明清楚，不要激動
+ 。\n\n今日變爻 六三：沒做錯事卻遇到災禍。有人把牛綁
+ 在路邊，路過的人牽走了，村裡的人卻被懷疑。\n天雷无
+ 妄：照實做，不耍心機、不預設結果。動機不正，路就
+ 會出問題。\n卦辭：无妄，元亨利貞。其匪正有眚，不利
+ 有攸往。\n之卦：天火同人\n\n完整解讀：https://fortunebytep
+ romt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271216@fortunebytepromt.github.io
+DTSTAMP:20271216T000000Z
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+SUMMARY:今日一卦：山風蠱・六四
+DESCRIPTION:睜一隻眼閉一隻眼，問題會更大。現在不處理，
+ 以後更難。\n\n今日變爻 六四：寬容父親留下的弊病，繼
+ 續下去會有遺憾。\n山風蠱：問題放太久已經壞了。現在
+ 動手整頓，反而是新的開始。\n卦辭：蠱，元亨，利涉大
+ 川。先甲三日，後甲三日。\n之卦：火風鼎\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271217@fortunebytepromt.github.io
+DTSTAMP:20271217T000000Z
+DTSTART;VALUE=DATE:20271217
+DTEND;VALUE=DATE:20271218
+SUMMARY:今日一卦：山地剝・六四
+DESCRIPTION:已經直接傷害到自己，不能再拖。\n\n今日變爻 
+ 六四：剝蝕到床面，傷到了皮膚，凶險。\n山地剝：根基
+ 正在一層層流失。先停下來固本，留住最後那顆果子。\n
+ 卦辭：剝，不利有攸往。\n之卦：火地晉\n\n完整解讀：ht
+ tps://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271218@fortunebytepromt.github.io
+DTSTAMP:20271218T000000Z
+DTSTART;VALUE=DATE:20271218
+DTEND;VALUE=DATE:20271219
+SUMMARY:今日一卦：天山遯・上九
+DESCRIPTION:沒有牽掛，準備充足，走得輕鬆。\n\n今日變爻 
+ 上九：寬裕自在地退避，沒有不順利的。\n天山遯：該退
+ 的時候就退，退得早、退得有風度，是一種能力。\n卦辭
+ ：遯亨，小利貞。\n之卦：澤山咸\n\n完整解讀：https://for
+ tunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271219@fortunebytepromt.github.io
+DTSTAMP:20271219T000000Z
+DTSTART;VALUE=DATE:20271219
+DTEND;VALUE=DATE:20271220
+SUMMARY:今日一卦：澤風大過・九四
+DESCRIPTION:撐住了。這時候專心做好一件事，不要分心。\n\
+ n今日變爻 九四：屋樑隆起，吉利；若有別的牽掛，會有
+ 遺憾。\n澤風大過：屋樑已經壓彎了。撐著不動會垮，要
+ 用非常的方法減輕負擔。\n卦辭：大過，棟橈。利有攸往
+ ，亨。\n之卦：水風井\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271220@fortunebytepromt.github.io
+DTSTAMP:20271220T000000Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271221
+SUMMARY:今日一卦：地雷復・上六
+DESCRIPTION:執迷不悟，代價會拖很久。現在回頭都還來得及
+ 。\n\n今日變爻 上六：迷失了不知道回頭，凶險，有災禍
+ 。用兵最後大敗，連累國君，十年都不能再出征。\n地雷
+ 復：陽氣從底下重新生出來。回到正軌就好，力量還小
+ ，慢慢養。\n卦辭：復，亨。出入无疾，朋來无咎。反復
+ 其道，七日來復，利有攸往。\n之卦：山雷頤\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271221@fortunebytepromt.github.io
+DTSTAMP:20271221T000000Z
+DTSTART;VALUE=DATE:20271221
+DTEND;VALUE=DATE:20271222
+SUMMARY:今日一卦：風雷益・上九
+DESCRIPTION:只想拿不想給，最後會被孤立。\n\n今日變爻 上
+ 九：沒有人幫助他，還有人攻擊他。立心沒有恆常，凶
+ 險。\n風雷益：助力正在進來，適合行動。得到好處也要
+ 分出去。\n卦辭：益，利有攸往，利涉大川。\n之卦：水
+ 雷屯\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271222@fortunebytepromt.github.io
+DTSTAMP:20271222T000000Z
+DTSTART;VALUE=DATE:20271222
+DTEND;VALUE=DATE:20271223
+SUMMARY:今日一卦：水火既濟・九三
+DESCRIPTION:大工程耗時又費力，用人要謹慎。\n\n今日變爻 
+ 九三：殷高宗討伐鬼方，三年才戰勝。小人不可以重用
+ 。\n水火既濟：事情已經完成了。最容易出錯的，就是覺
+ 得沒事的時候。\n卦辭：既濟，亨小，利貞，初吉終亂。
+ \n之卦：水雷屯\n\n完整解讀：https://fortunebytepromt.github.io/
+ daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271223@fortunebytepromt.github.io
+DTSTAMP:20271223T000000Z
+DTSTART;VALUE=DATE:20271223
+DTEND;VALUE=DATE:20271224
+SUMMARY:今日一卦：巽為風・上九
+DESCRIPTION:過度討好，連自己的立場和能力都丟了。\n\n今
+ 日變爻 上九：恭順地伏在床下，失去了錢財和工具，守
+ 正也凶險。\n巽為風：像風一樣慢慢滲透。可以柔軟，但
+ 是方向要清楚。\n卦辭：巽，小亨，利有攸往，利見大人
+ 。\n之卦：水風井\n\n完整解讀：https://fortunebytepromt.github.
+ io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271224@fortunebytepromt.github.io
+DTSTAMP:20271224T000000Z
+DTSTART;VALUE=DATE:20271224
+DTEND;VALUE=DATE:20271225
+SUMMARY:今日一卦：風山漸・上九
+DESCRIPTION:走完全程，成為別人的榜樣。\n\n今日變爻 上九
+ ：鴻雁飛到高處，牠的羽毛可以用在禮儀上，吉利。\n風
+ 山漸：一步一步來。照順序走，慢，但是站得穩。\n卦辭
+ ：漸，女歸吉，利貞。\n之卦：水山蹇\n\n完整解讀：https
+ ://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271225@fortunebytepromt.github.io
+DTSTAMP:20271225T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:今日一卦：雷天大壯・初九
+DESCRIPTION:剛有一點力氣就想衝，太早了。\n\n今日變爻 初
+ 九：強盛在腳趾，前進凶險，這是一定的。\n雷天大壯：
+ 力氣很大，正需要收著用。有理也不要硬撞。\n卦辭：大
+ 壯，利貞。\n之卦：雷風恆\n\n完整解讀：https://fortunebytep
+ romt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271226@fortunebytepromt.github.io
+DTSTAMP:20271226T000000Z
+DTSTART;VALUE=DATE:20271226
+DTEND;VALUE=DATE:20271227
+SUMMARY:今日一卦：山天大畜・九三
+DESCRIPTION:可以出發了，但是要持續練習，並且準備好安全
+ 措施。\n\n今日變爻 九三：駕著良馬追逐，利於在艱難中
+ 守正。每天練習駕車和防衛，適合前往。\n山天大畜：大
+ 量累積實力，懂得踩煞車。存得夠深，出門就能做大事
+ 。\n卦辭：大畜，利貞，不家食吉，利涉大川。\n之卦：
+ 山澤損\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271227@fortunebytepromt.github.io
+DTSTAMP:20271227T000000Z
+DTSTART;VALUE=DATE:20271227
+DTEND;VALUE=DATE:20271228
+SUMMARY:今日一卦：天地否・上九
+DESCRIPTION:最壞的時間過去了。趁勢把舊問題一次清掉。\n\
+ n今日變爻 上九：閉塞被推翻，先閉塞，後喜悅。\n天地
+ 否：上下不通，努力暫時傳不出去。先保護自己、減少
+ 消耗，等情況鬆動。\n卦辭：否之匪人，不利君子貞，大
+ 往小來。\n之卦：澤地萃\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271228@fortunebytepromt.github.io
+DTSTAMP:20271228T000000Z
+DTSTART;VALUE=DATE:20271228
+DTEND;VALUE=DATE:20271229
+SUMMARY:今日一卦：地水師・六四
+DESCRIPTION:情勢不利時先撤，保留實力。撤退也是正常的戰
+ 術。\n\n今日變爻 六四：軍隊後退駐紮，沒有過錯。\n地
+ 水師：要打一場硬仗，先有紀律，再選對帶隊的人。\n卦
+ 辭：師，貞，丈人吉，无咎。\n之卦：雷水解\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271229@fortunebytepromt.github.io
+DTSTAMP:20271229T000000Z
+DTSTART;VALUE=DATE:20271229
+DTEND;VALUE=DATE:20271230
+SUMMARY:今日一卦：雷水解・九四
+DESCRIPTION:先切斷不好的往來，真正的朋友才會靠近。\n\n
+ 今日變爻 九四：解開你的大拇趾，朋友來了才會信任你
+ 。\n雷水解：結打開了。沒事就早點休息，有事就趕快處
+ 理完。\n卦辭：解，利西南。无所往，其來復吉；有攸往
+ ，夙吉。\n之卦：地水師\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271230@fortunebytepromt.github.io
+DTSTAMP:20271230T000000Z
+DTSTART;VALUE=DATE:20271230
+DTEND;VALUE=DATE:20271231
+SUMMARY:今日一卦：艮為山・六四
+DESCRIPTION:能夠管住自己，就很好了。\n\n今日變爻 六四：
+ 停住身體，沒有過錯。\n艮為山：該停的時候好好停下來
+ 。心靜了，才看得清楚下一步。\n卦辭：艮其背，不獲其
+ 身。行其庭，不見其人，无咎。\n之卦：火山旅\n\n完整
+ 解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20271231@fortunebytepromt.github.io
+DTSTAMP:20271231T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:今日一卦：水澤節・上六
+DESCRIPTION:標準訂得太嚴，已經在消耗自己或身邊的人。放
+ 寬一點不算失敗，繼續硬撐才會出問題。\n\n今日變爻 上
+ 六：節制到讓人受苦，固守下去有凶險；懂得悔改，悔
+ 恨就會消失。\n水澤節：節是有限度。限度定得剛好，事
+ 情走得長久；定得太苦，自己先撐不下去。\n卦辭：節，
+ 亨。苦節不可貞。\n之卦：風澤中孚\n\n完整解讀：https://
+ fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280101@fortunebytepromt.github.io
+DTSTAMP:20280101T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:今日一卦：水風井・九三
+DESCRIPTION:準備好了，還沒被看見。主動讓人知道。\n\n今
+ 日變爻 九三：井淘乾淨了卻沒有人喝，路過的人都替它
+ 難過。水可以汲用，君王明白的話，大家都得福。\n水風
+ 井：井就在那裡，水要自己打上來。把井修好，差一步
+ 也不要放棄。\n卦辭：井，改邑不改井，无喪无得，往來
+ 井井。汔至，亦未繘井，羸其瓶，凶。\n之卦：坎為水\n\
+ n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280102@fortunebytepromt.github.io
+DTSTAMP:20280102T000000Z
+DTSTART;VALUE=DATE:20280102
+DTEND;VALUE=DATE:20280103
+SUMMARY:今日一卦：山天大畜・六四
+DESCRIPTION:在問題還小時先預防，花最少的力氣得到最好的
+ 效果。\n\n今日變爻 六四：在小牛頭上裝上橫木，大吉。
+ \n山天大畜：大量累積實力，懂得踩煞車。存得夠深，出
+ 門就能做大事。\n卦辭：大畜，利貞，不家食吉，利涉大
+ 川。\n之卦：火天大有\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280103@fortunebytepromt.github.io
+DTSTAMP:20280103T000000Z
+DTSTART;VALUE=DATE:20280103
+DTEND;VALUE=DATE:20280104
+SUMMARY:今日一卦：地火明夷・九三
+DESCRIPTION:找出問題的源頭，但改革要慢慢來。\n\n今日變
+ 爻 九三：光明受傷時到南方狩獵，抓到首領，不可以急
+ 著糾正一切。\n地火明夷：太陽落到地底。先把光收起來
+ ，保護自己，等天亮。\n卦辭：明夷，利艱貞。\n之卦：
+ 地雷復\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280104@fortunebytepromt.github.io
+DTSTAMP:20280104T000000Z
+DTSTART;VALUE=DATE:20280104
+DTEND;VALUE=DATE:20280105
+SUMMARY:今日一卦：地火明夷・九三
+DESCRIPTION:找出問題的源頭，但改革要慢慢來。\n\n今日變
+ 爻 九三：光明受傷時到南方狩獵，抓到首領，不可以急
+ 著糾正一切。\n地火明夷：太陽落到地底。先把光收起來
+ ，保護自己，等天亮。\n卦辭：明夷，利艱貞。\n之卦：
+ 地雷復\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280105@fortunebytepromt.github.io
+DTSTAMP:20280105T000000Z
+DTSTART;VALUE=DATE:20280105
+DTEND;VALUE=DATE:20280106
+SUMMARY:今日一卦：乾為天・初九
+DESCRIPTION:實力還在累積，外面也還沒有你的位置。這時候
+ 學習、存錢、練功都好，不適合公開宣布或正面競爭。\n
+ \n今日變爻 初九：龍還潛在水底，先不要有所作為。\n乾
+ 為天：六爻全陽，力量充足。真正要看的是你現在站在
+ 哪個位置，該藏、該做，還是該收。\n卦辭：乾，元亨利
+ 貞。\n之卦：天風姤\n\n完整解讀：https://fortunebytepromt.gith
+ ub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280106@fortunebytepromt.github.io
+DTSTAMP:20280106T000000Z
+DTSTART;VALUE=DATE:20280106
+DTEND;VALUE=DATE:20280107
+SUMMARY:今日一卦：天水訟・上九
+DESCRIPTION:靠爭鬥贏來的東西守不住。贏了面子，後面的麻
+ 煩更多。\n\n今日變爻 上九：或許得到賞賜的腰帶，一天
+ 之內卻被奪走三次。\n天水訟：道理就算站在你這邊，爭
+ 到底也會受傷。見好就收，找公正的人評理。\n卦辭：訟
+ ，有孚，窒惕，中吉，終凶。利見大人，不利涉大川。\n
+ 之卦：澤水困\n\n完整解讀：https://fortunebytepromt.github.io/da
+ ily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280107@fortunebytepromt.github.io
+DTSTAMP:20280107T000000Z
+DTSTART;VALUE=DATE:20280107
+DTEND;VALUE=DATE:20280108
+SUMMARY:今日一卦：雷地豫・初六
+DESCRIPTION:得意時說太多，容易招嫉妒，也容易輕敵。\n\n
+ 今日變爻 初六：到處宣揚自己的快樂，凶險。\n雷地豫
+ ：氣氛正好，適合動員大家。快樂可以，別沉迷，也別
+ 忘了準備。\n卦辭：豫，利建侯、行師。\n之卦：震為雷\
+ n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280108@fortunebytepromt.github.io
+DTSTAMP:20280108T000000Z
+DTSTART;VALUE=DATE:20280108
+DTEND;VALUE=DATE:20280109
+SUMMARY:今日一卦：火天大有・六五
+DESCRIPTION:對人真誠，該堅持的時候也堅持。大家親近你，
+ 也尊重你。\n\n今日變爻 六五：用誠信與人交往，又有威
+ 嚴，吉利。\n火天大有：豐收的時候。擁有得多，更要守
+ 分寸、懂得分享。\n卦辭：大有，元亨。\n之卦：乾為天\
+ n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280109@fortunebytepromt.github.io
+DTSTAMP:20280109T000000Z
+DTSTART;VALUE=DATE:20280109
+DTEND;VALUE=DATE:20280110
+SUMMARY:今日一卦：火風鼎・九二
+DESCRIPTION:你有真材實料，別人嫉妒也影響不了你。\n\n今
+ 日變爻 九二：鼎裡有料，我的對手生了病，不能接近我
+ ，吉利。\n火風鼎：鼎立起來了，可以煮出新的東西。先
+ 看自己撐不撐得住。\n卦辭：鼎，元吉亨。\n之卦：火山
+ 旅\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280110@fortunebytepromt.github.io
+DTSTAMP:20280110T000000Z
+DTSTART;VALUE=DATE:20280110
+DTEND;VALUE=DATE:20280111
+SUMMARY:今日一卦：火天大有・九四
+DESCRIPTION:擁有很多，但不張揚。低調可以避開嫉妒。\n\n
+ 今日變爻 九四：不誇耀自己的盛大，沒有過錯。\n火天
+ 大有：豐收的時候。擁有得多，更要守分寸、懂得分享
+ 。\n卦辭：大有，元亨。\n之卦：山天大畜\n\n完整解讀：
+ https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280111@fortunebytepromt.github.io
+DTSTAMP:20280111T000000Z
+DTSTART;VALUE=DATE:20280111
+DTEND;VALUE=DATE:20280112
+SUMMARY:今日一卦：艮為山・上九
+DESCRIPTION:停得安穩、踏實，是全卦最好的境界。\n\n今日
+ 變爻 上九：敦厚地停止，吉利。\n艮為山：該停的時候
+ 好好停下來。心靜了，才看得清楚下一步。\n卦辭：艮其
+ 背，不獲其身。行其庭，不見其人，无咎。\n之卦：地山
+ 謙\n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280112@fortunebytepromt.github.io
+DTSTAMP:20280112T000000Z
+DTSTART;VALUE=DATE:20280112
+DTEND;VALUE=DATE:20280113
+SUMMARY:今日一卦：山風蠱・初六
+DESCRIPTION:接手前人的爛攤子，壓力大，但是做得起來。\n\
+ n今日變爻 初六：整治父親留下的弊病。有這樣的兒子，
+ 父親就沒有過錯。雖有危險，最後吉利。\n山風蠱：問題
+ 放太久已經壞了。現在動手整頓，反而是新的開始。\n卦
+ 辭：蠱，元亨，利涉大川。先甲三日，後甲三日。\n之卦
+ ：山天大畜\n\n完整解讀：https://fortunebytepromt.github.io/daily
+ .html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280113@fortunebytepromt.github.io
+DTSTAMP:20280113T000000Z
+DTSTART;VALUE=DATE:20280113
+DTEND;VALUE=DATE:20280114
+SUMMARY:今日一卦：坤為地・初六
+DESCRIPTION:小徵兆已經出現。帳款拖延、態度變冷、身體不
+ 舒服，趁還輕微時處理，不要等到變成大問題。\n\n今日
+ 變爻 初六：腳踩到霜，就知道結冰的日子快到了。\n坤
+ 為地：坤是承載與配合。跟著對的方向一步步做，會比
+ 自己搶在前面走得更遠。\n卦辭：坤，元亨，利牝馬之貞
+ 。君子有攸往，先迷後得主利。西南得朋，東北喪朋，
+ 安貞吉。\n之卦：地雷復\n\n完整解讀：https://fortunebyteprom
+ t.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280114@fortunebytepromt.github.io
+DTSTAMP:20280114T000000Z
+DTSTART;VALUE=DATE:20280114
+DTEND;VALUE=DATE:20280115
+SUMMARY:今日一卦：火水未濟・六五
+DESCRIPTION:誠信和才德都被看見，前途明亮。\n\n今日變爻 
+ 六五：守正吉利，沒有後悔。君子的光輝，有誠信，吉
+ 利。\n火水未濟：還沒過完河，也就是還有機會。最後一
+ 段要更小心。\n卦辭：未濟，亨。小狐汔濟，濡其尾，无
+ 攸利。\n之卦：天水訟\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280115@fortunebytepromt.github.io
+DTSTAMP:20280115T000000Z
+DTSTART;VALUE=DATE:20280115
+DTEND;VALUE=DATE:20280116
+SUMMARY:今日一卦：山火賁・六五
+DESCRIPTION:簡單、樸素，雖然有人覺得寒酸，最後還是好的
+ 。\n\n今日變爻 六五：裝飾在山丘園圃，只有一小束絲帛
+ ，會有遺憾，最後吉利。\n山火賁：適度打扮會加分。外
+ 表負責讓人看見，內容才留得住人。\n卦辭：賁，亨，小
+ 利有攸往。\n之卦：風火家人\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280116@fortunebytepromt.github.io
+DTSTAMP:20280116T000000Z
+DTSTART;VALUE=DATE:20280116
+DTEND;VALUE=DATE:20280117
+SUMMARY:今日一卦：水雷屯・上六
+DESCRIPTION:撐到無路可走又沒有支援。該承認這條路走不通
+ ，換個方向重來。\n\n今日變爻 上六：騎著馬繞圈子，哭
+ 到流血淚。\n水雷屯：萬事起頭難。先把根基和幫手安排
+ 好，不急著往外衝。\n卦辭：屯，元亨，利貞。勿用有攸
+ 往，利建侯。\n之卦：風雷益\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280117@fortunebytepromt.github.io
+DTSTAMP:20280117T000000Z
+DTSTART;VALUE=DATE:20280117
+DTEND;VALUE=DATE:20280118
+SUMMARY:今日一卦：地火明夷・六五
+DESCRIPTION:走不了的時候，把鋒芒藏起來，心裡的原則不變
+ 。\n\n今日變爻 六五：像箕子那樣光明受傷，利於守正。
+ \n地火明夷：太陽落到地底。先把光收起來，保護自己，
+ 等天亮。\n卦辭：明夷，利艱貞。\n之卦：水火既濟\n\n完
+ 整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280118@fortunebytepromt.github.io
+DTSTAMP:20280118T000000Z
+DTSTART;VALUE=DATE:20280118
+DTEND;VALUE=DATE:20280119
+SUMMARY:今日一卦：天水訟・九四
+DESCRIPTION:發現自己立場有問題，願意改就是贏。早點和解
+ 比較划算。\n\n今日變爻 九四：打不贏官司，回頭順從正
+ 理，改變態度，安於守正就吉利。\n天水訟：道理就算站
+ 在你這邊，爭到底也會受傷。見好就收，找公正的人評
+ 理。\n卦辭：訟，有孚，窒惕，中吉，終凶。利見大人，
+ 不利涉大川。\n之卦：風水渙\n\n完整解讀：https://fortuneby
+ tepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280119@fortunebytepromt.github.io
+DTSTAMP:20280119T000000Z
+DTSTART;VALUE=DATE:20280119
+DTEND;VALUE=DATE:20280120
+SUMMARY:今日一卦：雷風恆・初六
+DESCRIPTION:關係或工作才剛開始，就要求對方給出一輩子的
+ 承諾，會把人嚇跑。\n\n今日變爻 初六：一開始就要求深
+ 入長久，守正也凶險，沒有好處。\n雷風恆：長久靠的是
+ 持續調整，方向不變，做法可以變。\n卦辭：恆，亨，无
+ 咎，利貞，利有攸往。\n之卦：雷天大壯\n\n完整解讀：ht
+ tps://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280120@fortunebytepromt.github.io
+DTSTAMP:20280120T000000Z
+DTSTART;VALUE=DATE:20280120
+DTEND;VALUE=DATE:20280121
+SUMMARY:今日一卦：風火家人・上九
+DESCRIPTION:對自己要求也一樣嚴格，家人自然服氣。\n\n今
+ 日變爻 上九：有誠信又有威嚴，最後吉利。\n風火家人
+ ：先把家裡安頓好。說話有內容，做事有恆心，家就穩
+ 了。\n卦辭：家人，利女貞。\n之卦：水火既濟\n\n完整解
+ 讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280121@fortunebytepromt.github.io
+DTSTAMP:20280121T000000Z
+DTSTART;VALUE=DATE:20280121
+DTEND;VALUE=DATE:20280122
+SUMMARY:今日一卦：澤火革・六二
+DESCRIPTION:準備夠了，條件也齊了，可以開始。\n\n今日變
+ 爻 六二：到了適當的日子才進行改革，前往吉利，沒有
+ 過錯。\n澤火革：該改變了。時機成熟、大家信服，再動
+ 手，後悔就會消失。\n卦辭：革，已日乃孚，元亨利貞，
+ 悔亡。\n之卦：澤天夬\n\n完整解讀：https://fortunebytepromt.g
+ ithub.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280122@fortunebytepromt.github.io
+DTSTAMP:20280122T000000Z
+DTSTART;VALUE=DATE:20280122
+DTEND;VALUE=DATE:20280123
+SUMMARY:今日一卦：雷火豐・上六
+DESCRIPTION:用成功把自己關起來，最後只剩下孤單。\n\n今
+ 日變爻 上六：把房子蓋得很大，把家遮起來。從門縫看
+ 進去，安靜沒有人，三年都看不到人，凶險。\n雷火豐：
+ 正在最盛大的時候。趁光線最好把事情做完，也要記得
+ 太陽會西斜。\n卦辭：豐，亨，王假之。勿憂，宜日中。
+ \n之卦：離為火\n\n完整解讀：https://fortunebytepromt.github.io/
+ daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280123@fortunebytepromt.github.io
+DTSTAMP:20280123T000000Z
+DTSTART;VALUE=DATE:20280123
+DTEND;VALUE=DATE:20280124
+SUMMARY:今日一卦：水雷屯・六四
+DESCRIPTION:自己走不動，就主動去找能幫忙的人。這時開口
+ 求助不丟臉，而且會成。\n\n今日變爻 六四：騎著馬繞圈
+ 子，去向合適的人求婚，前往吉利，沒有不順利的。\n水
+ 雷屯：萬事起頭難。先把根基和幫手安排好，不急著往
+ 外衝。\n卦辭：屯，元亨，利貞。勿用有攸往，利建侯。
+ \n之卦：澤雷隨\n\n完整解讀：https://fortunebytepromt.github.io/
+ daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280124@fortunebytepromt.github.io
+DTSTAMP:20280124T000000Z
+DTSTART;VALUE=DATE:20280124
+DTEND;VALUE=DATE:20280125
+SUMMARY:今日一卦：澤山咸・九四
+DESCRIPTION:心裡一直想東想西。用平常心相處，真誠自然會
+ 有人回應。\n\n今日變爻 九四：守正吉利，後悔消失。心
+ 神不定地來來往往，只有朋友會順著你的想法。\n澤山咸
+ ：兩個人有了感應。用真心去碰觸，不要急，也不要只
+ 靠嘴巴。\n卦辭：咸，亨利貞，取女吉。\n之卦：水山蹇\
+ n\n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280125@fortunebytepromt.github.io
+DTSTAMP:20280125T000000Z
+DTSTART;VALUE=DATE:20280125
+DTEND;VALUE=DATE:20280126
+SUMMARY:今日一卦：坎為水・六四
+DESCRIPTION:不需要排場，簡單真誠的溝通最能打動人。\n\n
+ 今日變爻 六四：一樽酒、兩碗飯，用瓦器盛著，從窗口
+ 遞進去，最後沒有過錯。\n坎為水：一關接著一關。守住
+ 信念，照平常的節奏走，水終究會流出去。\n卦辭：習坎
+ ，有孚，維心亨，行有尚。\n之卦：澤水困\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280126@fortunebytepromt.github.io
+DTSTAMP:20280126T000000Z
+DTSTART;VALUE=DATE:20280126
+DTEND;VALUE=DATE:20280127
+SUMMARY:今日一卦：巽為風・六四
+DESCRIPTION:順著正確的人做事，收穫豐富。\n\n今日變爻 六
+ 四：後悔消失，打獵得到三種獵物。\n巽為風：像風一樣
+ 慢慢滲透。可以柔軟，但是方向要清楚。\n卦辭：巽，小
+ 亨，利有攸往，利見大人。\n之卦：天風姤\n\n完整解讀
+ ：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280127@fortunebytepromt.github.io
+DTSTAMP:20280127T000000Z
+DTSTART;VALUE=DATE:20280127
+DTEND;VALUE=DATE:20280128
+SUMMARY:今日一卦：山水蒙・上九
+DESCRIPTION:需要嚴格一點，但目的是保護對方，不是發洩情
+ 緒。說重話之前先想清楚。\n\n今日變爻 上九：敲醒蒙昧
+ 的人，不適合用侵犯的方式，適合用來防止禍害。\n山水
+ 蒙：現在看不清楚很正常。誠心請教、一次問清楚，比
+ 反覆猜測有用。\n卦辭：蒙，亨。匪我求童蒙，童蒙求我
+ 。初筮告，再三瀆，瀆則不告，利貞。\n之卦：地水師\n\
+ n完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:daily-20280128@fortunebytepromt.github.io
+DTSTAMP:20280128T000000Z
+DTSTART;VALUE=DATE:20280128
+DTEND;VALUE=DATE:20280129
+SUMMARY:今日一卦：雷天大壯・九二
+DESCRIPTION:有實力但懂得節制，剛剛好。\n\n今日變爻 九二
+ ：守正吉利。\n雷天大壯：力氣很大，正需要收著用。有
+ 理也不要硬撞。\n卦辭：大壯，利貞。\n之卦：雷火豐\n\n
+ 完整解讀：https://fortunebytepromt.github.io/daily.html
+URL:https://fortunebytepromt.github.io/daily.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
